@@ -2,6 +2,7 @@
 import ImageWrapper from "@/components/common/ImageWrapper.astro";
 import LocalizedText from "@/components/common/LocalizedText.astro";
 import WidgetLayout from "@/components/common/WidgetLayout.astro";
+import NightLetterSky from "@/components/layout/NightLetterSky.astro";
 import { relationshipConfig } from "@/config";
 import type { WidgetComponentConfig } from "@/types/config";
 
@@ -31,6 +32,7 @@ const getInitial = (name: string): string =>
 	class={className}
 	style={style}
 >
+	<NightLetterSky slot="decoration" variant="timer" />
 	<relationship-timer
 		data-start-at={config.startAt}
 		data-frozen={config.frozen ? "true" : undefined}
