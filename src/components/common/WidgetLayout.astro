@@ -41,7 +41,9 @@ const className = Astro.props.class;
     class:list={["card-base sidebar-decorated-card", {"pb-4": contentPadding}, className]}
     style={style}
 >
-    <SidebarDecoration motif={getSidebarDecoration(id)} />
+    <slot name="decoration">
+        <SidebarDecoration motif={getSidebarDecoration(id)} />
+    </slot>
     {name && showTitle && (
         <div class="widget-title font-bold transition text-lg text-neutral-900 dark:text-neutral-100 relative ml-8 mt-4 mb-2
             before:w-1 before:h-4 before:rounded-md before:bg-(--primary)
