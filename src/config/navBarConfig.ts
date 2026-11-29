@@ -235,10 +235,10 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		icon: "material-symbols:terminal-rounded",
 	},
 	Tools: {
-		name: "工具",
-		nameEn: "Tools",
+		name: "神器库",
+		nameEn: "Toolkit",
 		url: "/tools/",
-		icon: "material-symbols:handyman",
+		icon: "material-symbols:home-repair-service-outline-rounded",
 	},
 };
 

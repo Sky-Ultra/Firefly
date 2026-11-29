@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { test } from "node:test";
+import { githubProjects } from "../src/config/githubProjectsConfig";
 import { navBarConfig } from "../src/config/navBarConfig";
 import { personalTools, thirdPartyTools } from "../src/config/toolsConfig";
 
@@ -14,11 +15,15 @@ test("all tools, including the personal project, open in a new tab safely", () =
 	assert.doesNotMatch(page, /target=\{external|rel=\{external/);
 });
 
-test("Tools is listed under the personal navigation menu", () => {
+test("Toolkit is listed under the personal navigation menu", () => {
 	const menu = navBarConfig.links.find((link) => link.name === "我的");
 	const toolLink = menu?.children?.find((link) => link.url === "/tools/");
-	assert.equal(toolLink?.name, "工具");
-	assert.equal(toolLink?.nameEn, "Tools");
+	assert.equal(toolLink?.name, "神器库");
+	assert.equal(toolLink?.nameEn, "Toolkit");
+	assert.equal(
+		toolLink?.icon,
+		"material-symbols:home-repair-service-outline-rounded",
+	);
 	assert.ok(
 		!navBarConfig.links
 			.find((link) => link.name === "文章")
@@ -90,4 +95,16 @@ test("the tools page has the approved heading, localized content and accessible 
 	assert.match(page, /noopener noreferrer/);
 	assert.match(page, /\.tool-card:focus-visible/);
 	assert.match(page, /background: var\(--card-bg\)/);
+});
+
+test("saved projects use unique GitHub repository links", () => {
+	const urls = githubProjects.map(({ href }) => href.toLowerCase());
+	assert.equal(new Set(urls).size, urls.length);
+	for (const project of githubProjects) {
+		assert.match(project.href, /^https:\/\/github\.com\/[^/]+\/[^/?#]+$/);
+		assert.ok(project.description.zh && project.description.en);
+		if (project.image) {
+			assert.ok(existsSync(resolve(root, "public", project.image.slice(1))));
+		}
+	}
 });
