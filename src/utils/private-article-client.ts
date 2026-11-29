@@ -50,20 +50,10 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		return () => {};
 	const ui = uiNode;
 	const form = formNode;
-	const input = inputNode;
-	const firstInputName = input.name;
-	const originalType = input.type;
-	const presentationAttributes = [
-		"inputmode",
-		"lang",
-		"spellcheck",
-		"autocapitalize",
-		"autocorrect",
-	] as const;
-	const originalPresentation = new Map(
-		presentationAttributes.map((name) => [name, input.getAttribute(name)]),
-	);
-	let nativeChineseApplied = false;
+	const firstInput = inputNode;
+	const firstInputName = firstInput.name;
+	let input = firstInput;
+	let chineseInput: HTMLInputElement | undefined;
 	let composing = false;
 	let imeConfirming = false;
 	const chineseSecondStep = () =>
@@ -91,13 +81,66 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 	}
 	const expectedLength = () =>
 		state?.step === 2 ? Number(state.passwordLength || 0) : firstLength;
-	function restoreInputPresentation() {
-		input.type = originalType;
-		input.name = firstInputName;
-		for (const [name, value] of originalPresentation) {
-			if (value === null) input.removeAttribute(name);
-			else input.setAttribute(name, value);
-		}
+	function createChineseInput(): HTMLInputElement {
+		const answer = firstInput.cloneNode(false) as HTMLInputElement;
+		answer.type = "text";
+		answer.name = "article-verification-answer";
+		answer.removeAttribute("value");
+		answer.value = "";
+		answer.removeAttribute("data-private-password");
+		answer.setAttribute("data-private-answer", "");
+		answer.setAttribute("inputmode", "text");
+		answer.setAttribute("lang", "zh-CN");
+		answer.setAttribute("autocomplete", "off");
+		answer.setAttribute("spellcheck", "false");
+		answer.setAttribute("autocapitalize", "off");
+		answer.setAttribute("autocorrect", "off");
+		answer.dataset.i18nZh = "请输入中文答案";
+		answer.dataset.i18nEn = "Enter the answer in Chinese";
+		answer.placeholder = text(answer.dataset.i18nZh, answer.dataset.i18nEn);
+		answer.setAttribute("aria-label", answer.placeholder);
+		answer.addEventListener(
+			"compositionstart",
+			() => {
+				composing = true;
+			},
+			{ signal },
+		);
+		answer.addEventListener(
+			"compositionend",
+			() => {
+				composing = false;
+			},
+			{ signal },
+		);
+		answer.addEventListener(
+			"keydown",
+			(event) => {
+				imeConfirming =
+					(event.isComposing || composing || event.key === "Process") &&
+					(event.key === "Enter" ||
+						event.code === "Enter" ||
+						event.key === "Process");
+			},
+			{ signal },
+		);
+		answer.addEventListener(
+			"keyup",
+			() => {
+				imeConfirming = false;
+			},
+			{ signal },
+		);
+		return answer;
+	}
+	function replaceInput(next: HTMLInputElement) {
+		if (next === input) return;
+		input.blur();
+		input.value = "";
+		input.replaceWith(next);
+		input = next;
+		composing = false;
+		imeConfirming = false;
 	}
 	function paint() {
 		if (signal.aborted || unlocked) return;
@@ -105,20 +148,13 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		const weekly = state?.resetSchedule === "weekly";
 		const limit = state?.maxFailures ?? 5;
 		const nativeChinese = chineseSecondStep();
-		if (nativeChinese !== nativeChineseApplied) {
-			input.type = nativeChinese ? "text" : originalType;
-			if (nativeChinese) {
-				input.setAttribute("inputmode", "text");
-				input.setAttribute("lang", "zh-CN");
-				input.setAttribute("spellcheck", "false");
-				input.setAttribute("autocapitalize", "off");
-				input.setAttribute("autocorrect", "off");
-			} else {
-				restoreInputPresentation();
-				composing = false;
-				imeConfirming = false;
-			}
-			nativeChineseApplied = nativeChinese;
+		// A fresh text control keeps the mobile keyboard from inheriting the
+		// secure-entry session associated with the original password control.
+		if (nativeChinese) {
+			chineseInput ??= createChineseInput();
+			replaceInput(chineseInput);
+		} else {
+			replaceInput(firstInput);
 		}
 		if (stepNode) {
 			stepNode.hidden = state?.steps !== 2;
@@ -134,11 +170,12 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 			hintDetails.hidden = second;
 			hintDetails.textContent = second ? "" : firstHint.slice(1).join("\n");
 		}
-		input.name = second ? `${firstInputName}-second` : firstInputName;
+		if (!nativeChinese)
+			input.name = second ? `${firstInputName}-second` : firstInputName;
 		const length = expectedLength();
 		if (length > 0) {
 			const zh = nativeChinese
-				? `请输入中文密码：${length}个字`
+				? `请输入中文答案：${length}个字`
 				: `请输入密码：${length}位数`;
 			const en = nativeChinese
 				? `Enter ${length} Chinese characters`
@@ -321,39 +358,6 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		}
 	}
 	if (article === "long-night-love-letter") {
-		input.addEventListener(
-			"compositionstart",
-			() => {
-				if (chineseSecondStep()) composing = true;
-			},
-			{ signal },
-		);
-		input.addEventListener(
-			"compositionend",
-			() => {
-				composing = false;
-			},
-			{ signal },
-		);
-		input.addEventListener(
-			"keydown",
-			(event) => {
-				if (!chineseSecondStep()) return;
-				imeConfirming =
-					(event.isComposing || composing || event.key === "Process") &&
-					(event.key === "Enter" ||
-						event.code === "Enter" ||
-						event.key === "Process");
-			},
-			{ signal },
-		);
-		input.addEventListener(
-			"keyup",
-			() => {
-				imeConfirming = false;
-			},
-			{ signal },
-		);
 		submit.addEventListener(
 			"pointerdown",
 			() => {
@@ -368,6 +372,7 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 			event.preventDefault();
 			if (chineseSecondStep() && (composing || imeConfirming)) return;
 			if (busy || !ready || state?.locked || unlocked || !input.value) return;
+			const submittedInput = input;
 			const password = input.value;
 			// Content passphrases are not the visitor's saved site-account password.
 			// Reject impossible lengths locally; the backend still counts all real guesses.
@@ -470,7 +475,13 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 			} finally {
 				busy = false;
 				paint();
-				if (!input.disabled && !unlocked) input.focus();
+				if (
+					!input.disabled &&
+					!unlocked &&
+					(input === submittedInput || !chineseSecondStep())
+				) {
+					input.focus();
+				}
 			}
 		},
 		{ signal },
@@ -492,6 +503,6 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		clearTimeout(timer);
 		clearInterval(interval);
 		input.value = "";
-		if (nativeChineseApplied) restoreInputPresentation();
+		replaceInput(firstInput);
 	};
 }

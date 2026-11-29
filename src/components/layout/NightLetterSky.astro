@@ -8,7 +8,8 @@ interface Props {
 const { variant = "letter" } = Astro.props;
 const heartIcon = "material-symbols:favorite-outline-rounded";
 
-const meteors = [
+const meteorCycleMs = 6300;
+const letterMeteors = [
 	[48, 17],
 	[56, 67],
 	[57, 51],
@@ -19,6 +20,10 @@ const meteors = [
 	[42, 74],
 	[7, 57],
 ];
+const meteors =
+	variant === "timer"
+		? [...letterMeteors, [9, 24], [6, 63], [39, 29], [67, 55], [35, 92]]
+		: letterMeteors;
 const stars = [
 	[14, 88],
 	[38, 14],
@@ -28,14 +33,14 @@ const stars = [
 ];
 ---
 
-<night-letter-sky class="letter-sky" data-variant={variant} aria-hidden="true">
+<night-letter-sky class="letter-sky" data-variant={variant} aria-hidden="true" style={`--meteor-cycle: ${meteorCycleMs}ms;`}>
 	<Icon is:inline name={heartIcon} class="letter-watermark" />
 	{variant === "timer" && <Icon is:inline name={heartIcon} class="letter-watermark letter-watermark-small" />}
 	{stars.map(([x, y]) => (
 		<span class="letter-twinkle" style={`--star-x: ${x}%; --star-y: ${y}%;`}></span>
 	))}
 	{meteors.map(([x, y], index) => (
-		<span class="letter-meteor" style={`--star-x: ${x}%; --star-y: ${y}%; --meteor-delay: -${index * 700}ms;`}></span>
+		<span class="letter-meteor" style={`--star-x: ${x}%; --star-y: ${y}%; --meteor-delay: -${Math.round(index * meteorCycleMs / meteors.length)}ms;`}></span>
 	))}
 </night-letter-sky>
 
@@ -114,10 +119,15 @@ const stars = [
 		width: clamp(1.2rem, 13%, 3.65rem);
 		height: 2px;
 		border-radius: 999px;
-		background: linear-gradient(90deg, transparent, var(--primary) 65%, currentColor);
+		background: linear-gradient(90deg, transparent, var(--meteor-tail, var(--primary)) 65%, currentColor);
 		opacity: 0;
-		animation: letter-meteor-drift 6.3s linear var(--meteor-delay) infinite paused;
+		animation: letter-meteor-drift var(--meteor-cycle) linear var(--meteor-delay) infinite paused;
 	}
+	.letter-meteor[data-gold] {
+		--meteor-tail: #f5c760;
+		color: #ba7919;
+	}
+	:global(html.dark) .letter-meteor[data-gold] { color: #ffda79; }
 	.letter-meteor::after {
 		position: absolute;
 		top: 50%;
@@ -144,6 +154,11 @@ const stars = [
 		private observer?: IntersectionObserver;
 
 		connectedCallback(): void {
+			if (this.dataset.variant === "timer" && Math.random() < 1 / 3) {
+				const meteors = this.querySelectorAll(".letter-meteor");
+				const gold = meteors[Math.floor(Math.random() * meteors.length)];
+				gold?.setAttribute("data-gold", "");
+			}
 			if (!("IntersectionObserver" in window)) {
 				this.setAttribute("data-visible", "");
 				return;
@@ -157,6 +172,7 @@ const stars = [
 		disconnectedCallback(): void {
 			this.observer?.disconnect();
 			this.removeAttribute("data-visible");
+			this.querySelector(".letter-meteor[data-gold]")?.removeAttribute("data-gold");
 		}
 	}
 

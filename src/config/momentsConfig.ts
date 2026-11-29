@@ -5,6 +5,14 @@ export const momentsConfig: PersonalPagesConfig["moments"] = {
 	...personalPagesConfig.moments,
 	items: [
 		{
+			id: "siri-to-ai-nov29",
+			date: "2026-11-29T12:31:46+08:00",
+			content:
+				"第一次感到时代水流是那样的湍急，我第一次和AI对话是2011年左右，幼儿园时期，抱着对于我来说很庞大的ipad一次又一次长按圆形Home键，召唤很笨很笨的Siri，祂几乎无法回答我任何问题，一直到我问祂：“你一天刷几次牙？” 我记忆里是有一段拙劣电杂的笑声的，然后Siri说，祂一天要刷三次牙，这样可以保证牙齿健康。\n我跑去刷牙。\n\nAI是没有牙齿的，十五年后，Gemini、Claude在我少于29字的指令下对我的论文同时进行了语法，格式，纠错，以及生成了一张完美无缺的替代图的时刻，GPT在寥寥数字的提示词下，帮我完成了整套后端开发流程，帮我做完了困扰很久的项目任务。\n我感觉一口母虎的利齿叼住我后颈，十五年，祂的牙已经刷了一万五千多次......\n\n我们应当何去何从...??",
+			contentEn:
+				"It was the first time I felt how fast the current of the times could run. I first spoke to AI around 2011, when I was in kindergarten. I held an iPad that felt huge in my arms and pressed and held the round Home button over and over to summon a very, very dim Siri. It could hardly answer any of my questions until I asked, “How many times a day do you brush your teeth?” I remember a crackly electronic laugh. Then Siri said it brushed its teeth three times a day to keep them healthy.\nI ran off to brush my teeth.\n\nAI has no teeth. Fifteen years later, given an instruction fewer than 29 characters long, Gemini and Claude handled grammar, formatting, and corrections in my paper and produced a flawless replacement figure. With a prompt of just a few words, GPT helped me through an entire backend development workflow and finished a project task that had been troubling me for a long time.\nI felt the sharp teeth of a tigress close around the back of my neck. Fifteen years, and it had already brushed its teeth more than fifteen thousand times......\n\nWhere do we go from here...??",
+		},
+		{
 			id: "androgyny-and-care-nov27",
 			date: "2026-11-27T21:44:08+11:00",
 			content:

@@ -14,7 +14,9 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 	view.document.body.innerHTML =
 		'<div data-article="long-night-love-letter" data-password-length="8" data-first-hint="First fixture hint"><div data-private-ui><p data-private-step hidden></p><p data-private-hint-text></p><p data-private-hint-details>Example</p><form data-private-form><input data-private-password type="password" disabled><button data-private-submit disabled></button></form><p data-private-status></p><p data-private-error hidden></p><button data-private-retry hidden></button></div><div data-private-content hidden></div></div>';
 	const root = view.document.body.firstElementChild!;
-	const input = root.querySelector<HTMLInputElement>("input")!;
+	const currentInput = () => root.querySelector<HTMLInputElement>("input")!;
+	const firstInput = currentInput();
+	let input = firstInput;
 	const requests: { password: string; step: number }[] = [];
 	let phase = 1;
 	let expire = false;
@@ -74,6 +76,7 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 	}
 	const dispose = mountPrivateArticleReader(root as unknown as HTMLElement);
 	const submit = async (value: string) => {
+		input = currentInput();
 		input.value = value;
 		root
 			.querySelector("form")!
@@ -81,6 +84,7 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 				new view.Event("submit", { bubbles: true, cancelable: true }),
 			);
 		await flush();
+		input = currentInput();
 	};
 	try {
 		await flush();
@@ -94,14 +98,22 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 			root.querySelector("[data-private-status]")!.textContent!,
 			/本周共还可输错 6 次.*每周一北京时间 04:00/,
 		);
+		firstInput.focus();
 		await submit("11111111");
 		assert.equal(requests.length, 1);
 		assert.equal(requests[0].step, 1);
+		assert.notEqual(input, firstInput);
+		assert.equal(firstInput.type, "password");
+		assert.equal(firstInput.isConnected, false);
+		assert.equal(firstInput.value, "");
+		assert.notEqual(view.document.activeElement, input);
 		assert.equal(input.value, "");
 		assert.match(input.placeholder, /3/);
 		assert.equal(input.type, "text");
 		assert.equal(input.getAttribute("inputmode"), "text");
 		assert.equal(input.lang, "zh-CN");
+		assert.equal(input.name, "article-verification-answer");
+		assert.equal(input.getAttribute("autocomplete"), "off");
 		assert.equal(input.hasAttribute("maxlength"), false);
 		input.dispatchEvent(
 			new view.CompositionEvent("compositionstart", { data: "mingzi" }),
@@ -168,6 +180,7 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 		assert.equal(input.value, "");
 		expire = true;
 		await submit("名字甲");
+		assert.equal(input, firstInput);
 		assert.match(input.placeholder, /8/);
 		assert.equal(input.type, "password");
 		assert.equal(input.getAttribute("inputmode"), null);
@@ -297,9 +310,16 @@ test("leaving the Chinese second step restores the secure input before a cached 
 	let dispose = mountPrivateArticleReader(root as unknown as HTMLElement);
 	try {
 		await flush();
-		assert.equal(input.type, "text");
-		input.value = "测试中";
+		const answer = root.querySelector<HTMLInputElement>(
+			"[data-private-answer]",
+		)!;
+		assert.notEqual(answer, input);
+		assert.equal(answer.type, "text");
+		answer.value = "测试中";
 		dispose();
+		assert.equal(answer.value, "");
+		assert.equal(answer.isConnected, false);
+		assert.equal(root.querySelector("input"), input);
 		assert.equal(input.type, "password");
 		assert.equal(input.getAttribute("inputmode"), "numeric");
 		assert.equal(input.name, "original-passphrase");
