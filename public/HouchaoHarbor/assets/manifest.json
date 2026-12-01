@@ -1,0 +1,4475 @@
+[
+  {
+    "id": "audio.click",
+    "path": "/assets/audio/click.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 0.12,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": false,
+    "sha256": "41e730c46e4692865ae5ecabe54f2ed94ae2bb44b40a9a74f15961e8d4c234d5"
+  },
+  {
+    "id": "audio.closing",
+    "path": "/assets/audio/closing.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 1,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": false,
+    "sha256": "4ac945a7373f937f9a17ecf0081d553b132928e8e9cf5aa2de4832fcb45b784e"
+  },
+  {
+    "id": "audio.confirm",
+    "path": "/assets/audio/confirm.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 0.33,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": false,
+    "sha256": "737efcaaa541a61fe332dad751fe066d9ac214eb07c4b08205cfc873e91e43e7"
+  },
+  {
+    "id": "audio.crockery",
+    "path": "/assets/audio/crockery.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 48,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": true,
+    "sha256": "d2dcbe5ff9a9154c8cdaf5955350143dadc9e23972beb24a65408f71524880a2"
+  },
+  {
+    "id": "audio.deadline",
+    "path": "/assets/audio/deadline.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 0.5,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": false,
+    "sha256": "28860d3fc04dae099477c049e7cbf91ccb9ec0a2d1419c975cb30f4f41e61b34"
+  },
+  {
+    "id": "audio.delivery",
+    "path": "/assets/audio/delivery.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 0.65,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": false,
+    "sha256": "2f3dbd438abcaabafc0fa79f120a567fd50417bde7b380226182293108cceaac"
+  },
+  {
+    "id": "audio.horn",
+    "path": "/assets/audio/horn.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 48,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": true,
+    "sha256": "90308d1c46d91599a5a0b5ed186418357dd95b52b2904ba6b9c4986bd5856aeb"
+  },
+  {
+    "id": "audio.income",
+    "path": "/assets/audio/income.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 0.4,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": false,
+    "sha256": "13ab8f81f408cb254d64c04b5a1fd9f4cb0e0228577641b6a2d140039ce6a757"
+  },
+  {
+    "id": "audio.invalid",
+    "path": "/assets/audio/invalid.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 0.28,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": false,
+    "sha256": "32a73779dee1d32e1153a83f91fc34ec72b76a6f96ca1567f7c9cf0f47236d53"
+  },
+  {
+    "id": "audio.music_day",
+    "path": "/assets/audio/music_day.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 48,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": true,
+    "sha256": "2284b9ce1845d5cb9ca1fce661cecbb1872121ce78ab677f827df4a983a54d77"
+  },
+  {
+    "id": "audio.music_night",
+    "path": "/assets/audio/music_night.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 48,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": true,
+    "sha256": "0fb4b3525190fdc5204760e22540948afea19c89ac971f34658d8e86f872e239"
+  },
+  {
+    "id": "audio.ready",
+    "path": "/assets/audio/ready.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 0.5,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": false,
+    "sha256": "766be82bb591bc1dcdf66611bd9be735c5d3c8d6f663c2f647674ac8a3b2a444"
+  },
+  {
+    "id": "audio.repair",
+    "path": "/assets/audio/repair.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 0.9,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": false,
+    "sha256": "8be2fdbbe963912349956d7458be979b26f439ef417620c7a811be025b16934b"
+  },
+  {
+    "id": "audio.sea",
+    "path": "/assets/audio/sea.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 48,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": true,
+    "sha256": "e9a87dc5783ac7aedbecf3ebb2ab6b44c0870d2c5cb053715eca3cc931cc6b63"
+  },
+  {
+    "id": "audio.stock",
+    "path": "/assets/audio/stock.wav",
+    "sourceType": "original-procedural-pcm",
+    "author": "候潮小馆 project",
+    "sourceUrl": null,
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "duration": 0.42,
+    "sampleRate": 22050,
+    "channels": 1,
+    "loop": false,
+    "sha256": "3bd4c0e3f92e078e712acf1b01115bb191e2e921a1634846959e60b1f58bc32d"
+  },
+  {
+    "id": "backgrounds.harbor_day",
+    "path": "/assets/backgrounds/harbor_day.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 1920,
+    "height": 1080,
+    "pivot": [
+      960,
+      1080
+    ],
+    "sha256": "08f3785e471327699753b781e14c27b866ba933832b56b29f646e5b6f2555512"
+  },
+  {
+    "id": "backgrounds.harbor_night",
+    "path": "/assets/backgrounds/harbor_night.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 1920,
+    "height": 1080,
+    "pivot": [
+      960,
+      1080
+    ],
+    "sha256": "6393ab38ca6e9c919d3723486334c8646e614802ed13e55fbbc8d7c5c21bed6a"
+  },
+  {
+    "id": "boats.cargo",
+    "path": "/assets/boats/cargo.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 256,
+    "height": 128,
+    "pivot": [
+      128,
+      128
+    ],
+    "sha256": "0abe8061b9b88ecd443297f0a56ca8510c6628f007a96663fc7d68478b26fa4a"
+  },
+  {
+    "id": "boats.commuter",
+    "path": "/assets/boats/commuter.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 256,
+    "height": 128,
+    "pivot": [
+      128,
+      128
+    ],
+    "sha256": "b3a87bc03ff054a9a3cb1cc01f70b3fd82e92c7fe6a619b0fecd7584613e4edb"
+  },
+  {
+    "id": "boats.night",
+    "path": "/assets/boats/night.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 256,
+    "height": 128,
+    "pivot": [
+      128,
+      128
+    ],
+    "sha256": "7c7e92c910bb59c4607e5233d6be1091da4c3c24b4142f764820856d1bbde872"
+  },
+  {
+    "id": "characters.ahe_down",
+    "path": "/assets/characters/ahe_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "2fd1bce793a65257199df893cbcb8432aac6e4d55376782b33187b5d6604456b",
+    "family": "ahe",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.ahe_left",
+    "path": "/assets/characters/ahe_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "5242510a875b7bfbdc490a6da401e63b1398c0364e5ba6d285fc9a924e364ad2",
+    "family": "ahe",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.ahe_right",
+    "path": "/assets/characters/ahe_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "52586a55d6b3c23391fcfddbeeb3b9e5bd666e2be80a67064d3c4c696f65986f",
+    "family": "ahe",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.ahe_up",
+    "path": "/assets/characters/ahe_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "2a91a1bb8227a4243f6b6512c02b40715c29b7b5f03ef870201e0d90a25cdd8f",
+    "family": "ahe",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.ajin_down",
+    "path": "/assets/characters/ajin_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "23384dd5fd145537bd0119e344494ada3bbf20b3a2263b8258c407d008bf40d9",
+    "family": "ajin",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.ajin_left",
+    "path": "/assets/characters/ajin_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "d98dfe2ed7f8337004ad4a24aa6350bf4da0f79c8deedd9f9d381b3597666c68",
+    "family": "ajin",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.ajin_right",
+    "path": "/assets/characters/ajin_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "b5ce3aa1eb1e313c9861e4e8730b55f6c7d92f1df56d648770e0cb0a74ddc899",
+    "family": "ajin",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.ajin_up",
+    "path": "/assets/characters/ajin_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "5f0ba4bde2cab121035db3e6233a1a265780c4b2f1b800188980ae2a3c197a68",
+    "family": "ajin",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.aunt_chen_down",
+    "path": "/assets/characters/aunt_chen_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "d86c8a96d9b5a490fb40bbab33983069b60090f144c3c3e3b89f1e94bb21ef34",
+    "family": "aunt_chen",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.aunt_chen_left",
+    "path": "/assets/characters/aunt_chen_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "5e09f8c1affdea083a6f7e04b9156752302c05ea77b97380c8c6e3787ec4f22e",
+    "family": "aunt_chen",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.aunt_chen_right",
+    "path": "/assets/characters/aunt_chen_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "a841b8fd0377b494186863dab6cc75e92a9f158683d1ac96d6f94a1f6c7e07f6",
+    "family": "aunt_chen",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.aunt_chen_up",
+    "path": "/assets/characters/aunt_chen_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "58e99da8ac9a1c36a5615add5941da37ddbff94eec2c7b086f9d28322c5c500a",
+    "family": "aunt_chen",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.commuter_down",
+    "path": "/assets/characters/commuter_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "92d73a0b8d866848e86698cf1b4fd88ace519cd9ba80d7f69dd1c0a73e49a3fd",
+    "family": "commuter",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.commuter_left",
+    "path": "/assets/characters/commuter_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "23a914fd17695ea0c8ceeb965cf9479974e2ad50ca42bb4d208a7af6dcdc7967",
+    "family": "commuter",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.commuter_right",
+    "path": "/assets/characters/commuter_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "459a29d4558407beed2afb5e5b3e4e2b78a798449d5ca3b7c2bb45befe78cbe2",
+    "family": "commuter",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.commuter_up",
+    "path": "/assets/characters/commuter_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "3c52896c57d39b3d576b6fb0e9dd85a40f0fcb3802f02377bdb58cdbd964db21",
+    "family": "commuter",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.dockhand_down",
+    "path": "/assets/characters/dockhand_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "ea97b15f21b7fea71dfc8e5b7a2fd42abde7f10c084ce3e4ec321b260113b296",
+    "family": "dockhand",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.dockhand_left",
+    "path": "/assets/characters/dockhand_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "b327470b3c17c13af5e6bc93ac6c9a69da6ce7ba44715606dac8d64c7294aae5",
+    "family": "dockhand",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.dockhand_right",
+    "path": "/assets/characters/dockhand_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "ae7b5f55357087094fc6b3edb5df7bdd5df3bb1530c6b9d3bc04a8321343ce4b",
+    "family": "dockhand",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.dockhand_up",
+    "path": "/assets/characters/dockhand_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "66f31eff5a86462cd885bb02674694875a8d61d6c4d58593622c31c19f0152f9",
+    "family": "dockhand",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.master_luo_down",
+    "path": "/assets/characters/master_luo_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "4aeb8c3d39529fd90a8681c22dee9e3f2b00579a2362e8759e1e790a934c013a",
+    "family": "master_luo",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.master_luo_left",
+    "path": "/assets/characters/master_luo_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "ca84363c08d3804a12e5ab9b2f9fe302b8e717dad92cadb750b2c8c71a849bfc",
+    "family": "master_luo",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.master_luo_right",
+    "path": "/assets/characters/master_luo_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "1270cfb71e38e54073b2d36cfdccb9cdd70d6f686515b76a8cea0dfeb8ff4c82",
+    "family": "master_luo",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.master_luo_up",
+    "path": "/assets/characters/master_luo_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "3606d3c262018c8c608fb565d7f98d792dd971789443c751d40319c94e4d4197",
+    "family": "master_luo",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.neighbor_down",
+    "path": "/assets/characters/neighbor_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "e4491b86a7c4dc866d4a37f159d8973395839e8c4e77a7d2e6d9e2c5ff2ea799",
+    "family": "neighbor",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.neighbor_left",
+    "path": "/assets/characters/neighbor_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "e121d51629ffcc1d687683e9966e431642e7c44d25eea7eb9d9f876e86302e20",
+    "family": "neighbor",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.neighbor_right",
+    "path": "/assets/characters/neighbor_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "de9bf4037775164ec55f2dd2f8c1f98a1ad70b893fad884995c7f58fc066028a",
+    "family": "neighbor",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.neighbor_up",
+    "path": "/assets/characters/neighbor_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "cfd598f7692330f93bb14e1af157fe2cb3c79f323c9e73945dd8842dc090b292",
+    "family": "neighbor",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.owner_down",
+    "path": "/assets/characters/owner_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "e0219bded350e35326e5e35b3f979ad2c83c55ac74a821fdd0359b0263bd9208",
+    "family": "owner",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.owner_left",
+    "path": "/assets/characters/owner_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "f4e47dabedbe8d463bf43b8b654a1ac8f79a7ab6ab1da99ef5f23c7f324c13e0",
+    "family": "owner",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.owner_right",
+    "path": "/assets/characters/owner_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "12303b0575ea5e9deb52523fb29474a1c7302240432a708e5e35b3c351518647",
+    "family": "owner",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.owner_up",
+    "path": "/assets/characters/owner_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "eb200e5ec6300f7dd0f6375ed86bde03ed3c81ee82cfa94860c0c625956b72c7",
+    "family": "owner",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.returning_down",
+    "path": "/assets/characters/returning_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "4be7c176900ca867fecc2be41166b74fbc807e2c14d212c8b7a4d1f30e70a3c5",
+    "family": "returning",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.returning_left",
+    "path": "/assets/characters/returning_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "efd2af7a18d4ae70bcbf815aa2d29832b72b05c8793cacc412b4244aafdee96e",
+    "family": "returning",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.returning_right",
+    "path": "/assets/characters/returning_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "0b4e6380de95387fce37d2366b3481480223ad3a565e48959898bfd663892f2e",
+    "family": "returning",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.returning_up",
+    "path": "/assets/characters/returning_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "2b59a5a6a2e7402a8817a25cd1a5df63eddcd8d9fe548ea070a9649f6bc588fd",
+    "family": "returning",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.student_down",
+    "path": "/assets/characters/student_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "42ddf68dc5b444913044a6c35985811e123969e7a7cd350752e93b2147f55ddd",
+    "family": "student",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.student_left",
+    "path": "/assets/characters/student_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "4322e6c11e529fa9fe919025ec275b1b58d4821641530dca6d885cc505ed4d76",
+    "family": "student",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.student_right",
+    "path": "/assets/characters/student_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "0012ce3637253974c0b588530e569c5fd834779db0ff116380de427c646983d1",
+    "family": "student",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.student_up",
+    "path": "/assets/characters/student_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "75dceacfbb5dedddfea208066b0db2d5c6e2a66018af35cff88dcd638318fbe5",
+    "family": "student",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.visitor_down",
+    "path": "/assets/characters/visitor_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "e615216b14d2b81b51b3e83bd59e28d072cd9fea24a5534e5064d2cb1d454b61",
+    "family": "visitor",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.visitor_left",
+    "path": "/assets/characters/visitor_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "2d5574378d4cafe573a0938e160aaf068b7cd97c86f68d0f86d815f266f5fabf",
+    "family": "visitor",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.visitor_right",
+    "path": "/assets/characters/visitor_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "46eb1a3255df8eae231bdbabd650342d48971b13ecf9afaabe6607ffe57c8378",
+    "family": "visitor",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.visitor_up",
+    "path": "/assets/characters/visitor_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "100cf3ac3a7df642bd9f84dbcc62753548a7262991f500b090fd4d3da97861b6",
+    "family": "visitor",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.xiaoman_down",
+    "path": "/assets/characters/xiaoman_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "7e0bf4bc39113d70046572f091399f31d458d9c3f7c00a0fbdb8525cf58e8c20",
+    "family": "xiaoman",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.xiaoman_left",
+    "path": "/assets/characters/xiaoman_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "286160a499c76de4bb73bbd3985842242a79c48919b448c252fa8e41d01dd1fe",
+    "family": "xiaoman",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.xiaoman_right",
+    "path": "/assets/characters/xiaoman_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "3d3ef5eba77c0c2787193dff8b4146601182f950729fd027555c58bc0bced475",
+    "family": "xiaoman",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.xiaoman_up",
+    "path": "/assets/characters/xiaoman_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "7a80bf8dc58abc9bc64bc282c160c3e48db9f774767c85101c9b4a28c4a7e81e",
+    "family": "xiaoman",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.zhou_down",
+    "path": "/assets/characters/zhou_down.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "00502d6f05f7ebf5ba31baa920456d5f7e8856b0211271e5fb37555420658d80",
+    "family": "zhou",
+    "direction": "down",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.zhou_left",
+    "path": "/assets/characters/zhou_left.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "0b245cf9ec8ce87ad06857f8615ff6c34db303f6e857df68a2c52be063dc77b7",
+    "family": "zhou",
+    "direction": "left",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.zhou_right",
+    "path": "/assets/characters/zhou_right.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "801e88d3626730012bb8118da40a0db878a86ba072e9dcaef3e1060e3ff4c9ae",
+    "family": "zhou",
+    "direction": "right",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "characters.zhou_up",
+    "path": "/assets/characters/zhou_up.svg",
+    "sourceType": "original-procedural-vector-v2",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-characters-v2.mjs",
+    "width": 128,
+    "height": 160,
+    "pivot": [
+      64,
+      152
+    ],
+    "sha256": "67373959bf4d351d2994568957b737f3d52d8f91dafbb118f9c58ffb704fc132",
+    "family": "zhou",
+    "direction": "up",
+    "animation": "procedural-legs-and-carry-layer",
+    "bodyClipY": 122,
+    "proceduralLegY": 112
+  },
+  {
+    "id": "collectibles.ahe_tray",
+    "path": "/assets/collectibles/ahe_tray.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "67ccd5a6ccd15e22c74ceaeac090a0df1782b55609ed93fad6951951a36fa306"
+  },
+  {
+    "id": "collectibles.bench_cushion",
+    "path": "/assets/collectibles/bench_cushion.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "bc7bcccc4cb2989dcb2615eab1323690c22ea9bdaae2074f2698b38018977193"
+  },
+  {
+    "id": "collectibles.clear_debt",
+    "path": "/assets/collectibles/clear_debt.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "f453b8f5ec176910ba1062bc736bf5249dcaae2b300f63ddd0bcfc561d8f7437"
+  },
+  {
+    "id": "collectibles.clear_debt_stamp",
+    "path": "/assets/collectibles/clear_debt_stamp.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "f453b8f5ec176910ba1062bc736bf5249dcaae2b300f63ddd0bcfc561d8f7437"
+  },
+  {
+    "id": "collectibles.clock_fixed",
+    "path": "/assets/collectibles/clock_fixed.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "acb4eb1921bedf79bd1b305d2f561ba191396ea8ba57ccdd618e45f60e6e686e"
+  },
+  {
+    "id": "collectibles.counter_photo",
+    "path": "/assets/collectibles/counter_photo.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "672fa7012e69abd2bdbfcdc44c33f3557b8a0da174cdbcf89d3aa3f1dc7a3fe1"
+  },
+  {
+    "id": "collectibles.cup_sleeve",
+    "path": "/assets/collectibles/cup_sleeve.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "57ba11c0b48be0d2b9039e7c8c910e7ecbe88973d381145662076e2cc0a31eeb"
+  },
+  {
+    "id": "collectibles.deck_patch",
+    "path": "/assets/collectibles/deck_patch.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "0cb082860c7a7b9f6ceadfdd1b23cfd094991f2a4bb31cfc551f077753016584"
+  },
+  {
+    "id": "collectibles.door_curtain",
+    "path": "/assets/collectibles/door_curtain.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "8bcc4115b56c58e6082a9e55ee7096910546cbdce40979855d8c8d9b8cda2713"
+  },
+  {
+    "id": "collectibles.first_bowl",
+    "path": "/assets/collectibles/first_bowl.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "d67887baeed0a55716f5042d6fe82cf1edc19842963503c1d532566a77ce46a2"
+  },
+  {
+    "id": "collectibles.first_bowl_stamp",
+    "path": "/assets/collectibles/first_bowl_stamp.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "d67887baeed0a55716f5042d6fe82cf1edc19842963503c1d532566a77ce46a2"
+  },
+  {
+    "id": "collectibles.fish_recipe_stamp",
+    "path": "/assets/collectibles/fish_recipe_stamp.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "eeecf6be59344a854acfffeec5d2b647a940043c33a0b2b914e864f25e19493f"
+  },
+  {
+    "id": "collectibles.fish_stamp",
+    "path": "/assets/collectibles/fish_stamp.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "eeecf6be59344a854acfffeec5d2b647a940043c33a0b2b914e864f25e19493f"
+  },
+  {
+    "id": "collectibles.ginger_note",
+    "path": "/assets/collectibles/ginger_note.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "d928d1e4e5f117115dc31ebca661668ed0b3aacd88591bea4df0a2e35cd5f5fd"
+  },
+  {
+    "id": "collectibles.harbor_card",
+    "path": "/assets/collectibles/harbor_card.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "672fa7012e69abd2bdbfcdc44c33f3557b8a0da174cdbcf89d3aa3f1dc7a3fe1"
+  },
+  {
+    "id": "collectibles.harbor_postcard",
+    "path": "/assets/collectibles/harbor_postcard.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "672fa7012e69abd2bdbfcdc44c33f3557b8a0da174cdbcf89d3aa3f1dc7a3fe1"
+  },
+  {
+    "id": "collectibles.ledger_cover",
+    "path": "/assets/collectibles/ledger_cover.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "b16c392c2359fe34665f7d77c452cd0fe418162345be3820e5718659b0e389c8"
+  },
+  {
+    "id": "collectibles.little_painting",
+    "path": "/assets/collectibles/little_painting.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "672fa7012e69abd2bdbfcdc44c33f3557b8a0da174cdbcf89d3aa3f1dc7a3fe1"
+  },
+  {
+    "id": "collectibles.mailboat_card",
+    "path": "/assets/collectibles/mailboat_card.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "672fa7012e69abd2bdbfcdc44c33f3557b8a0da174cdbcf89d3aa3f1dc7a3fe1"
+  },
+  {
+    "id": "collectibles.night_ferry_photo",
+    "path": "/assets/collectibles/night_ferry_photo.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "672fa7012e69abd2bdbfcdc44c33f3557b8a0da174cdbcf89d3aa3f1dc7a3fe1"
+  },
+  {
+    "id": "collectibles.night_invitation",
+    "path": "/assets/collectibles/night_invitation.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "d33962466b288206228590fbd012d68228399b5efeffeb3b99c74256c5c0ebba"
+  },
+  {
+    "id": "collectibles.old_flag",
+    "path": "/assets/collectibles/old_flag.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "795c7a44f3656ec14cdcc19a46bde5b5e13f913d42511ae9d85818a58e92e4d1"
+  },
+  {
+    "id": "collectibles.old_ladle",
+    "path": "/assets/collectibles/old_ladle.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "08791c3993c71a1e930d7541bd1478f69a895b3b5a6639d37a8fa10b3a6d56a4"
+  },
+  {
+    "id": "collectibles.paper_menu",
+    "path": "/assets/collectibles/paper_menu.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "d33962466b288206228590fbd012d68228399b5efeffeb3b99c74256c5c0ebba"
+  },
+  {
+    "id": "collectibles.recipe_cover",
+    "path": "/assets/collectibles/recipe_cover.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "b16c392c2359fe34665f7d77c452cd0fe418162345be3820e5718659b0e389c8"
+  },
+  {
+    "id": "collectibles.recipe_note",
+    "path": "/assets/collectibles/recipe_note.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "8ac722ecb3bb52b17e1f7454bda0946a0efcd5e9888a8799c1de719325144f3a"
+  },
+  {
+    "id": "collectibles.recipe_stamp",
+    "path": "/assets/collectibles/recipe_stamp.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "d67887baeed0a55716f5042d6fe82cf1edc19842963503c1d532566a77ce46a2"
+  },
+  {
+    "id": "collectibles.small_painting",
+    "path": "/assets/collectibles/small_painting.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "672fa7012e69abd2bdbfcdc44c33f3557b8a0da174cdbcf89d3aa3f1dc7a3fe1"
+  },
+  {
+    "id": "collectibles.spare_key",
+    "path": "/assets/collectibles/spare_key.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "5080be4d78b8085b0c432ab0eadbfe89c37d625066b84fe2993c900d3b6c064f"
+  },
+  {
+    "id": "collectibles.timely",
+    "path": "/assets/collectibles/timely.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "671c2a9ac51add2fddc60984da5c5f77ae520dcb79046abfdc101a4f11b8afeb"
+  },
+  {
+    "id": "collectibles.timely_stamp",
+    "path": "/assets/collectibles/timely_stamp.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "671c2a9ac51add2fddc60984da5c5f77ae520dcb79046abfdc101a4f11b8afeb"
+  },
+  {
+    "id": "collectibles.xiaotang_note",
+    "path": "/assets/collectibles/xiaotang_note.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "d33962466b288206228590fbd012d68228399b5efeffeb3b99c74256c5c0ebba"
+  },
+  {
+    "id": "edges.corner",
+    "path": "/assets/edges/corner.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "3bfcd8036828160bdecd5f36027bd812f86a46f9b14e26ea4252ffc76b07484f"
+  },
+  {
+    "id": "edges.door",
+    "path": "/assets/edges/door.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "5220103401ca53b4a49fab62debe33914b5470536e72becf1a19b33204131594"
+  },
+  {
+    "id": "edges.railing",
+    "path": "/assets/edges/railing.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "0dc4ea7d529f70487d642d30188f49eba1e73c9d4035cb5c8758d988d8920d18"
+  },
+  {
+    "id": "edges.roof",
+    "path": "/assets/edges/roof.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "b3f6a27eea57480d6306579408e628a9fb29068a76bd821f36ac94bb9727212f"
+  },
+  {
+    "id": "edges.shore",
+    "path": "/assets/edges/shore.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "f97f62de1fc400ab96b9fa9c38be7fe843ae759b657f17f81ffa550cce3ce9d9"
+  },
+  {
+    "id": "edges.threshold",
+    "path": "/assets/edges/threshold.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "db3a6459c514f8a4712b9d204b52b8ecf69427f493181e494c4e61689690498d"
+  },
+  {
+    "id": "edges.wall",
+    "path": "/assets/edges/wall.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "502ec4367e6f47b90869d647614c268e6c6fba0b1f2c188bd9d43efd5b0cd869"
+  },
+  {
+    "id": "edges.window",
+    "path": "/assets/edges/window.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "1a47be440bbc7bfec4709664bd353b6c564ef2f3a02965210c7758d248e24af1"
+  },
+  {
+    "id": "font.harbor-sans",
+    "path": "/assets/fonts/harbor-sans.woff2",
+    "sourceType": "third-party-font-subset",
+    "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+    "author": "Adobe / Google Noto contributors",
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "licenses/NotoSansSC-OFL.txt",
+    "generationRecord": "scripts/subset-font.py",
+    "sha256": "f00bd8a1822504661d95faaaff97e3035847cb613fff34498bccf9d0526514e3"
+  },
+  {
+    "id": "food.braised_fish",
+    "path": "/assets/food/braised_fish.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "69805b67ec514cfe762a0ad688e0462d878a32d87736376af5f86002f3a37448"
+  },
+  {
+    "id": "food.citrus_tea",
+    "path": "/assets/food/citrus_tea.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "78888009f072ac2481dd7b44c7e189919b6ce3ab69f832fba0c17c6246471d88"
+  },
+  {
+    "id": "food.egg_rice",
+    "path": "/assets/food/egg_rice.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "564816e13f03816e38652cbe59fdc963c58f2092db09246dc13385c5f79834eb"
+  },
+  {
+    "id": "food.egg_wrap",
+    "path": "/assets/food/egg_wrap.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "3a6c0e601113857c16873e05e71ffd69a9f59e355f012f47c673f9f63bb09f1b"
+  },
+  {
+    "id": "food.fish_noodle",
+    "path": "/assets/food/fish_noodle.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "b1e1f94000cf9681523ace6b5f1fa0b30e727a3f8626873694f0e586abec65c9"
+  },
+  {
+    "id": "food.fish_soup",
+    "path": "/assets/food/fish_soup.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "d4a3ffd0640100f231bc77ac0b9aae19dc30c5899d5c6de8aedc895de6e26506"
+  },
+  {
+    "id": "food.ginger_soup",
+    "path": "/assets/food/ginger_soup.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "583cb80a17bae2423f3e985406e59927360978c074b0b3c5c3e7dfdf47910757"
+  },
+  {
+    "id": "food.green_noodle",
+    "path": "/assets/food/green_noodle.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "59650f2f66c0ef48f55c02d6514f8fa406a41174d548326c178d07bdf050469a"
+  },
+  {
+    "id": "food.milk_tea",
+    "path": "/assets/food/milk_tea.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "50ee8670ec7c3e942ed1c434718d087f194e967882e379f1741a60d7f94657ac"
+  },
+  {
+    "id": "food.plain_tea",
+    "path": "/assets/food/plain_tea.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "5d19b6fbc61448d6c3d877ebdfc97f58a8056fa8dff6a83d0772c2f34f5919dc"
+  },
+  {
+    "id": "food.rice_ball",
+    "path": "/assets/food/rice_ball.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "4e8bc5ca048ef8d5df497e4542f52091ff91d034cafabed0a5984a2804c03ab7"
+  },
+  {
+    "id": "food.tofu_rice",
+    "path": "/assets/food/tofu_rice.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "aa02bf592b81f333537ddcecad65833314a6f75e3849f40a0ea6057ee0260c03"
+  },
+  {
+    "id": "food-v2.braised_fish",
+    "path": "/assets/food-v2/braised_fish.webp",
+    "sha256": "70a509a8326199fa509c268d45bf328397bcac0abd52badb144ba21312ae4677",
+    "width": 362,
+    "height": 396,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "food-v2.citrus_tea",
+    "path": "/assets/food-v2/citrus_tea.webp",
+    "sha256": "a3742b53a06306ec900a08bf0aa294814c9000dcdb9bde94a85346a69e085d68",
+    "width": 362,
+    "height": 350,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "food-v2.egg_rice",
+    "path": "/assets/food-v2/egg_rice.webp",
+    "sha256": "57f9efb5726babf77cbb9ad1c3f5ff2f90e4ac7a9d48ce1c01a24cc9bdc17695",
+    "width": 362,
+    "height": 340,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "food-v2.egg_wrap",
+    "path": "/assets/food-v2/egg_wrap.webp",
+    "sha256": "3cf7c652326faf58ca489573f68d6dc93fdc15936e8bbe7ef1ea6e60d6921c41",
+    "width": 362,
+    "height": 340,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "food-v2.fish_noodle",
+    "path": "/assets/food-v2/fish_noodle.webp",
+    "sha256": "06744f5acf36b3ea88ba1875276e8bfc998ba9c6ac084b4109034793280bf194",
+    "width": 362,
+    "height": 396,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "food-v2.fish_soup",
+    "path": "/assets/food-v2/fish_soup.webp",
+    "sha256": "5ac85bd9cab262c32598fbd128ccf80dc095968a88f37ea4cd7bacafb67f7a4a",
+    "width": 362,
+    "height": 396,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "food-v2.ginger_soup",
+    "path": "/assets/food-v2/ginger_soup.webp",
+    "sha256": "0648663b728e74a6f5c15f48d2e6d51b12f25a037f0fdfa9f005be41489e163c",
+    "width": 362,
+    "height": 340,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "food-v2.green_noodle",
+    "path": "/assets/food-v2/green_noodle.webp",
+    "sha256": "5a2dc35872c181b60b91cea7228dbf32fe8161571146e1ef6430bd381dd23c8a",
+    "width": 362,
+    "height": 340,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "food-v2.milk_tea",
+    "path": "/assets/food-v2/milk_tea.webp",
+    "sha256": "42931afde5890863b9499dcbbf8f2c8328f83329c22adc27b9599f938c992705",
+    "width": 362,
+    "height": 350,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "food-v2.plain_tea",
+    "path": "/assets/food-v2/plain_tea.webp",
+    "sha256": "93d733fcd09c3c470abe7f4a078ed42a16c5da25bc338b23b65137586488a48d",
+    "width": 362,
+    "height": 350,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "food-v2.rice_ball",
+    "path": "/assets/food-v2/rice_ball.webp",
+    "sha256": "d10318bc39f553dbcfa8a3a7bc48e0649417ecbdc3438041e7cd52df04dfb8e7",
+    "width": 362,
+    "height": 350,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "food-v2.tofu_rice",
+    "path": "/assets/food-v2/tofu_rice.webp",
+    "sha256": "1c20086779c4c13719d176f96db0270ef27bd910e57995a29808eae901dd4b33",
+    "width": 362,
+    "height": 396,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "furniture.awning",
+    "path": "/assets/furniture/awning.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 192,
+    "height": 128,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "e900140d0c7725e895f2fb907720a57e30e86799b2ac0b69fd2e1b68cd3eb46b",
+    "footprint": [
+      3,
+      2
+    ],
+    "servicePoint": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": "furniture.bar2",
+    "path": "/assets/furniture/bar2.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "6e76b19b25c5638ff391f853c69211c080c8796c5e3baf9e6d4dd914683adef9",
+    "footprint": [
+      2,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.bench",
+    "path": "/assets/furniture/bench.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "bf8d6ebbdf255729716d54af761769440d193b0561a3eb2a04ca1e8ba22038b9",
+    "footprint": [
+      2,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.bulletin",
+    "path": "/assets/furniture/bulletin.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "c805d0761a3f8e8f4c87bb845278b63f5fa0e106bac5c0cd510cd64ee1b95b26",
+    "footprint": [
+      1,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.cold_cabinet",
+    "path": "/assets/furniture/cold_cabinet.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "22736c49e11f79aba34df96aea6a9039cd3fd342fddb3bf0d22b465fb62ab7e1",
+    "footprint": [
+      2,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.counter",
+    "path": "/assets/furniture/counter.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "e29052049f8b3aa64cb25344284d09ff90f94b0d01c6082642f7896ab4b806d3",
+    "footprint": [
+      2,
+      1
+    ],
+    "servicePoint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "furniture.lamp",
+    "path": "/assets/furniture/lamp.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "d084aec86ee3767edde95f8aea325f4c53f9c7b5471820561e15019dcaa35b2e",
+    "footprint": [
+      1,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.plant",
+    "path": "/assets/furniture/plant.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "c3b3299374c5c19618911a417797080b46893a55fb9872502214bc056de6f790",
+    "footprint": [
+      1,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.prep_station",
+    "path": "/assets/furniture/prep_station.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "6a3d2bbcbb43bc796531111a60b428e68c04faf4ab335922ab5154b8055570b4",
+    "footprint": [
+      2,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.prep_upgrade",
+    "path": "/assets/furniture/prep_upgrade.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "d8f88cfa18161b37ef3ff5c9fe37a4126ebae36593ecaf4c5b5ff81182361d60",
+    "footprint": [
+      2,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.rest",
+    "path": "/assets/furniture/rest.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "73d37b1252966403f8cdcc5f14b911c99a2b55f4065e9c7457cda5b66fcfdfd5",
+    "footprint": [
+      1,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.serving_shelf",
+    "path": "/assets/furniture/serving_shelf.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "2e90ac094474bc947d8f50c3b32fcc4fff6637fbf020da454adf154733ae2abf",
+    "footprint": [
+      1,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.shelf",
+    "path": "/assets/furniture/shelf.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "7a34ffdb118bf1f523de4c8142845adfeac75cb9dda5aa8a8bd88eb13ee450bb",
+    "footprint": [
+      1,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.stove_station",
+    "path": "/assets/furniture/stove_station.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "a052b4d1f1899e5e92b854a685ce1aedd6c291005a53cff94641d01d69dbb1aa",
+    "footprint": [
+      2,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.stove_upgrade",
+    "path": "/assets/furniture/stove_upgrade.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "2c63b16d9e22efaff41eff91109f7f8ade23d598f714b25a9d4ce516889969ca",
+    "footprint": [
+      2,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "furniture.table2",
+    "path": "/assets/furniture/table2.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "94f02a2db6a1b58e03e965bcce79d8160dbe7245d4223c947f49d82ff949ae6a",
+    "footprint": [
+      2,
+      2
+    ],
+    "servicePoint": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": "furniture.table4",
+    "path": "/assets/furniture/table4.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 192,
+    "height": 128,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "c616db7ca7f5241f978f1f0465f8da44f5ed7eac79041514c79f3044b5d06b81",
+    "footprint": [
+      3,
+      2
+    ],
+    "servicePoint": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": "furniture.umbrella_stand",
+    "path": "/assets/furniture/umbrella_stand.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      0,
+      0
+    ],
+    "sha256": "6636a3ad37ed06050bdfb29c5cde9c5ca9789caf4d9dacefd5717ba2ef660fd9",
+    "footprint": [
+      1,
+      1
+    ],
+    "servicePoint": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "illustrations.harbor-day",
+    "path": "/assets/illustrations/harbor-day.webp",
+    "sha256": "04724e1f2cdec5c2a878c91a4d8f440e6714448b26a8936b189a9f48b6e7c952",
+    "width": 1672,
+    "height": 941,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "illustrations.harbor-night",
+    "path": "/assets/illustrations/harbor-night.webp",
+    "sha256": "5cfd29bb872fea0170b28eb9a5a0b4b8f965f2ce8e37df8eb69495845281b3fd",
+    "width": 1671,
+    "height": 941,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "items.citrus",
+    "path": "/assets/items/citrus.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "58cdd80cd0efe189a632be4c8015533afd139ca640bcafff54155a03effbda4d"
+  },
+  {
+    "id": "items.egg",
+    "path": "/assets/items/egg.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "7b8660e218ea38c9508c70979b0a8c6284501e60cb9bc83f69f4b79037bde48f"
+  },
+  {
+    "id": "items.fish",
+    "path": "/assets/items/fish.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "a6dc10b34150ea573bbd657e6d9bbca98ab8e3ae70e404e99e2835a5238f7834"
+  },
+  {
+    "id": "items.flour",
+    "path": "/assets/items/flour.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "0408f45cd6efde8ef439b735b634d29011c1a4ba609385d64d9264c2eeba1e9c"
+  },
+  {
+    "id": "items.ginger",
+    "path": "/assets/items/ginger.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "d49d97bc93633f98f16c0eb56cb9d4f972844da20023bf979a0462460fc64004"
+  },
+  {
+    "id": "items.greens",
+    "path": "/assets/items/greens.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "afa013283dc3b6ea003f1c468b3c7c3d1a39f622db6d1fac41c760cd32773496"
+  },
+  {
+    "id": "items.milk",
+    "path": "/assets/items/milk.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "1c83245491e812be7f0f95eaee7e0bac036521529c3765e58c3b2bcf64ec1130"
+  },
+  {
+    "id": "items.rice",
+    "path": "/assets/items/rice.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "3aa992976e264bc92bf0b21c1910d38a9e3d1177f6faf06988e3d7cfe22a9239"
+  },
+  {
+    "id": "items.tea",
+    "path": "/assets/items/tea.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "9f8495f5856eb069bb62f57bb0856295f0b8df73d0a43c66e84ac909314fff66"
+  },
+  {
+    "id": "items.tofu",
+    "path": "/assets/items/tofu.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 128,
+    "height": 128,
+    "pivot": [
+      64,
+      128
+    ],
+    "sha256": "2d5e271b3983a9f3063bf44592d3467fab402d82a33b0ba4b101a7c48bbf026f"
+  },
+  {
+    "id": "portraits.ahe",
+    "path": "/assets/portraits/ahe.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "dc865ac4558150adfc93cc5e40ffa4926c45099f52d89d7e41eac015cbd180ed"
+  },
+  {
+    "id": "portraits.ajin",
+    "path": "/assets/portraits/ajin.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "4da6e3196328fb9c6e2547baa740cecf3d1c3d8809d306f53a8c5a827dcc943c"
+  },
+  {
+    "id": "portraits.aunt_chen",
+    "path": "/assets/portraits/aunt_chen.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "67353ea493ff00de8159e5e31e2d998aa40055a680d730389a55a28e4e12421a"
+  },
+  {
+    "id": "portraits.master_luo",
+    "path": "/assets/portraits/master_luo.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "8425a71419f56edc98119676e6a6f059345ab02eb542d8ed5cfdc9d1a01b11d6"
+  },
+  {
+    "id": "portraits.owner",
+    "path": "/assets/portraits/owner.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "e60b0ff84589db5df6de7e0686e31bc2ef16788abdec8b29e838d8cf258999c6",
+    "role": "player-owner"
+  },
+  {
+    "id": "portraits.P01",
+    "path": "/assets/portraits/P01.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "dc865ac4558150adfc93cc5e40ffa4926c45099f52d89d7e41eac015cbd180ed",
+    "aliasOf": "ahe"
+  },
+  {
+    "id": "portraits.P02",
+    "path": "/assets/portraits/P02.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "8425a71419f56edc98119676e6a6f059345ab02eb542d8ed5cfdc9d1a01b11d6",
+    "aliasOf": "master_luo"
+  },
+  {
+    "id": "portraits.P03",
+    "path": "/assets/portraits/P03.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "137974ed730204086ef9e7d46fdf8407460b87b498939955f56280666972ba7a",
+    "aliasOf": "xu_lan"
+  },
+  {
+    "id": "portraits.P04",
+    "path": "/assets/portraits/P04.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "2064df6f0be12783d39f0932d622303dea8b0d281ffce5b0d0dfd42bfa6b51c6",
+    "aliasOf": "xiaotang"
+  },
+  {
+    "id": "portraits.P05",
+    "path": "/assets/portraits/P05.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "7f9c0bb598eda64515a133d86d50ace6ddf08d87286af6e2208b91230dd8cd0a",
+    "aliasOf": "uncle_chen"
+  },
+  {
+    "id": "portraits.P06",
+    "path": "/assets/portraits/P06.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "fa9a9fac2c3b4703e3ab53440b0eef91ea2ef113d8b8d7b263e687b79af41bda",
+    "aliasOf": "ye_qing"
+  },
+  {
+    "id": "portraits.uncle_chen",
+    "path": "/assets/portraits/uncle_chen.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "7f9c0bb598eda64515a133d86d50ace6ddf08d87286af6e2208b91230dd8cd0a"
+  },
+  {
+    "id": "portraits.xiaoman",
+    "path": "/assets/portraits/xiaoman.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "e3049fac47e2a19ff48e8ce21bc2bbce49bfbd79e7ae243b0ae41dbee50df2db"
+  },
+  {
+    "id": "portraits.xiaotang",
+    "path": "/assets/portraits/xiaotang.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "2064df6f0be12783d39f0932d622303dea8b0d281ffce5b0d0dfd42bfa6b51c6"
+  },
+  {
+    "id": "portraits.xu_lan",
+    "path": "/assets/portraits/xu_lan.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "137974ed730204086ef9e7d46fdf8407460b87b498939955f56280666972ba7a"
+  },
+  {
+    "id": "portraits.ye_qing",
+    "path": "/assets/portraits/ye_qing.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "fa9a9fac2c3b4703e3ab53440b0eef91ea2ef113d8b8d7b263e687b79af41bda"
+  },
+  {
+    "id": "portraits.zhou",
+    "path": "/assets/portraits/zhou.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 384,
+    "height": 384,
+    "pivot": [
+      192,
+      384
+    ],
+    "sha256": "571e28ff193e352da7259f0b9ae2a5ff708c6f41437b93e65580fd4ab6eca253"
+  },
+  {
+    "id": "portraits-v2.ahe",
+    "path": "/assets/portraits-v2/ahe.webp",
+    "sha256": "e72bea59eaa2a83f5b3a80540b4db8f804213623bdbabf102c6489a92c318846",
+    "width": 397,
+    "height": 396,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "portraits-v2.ajin",
+    "path": "/assets/portraits-v2/ajin.webp",
+    "sha256": "aa5a60bf1444b5f37e2eefe066dc3f8188cca2e351181026dfa35011a78fda26",
+    "width": 397,
+    "height": 397,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "portraits-v2.aunt_chen",
+    "path": "/assets/portraits-v2/aunt_chen.webp",
+    "sha256": "1eb0a5dd6eaa05aba2f738d6c32cf472a8859999a2c449af9e90a1d8c74844f8",
+    "width": 396,
+    "height": 396,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "portraits-v2.master_luo",
+    "path": "/assets/portraits-v2/master_luo.webp",
+    "sha256": "87c02b2bbc5ede2f90eb4685978cb8db6e656f182cd4fb88cbec93657064545c",
+    "width": 396,
+    "height": 396,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "portraits-v2.owner",
+    "path": "/assets/portraits-v2/owner.webp",
+    "sha256": "a68ef67bc5aeb9f324753f73ea70368ee8e91a23767a7a8017dbfab343493572",
+    "width": 512,
+    "height": 512,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "portraits-v2.uncle_chen",
+    "path": "/assets/portraits-v2/uncle_chen.webp",
+    "sha256": "76bfcd664069eed86375b72c7f79044416f17a03c2178c89e158554e29e6d13d",
+    "width": 396,
+    "height": 397,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "portraits-v2.xiaoman",
+    "path": "/assets/portraits-v2/xiaoman.webp",
+    "sha256": "bb4cac491f137174adf7214d2b09003b9fadb203e30280d5742e12737adea512",
+    "width": 397,
+    "height": 396,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "portraits-v2.xiaotang",
+    "path": "/assets/portraits-v2/xiaotang.webp",
+    "sha256": "8954585ce0439693dd038216a143d82e54657340af8b5a4e7cc2611a6ac4c38f",
+    "width": 397,
+    "height": 397,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "portraits-v2.xu_lan",
+    "path": "/assets/portraits-v2/xu_lan.webp",
+    "sha256": "de81c1289973a85b69b80138b4d1b2627bdcb43dee9a2a31ce074543611b2b48",
+    "width": 396,
+    "height": 397,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "portraits-v2.ye_qing",
+    "path": "/assets/portraits-v2/ye_qing.webp",
+    "sha256": "671852b5f836a39162265cceee86d127a10c7b83a05ff6b9a602c27d4051640f",
+    "width": 397,
+    "height": 397,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "portraits-v2.zhou",
+    "path": "/assets/portraits-v2/zhou.webp",
+    "sha256": "febf7af2763783c6b9533c65fb1f41537f95a2e35cce68e143cc08d0eb5299f3",
+    "width": 397,
+    "height": 396,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "repairs.pier_board_new",
+    "path": "/assets/repairs/pier_board_new.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      128,
+      256
+    ],
+    "sha256": "9bf389e7b694a310fcc659077fb84874027117fd1fcd8adea292969fa95cb6f1",
+    "repairId": "pier_board",
+    "completed": true
+  },
+  {
+    "id": "repairs.pier_board_old",
+    "path": "/assets/repairs/pier_board_old.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      128,
+      256
+    ],
+    "sha256": "70d02c9e085a09b226fa5ab1ea59bcb5d1a562cdcc6fb44b7c55cd320d6c6210",
+    "repairId": "pier_board",
+    "completed": false
+  },
+  {
+    "id": "repairs.pier_light_new",
+    "path": "/assets/repairs/pier_light_new.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      128,
+      256
+    ],
+    "sha256": "0284da393f998b4aeb063c1c65403823e6b7cdea60e46f08c94d5acf97bf16b8",
+    "repairId": "pier_light",
+    "completed": true
+  },
+  {
+    "id": "repairs.pier_light_old",
+    "path": "/assets/repairs/pier_light_old.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      128,
+      256
+    ],
+    "sha256": "183b47102cbd3c2030f0120a84f9a461b027a378533e65f5b83dfaa6792e7f06",
+    "repairId": "pier_light",
+    "completed": false
+  },
+  {
+    "id": "repairs.pier_roof_new",
+    "path": "/assets/repairs/pier_roof_new.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      128,
+      256
+    ],
+    "sha256": "7631e63c8abde0f0872db615f9584c9803960a9a260c7099dbd1e2974ba9b735",
+    "repairId": "pier_roof",
+    "completed": true
+  },
+  {
+    "id": "repairs.pier_roof_old",
+    "path": "/assets/repairs/pier_roof_old.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      128,
+      256
+    ],
+    "sha256": "cbcb6a2e26849e2bda2cbcc4a178d5aae625014e6fc05c4c59a1682d75a87d18",
+    "repairId": "pier_roof",
+    "completed": false
+  },
+  {
+    "id": "repairs-v2.pier_board-new",
+    "path": "/assets/repairs-v2/pier_board-new.webp",
+    "sha256": "6d1921eb376011cdfe007b337dd8c0cfa6fa8f8611f27c41e3995aadb709b68d",
+    "width": 512,
+    "height": 512,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "repairs-v2.pier_board-old",
+    "path": "/assets/repairs-v2/pier_board-old.webp",
+    "sha256": "d40e312161056a961b65bb0e1dc0eac44ade3a44b2eda48919d21dcaae7ee3e8",
+    "width": 512,
+    "height": 512,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "repairs-v2.pier_light-new",
+    "path": "/assets/repairs-v2/pier_light-new.webp",
+    "sha256": "815beb7ce024c71d2487a952bb73be5989d0de1adb307ebcb4d1f71478b8c7f7",
+    "width": 512,
+    "height": 512,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "repairs-v2.pier_light-old",
+    "path": "/assets/repairs-v2/pier_light-old.webp",
+    "sha256": "845ba1be9d805776b970e52efda1ce7b0b1f0fe4fc68a7b1bccf23c3986892ca",
+    "width": 512,
+    "height": 512,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "repairs-v2.pier_roof-new",
+    "path": "/assets/repairs-v2/pier_roof-new.webp",
+    "sha256": "657297ae3425002bc9705d9e2103a80083d315e0003f127e3719883c77576cd7",
+    "width": 512,
+    "height": 512,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "repairs-v2.pier_roof-old",
+    "path": "/assets/repairs-v2/pier_roof-old.webp",
+    "sha256": "cf50f5dc352d9d95ac70a2df87ab75fb334f936ecc875585943fe43f743a6044",
+    "width": 512,
+    "height": 512,
+    "sourceType": "generated",
+    "sourceUrl": null,
+    "author": "候潮小馆项目（AI辅助生成）",
+    "license": "project-generated",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "assets/source/visual-v2/prompts.json",
+    "postprocess": "scripts/prepare-visual-v2.py"
+  },
+  {
+    "id": "tiles.passage_0",
+    "path": "/assets/tiles/passage_0.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "85e0d036c62dcd7e95c0f35420a2e00226c6c6804370f75e6bb7bf6398995853",
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "tiles.passage_1",
+    "path": "/assets/tiles/passage_1.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "1c4b283251b92f07cf910db76e740efc503bba54fc1a879026b000b766e6bf38",
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "tiles.terrace_0",
+    "path": "/assets/tiles/terrace_0.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "d6d3f50d206de1447d6f12402d8a952e66fa9cb7aeaff95f3ee261a6c0662714",
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "tiles.terrace_1",
+    "path": "/assets/tiles/terrace_1.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "d9b2765289adb5b7ff267b31fd29ed8bd25850266cdbf306aecd49ac88119acb",
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "tiles.terrace_2",
+    "path": "/assets/tiles/terrace_2.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "6356c5de38069b89fc589368d623c4afb94b2bf47cc029910ae65e0d58b38df7",
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "tiles.terrace_3",
+    "path": "/assets/tiles/terrace_3.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "ead7319cfcfc1526386ffceeca07712781926017ce5972147bc3cc69f6edf5a4",
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "tiles.threshold_0",
+    "path": "/assets/tiles/threshold_0.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "d7d8ead9f10c3de02ca9c379c530b1648d0c78ec9c608207c22f6c1c4cead5cf",
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "tiles.threshold_1",
+    "path": "/assets/tiles/threshold_1.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "d4809344ac864cd8af67ee5aa398a915b5aa4e866f69a9e1a6afa5c84be34257",
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "tiles.wood_0",
+    "path": "/assets/tiles/wood_0.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "6011bd97ccec9ec4271051304f2ea121393577ae5739fe866d247f7e3e9aef4e",
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "tiles.wood_1",
+    "path": "/assets/tiles/wood_1.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "a3421ae3b73233fa739d3d32860c2a78a57fbdc74b16708701864a4f38979067",
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "tiles.wood_2",
+    "path": "/assets/tiles/wood_2.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "24ab759ea2c4f83acd9540c2e80b8c7b3ab643eb8a3af512bccbf9584009333c",
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "tiles.wood_3",
+    "path": "/assets/tiles/wood_3.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "ec637361d570d577705a20ed1d453dfec14523cb6e02f1a7b512a9135cfd652c",
+    "footprint": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "ui.arrival",
+    "path": "/assets/ui/arrival.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "592e8c017c05edce43c2e631b7c9886667d930def9093248555843e38b2a5b18"
+  },
+  {
+    "id": "ui.book",
+    "path": "/assets/ui/book.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "96b2f91cfa44c88761afbc3c0e40fab4672407f8cea8407c65768b3fbc5fdf64"
+  },
+  {
+    "id": "ui.box",
+    "path": "/assets/ui/box.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "0685c6859275daa6648cfc739ef7f954570f51789a1693d4f0b1d4d135e45223"
+  },
+  {
+    "id": "ui.check",
+    "path": "/assets/ui/check.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "8e2afe52c192153f1ce2c32c623774011a97e5d35ca32d7334a093ab6110ac23"
+  },
+  {
+    "id": "ui.clean",
+    "path": "/assets/ui/clean.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "7378ad93465ccfb25064dcf65eb250631ec0442536fb6bd25787b39bc168dc77"
+  },
+  {
+    "id": "ui.clock",
+    "path": "/assets/ui/clock.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "452c4ef5730e8b2ee6abf6207496898bc002f0beb819a3144f786e71ff81fd66"
+  },
+  {
+    "id": "ui.close",
+    "path": "/assets/ui/close.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "7e1e48e6bbd1bfa866dbbcd9cd0d1a9cf4345ba9f9b9bfa5da202579b75d96ed"
+  },
+  {
+    "id": "ui.cook",
+    "path": "/assets/ui/cook.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "5736b7dc987cf97e48d41ff4ee892e2fa9c3942636d8a866fbf3eefd5441c3d4"
+  },
+  {
+    "id": "ui.departure",
+    "path": "/assets/ui/departure.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "66e40b0facee7286f920df49b07113d0829077ee7a7c8b0c897a0bc5c804d78a"
+  },
+  {
+    "id": "ui.fast",
+    "path": "/assets/ui/fast.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "b3e4bb2c108ee2f4f4ba20c7764cbfebd46398c7847ff3fa10dcf5cf9a2047c7"
+  },
+  {
+    "id": "ui.heart",
+    "path": "/assets/ui/heart.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "778d4fb2449739bd5ca2decad9f1687722ce95fb6043fb0832646d620eea3d89"
+  },
+  {
+    "id": "ui.key",
+    "path": "/assets/ui/key.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "1790040b69a89350c73de835073bc748f1853a6cad5aeeb010a02853fd252bda"
+  },
+  {
+    "id": "ui.meal",
+    "path": "/assets/ui/meal.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "592e1f6e5695fbac1e420c5b8d4e36c2527422a117b16e6a72285efc0d74d595"
+  },
+  {
+    "id": "ui.money",
+    "path": "/assets/ui/money.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "5978785f48dc5ac336653501fcd7885005ffbe22f17063533a4b2305a12211a2"
+  },
+  {
+    "id": "ui.moon",
+    "path": "/assets/ui/moon.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "9750cf6391115481f1011fa41a8f8ddb34f604aa82d465e7626f6292ba25435d"
+  },
+  {
+    "id": "ui.pause",
+    "path": "/assets/ui/pause.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "77c65c8c0488d836cbd8c306de860d2624d72c31e6904fa4886fe0a4b95e942f"
+  },
+  {
+    "id": "ui.play",
+    "path": "/assets/ui/play.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "d8fd833a8aebf7612d591c523e0b678f4761623a192fea74a841661a60e094b8"
+  },
+  {
+    "id": "ui.rain",
+    "path": "/assets/ui/rain.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "f673cf8b351c86edc5babaec92249cb89c01178756644e36252a0bdbbb27901b"
+  },
+  {
+    "id": "ui.rest",
+    "path": "/assets/ui/rest.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "a45469cd7634a1aeb468c04da698eb2bca9a9cf8b69ed23a30758e05753f0ee4"
+  },
+  {
+    "id": "ui.ship",
+    "path": "/assets/ui/ship.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "e1cf9a088e07c0096f2fb4d4d043e3cd4a5edee172238b3df403e23d9ecaf954"
+  },
+  {
+    "id": "ui.sun",
+    "path": "/assets/ui/sun.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "0551005276ead499bfc7699b1a56548e84f7cb050f5ea41122ce99a24d383f67"
+  },
+  {
+    "id": "ui.tea",
+    "path": "/assets/ui/tea.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "5e305cac4e3ee99ffd61711f7842aec36a3bbab179efba471f2ed7b80e180cd8"
+  },
+  {
+    "id": "ui.warning",
+    "path": "/assets/ui/warning.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "2f1c620feb04204d37a9e11594ea656d38a2239d3c1d26f514e133b13d65348c"
+  },
+  {
+    "id": "ui.wind",
+    "path": "/assets/ui/wind.svg",
+    "sourceType": "original-procedural-vector",
+    "sourceUrl": null,
+    "author": "候潮小馆 project",
+    "license": "project-original",
+    "licenseFile": "/licenses/ASSET_LICENSES.md",
+    "generationRecord": "scripts/generate-assets.mjs",
+    "width": 64,
+    "height": 64,
+    "pivot": [
+      32,
+      64
+    ],
+    "sha256": "0872fd4f727c227d49f10c86718c0f4a0076b5aebd58ac7383cd7747d18c85ca"
+  }
+]
