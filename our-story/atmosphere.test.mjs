@@ -308,10 +308,12 @@ test("admin can add and select a distinct persona, review its draft and publish 
 		await w.happyDOM.close();
 	});
 	const { api, sql, calls } = setup(t);
-	const request = (path, opts) =>
-		path === "/budget"
-			? { buckets: {}, photoBytes: 0, databaseBytes: 0 }
-			: api(path.slice("/integrations".length), opts?.body);
+	let budgetReads = 0;
+	const request = (path, opts) => {
+		if (path !== "/budget") return api(path.slice("/integrations".length), opts?.body);
+		if (++budgetReads === 1) throw Error("用量暂时不可用");
+		return { buckets: {}, photoBytes: 0, databaseBytes: 0 };
+	};
 	await renderIntegrations(panel, "integrations", {
 		api: request,
 		admin: true,
@@ -336,6 +338,9 @@ test("admin can add and select a distinct persona, review its draft and publish 
 	};
 	set("编辑成员", "");
 	set("角色名", "夜航");
+	await click("重新读取用量");
+	assert.equal(budgetReads, 2);
+	assert.equal(field("角色名").value, "夜航");
 	set("人设与说话风格", "用一句俏皮的日常比喻");
 	set("文字或表情头像", "✨");
 	assert.match(await click("保存成员"), /已保存成员/);

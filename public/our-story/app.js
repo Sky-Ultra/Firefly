@@ -212,7 +212,17 @@ async function api(path, options = {}) {
 		requestHeaders.set("Content-Type", "application/json");
 		request.body = JSON.stringify(body);
 	}
-	const result = await fetch("/api/story" + path, request);
+	const url = "/api/story" + path;
+	let result = await fetch(url, request);
+	// Some edge failures arrive as Cloudflare's HTML 1101 page before the API can reply.
+	if (
+		!mutation && (path === "/integrations" || path === "/budget") &&
+		result.status === 500 && result.headers.get("content-type")?.includes("text/html") &&
+		/\b1101\b/.test(await result.clone().text().catch(() => ""))
+	) {
+		await new Promise((resolve) => setTimeout(resolve, 350 + Math.random() * 250));
+		result = await fetch(url, request);
+	}
 	const data = await result.json().catch(() => null);
 	if (!result.ok) {
 		if (result.status === 401) clearSession();
