@@ -1,0 +1,86 @@
+---
+import { Icon } from "astro-icon/components";
+import StoryDocument from "../../components/our-story/StoryDocument.astro";
+import StoryPerson from "../../components/our-story/StoryPerson.astro";
+import { sections } from "../../components/our-story/sections";
+import { relationshipConfig as couple } from "../../config/relationshipConfig";
+
+const units = [
+	["years", "年"],
+	["months", "月"],
+	["days", "天"],
+	["hours", "时"],
+	["minutes", "分"],
+	["seconds", "秒"],
+] as const;
+const visibleUnits = units.filter(
+	([key]) =>
+		key !== "days" ||
+		!couple.frozen ||
+		couple.frozenDuration?.days !== undefined,
+);
+const date = couple.startAt.split("T")[0];
+---
+<StoryDocument>
+	<div data-story-home>
+		<section class="story-hero" aria-labelledby="story-title">
+			<p class="story-kicker"><i></i> WELCOME TO OUR LITTLE WORLD <i></i></p>
+			<h1 id="story-title">我们的<em>小宇宙</em></h1>
+			<p class="story-subtitle">当你的发丝微乱，有阵风吹过，那是我在远处想念你</p>
+			<story-heart data-heart={couple.heart || "❤️"}>
+				<div class="story-couple">
+					<StoryPerson person={couple.people[0]} />
+					<div class="story-love">
+						<div class="story-heart-wrap">
+							<button type="button" data-story-heart-button class="story-heart-button" aria-label="点亮爱心，送上祝福" title="点亮爱心，送上祝福"><Icon name="mdi:heart" /></button>
+							<span data-story-particles aria-hidden="true"></span>
+						</div>
+						<span class="story-label">LOVE</span>
+					</div>
+					<StoryPerson person={couple.people[1]} right />
+				</div>
+				<div class="story-letter">
+					<p class="story-quote"><Icon name="mdi:heart" />晓看天色暮看云，行也思君，坐也思君</p>
+					<div class="story-clock" role="timer" aria-label="相伴时间" aria-live="off" data-story-start={couple.startAt} data-frozen={String(Boolean(couple.frozen))}>
+						{visibleUnits.map(([key, unit], index) => <>
+							{index > 0 && <i aria-hidden="true">:</i>}
+							<span><strong data-unit={key}>{couple.frozen ? (couple.frozenDuration?.[key] ?? 99) : "0"}</strong> {unit}</span>
+						</>)}
+					</div>
+					<p class="story-start">始于 <time datetime={couple.startAt}>{date.replaceAll("-", ".")}</time>{couple.frozen && " · 计时已暂停"}</p>
+					<div class="story-ledger">
+						<div class="story-ledger-title"><span>LOVE LETTER</span><i></i>心动珍藏</div>
+						<p role="status" data-story-heart-status>点亮爱心，把此刻的想念留在这里</p>
+						<dl>
+							<div><dd data-story-heart-today>—</dd><dt>今日心动</dt></div>
+							<div><dd data-story-heart-people>—</dd><dt>祝福人数</dt></div>
+							<div><dd data-story-heart-owner>—</dd><dt>主人心动</dt></div>
+							<div><dd data-story-heart-count>—</dd><dt>累计心动</dt></div>
+						</dl>
+						<button class="story-sync" type="button" data-story-heart-sync><Icon name="mdi:refresh" />刷新心动数</button>
+					</div>
+				</div>
+			</story-heart>
+		</section>
+		<section class="story-features" aria-labelledby="story-space">
+			<div class="story-section-head"><div><p class="story-label">OUR SPACE</p><h2 id="story-space">我们的专属空间</h2></div><p>与你的日常，就是奇迹...！！</p></div>
+			<div class="story-cards">
+				{sections.map(section => <a class:list={["story-feature",section.tone]} href={(section.private ? "/our-story/admin/" : "/our-story/") + "#" + section.id}>
+					<div class="story-feature-top"><span class="story-feature-icon"><Icon name={section.icon} /></span>{section.private && <span class="story-private"><Icon name="mdi:lock-outline" />仅双方可见</span>}</div>
+					<h3>{section.title}</h3><p>{section.description}</p><Icon name="mdi:arrow-right" class="story-card-arrow" />
+				</a>)}
+			</div>
+			{[
+				{ key: "memories", heading: "最近的点点滴滴", label: "LATEST MOMENTS", section: "memories", link: "全部回忆" },
+				{ key: "wishes", heading: "最近发布的心愿", label: "LATEST WISHES", section: "shop", link: "全部心愿" },
+			].map(group => <section class="story-recent" data-recent={group.key} aria-labelledby={"recent-" + group.key} hidden>
+				<div class="story-section-head">
+					<div><p class="story-label">{group.label}</p><h2 id={"recent-" + group.key}>{group.heading}</h2></div>
+					<a href={"#" + group.section}>{group.link} <Icon name="mdi:arrow-right" /></a>
+				</div>
+				<ul data-recent-list></ul>
+			</section>)}
+			<blockquote class="story-note"><span aria-hidden="true">“</span>愿我如星君如月，夜夜流光相皎洁</blockquote>
+		</section>
+	</div>
+</StoryDocument>

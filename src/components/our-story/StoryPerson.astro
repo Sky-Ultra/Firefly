@@ -1,0 +1,22 @@
+---
+import type { RelationshipPersonConfig } from "../../types/relationshipConfig";
+import ImageWrapper from "../common/ImageWrapper.astro";
+
+interface Props {
+	person: RelationshipPersonConfig;
+	right?: boolean;
+}
+const { person, right = false } = Astro.props;
+const blur = right ? Math.max(0, person.avatarBlur ?? 0) : 0;
+---
+<article class:list={["story-person", { right }]}>
+	<div class="story-avatar" style={`--blur:${blur}px;--scale:${blur ? 1.2 : 1}`}>
+		{person.avatar ? <ImageWrapper src={person.avatar} alt={person.avatarAlt || person.name} loading="eager" class="story-photo" widths={[120,240]} sizes="120px" /> : <span>{Array.from(person.name.trim())[0] || "?"}</span>}
+		{right && person.avatar && <span class="story-avatar-slash" aria-hidden="true">/</span>}
+	</div>
+	<div class="story-person-text">
+		<p class="story-label">{right ? "GIRL" : "BOY"}</p>
+		<h2>{person.name}</h2>
+		<p>{right ? "我们的旅途未完待续..." : "只属于我的蒙娜丽莎..."}</p>
+	</div>
+</article>

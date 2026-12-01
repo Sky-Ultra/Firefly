@@ -1,0 +1,22 @@
+{
+  "id": "/our-story/",
+  "name": "恋爱纪实 · 我们的小宇宙",
+  "short_name": "恋爱纪实",
+  "scope": "/our-story/",
+  "start_url": "/our-story/",
+  "display": "standalone",
+  "background_color": "#fff7fa",
+  "theme_color": "#ce577c",
+  "icons": [
+    {
+      "src": "/our-story/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/our-story/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
