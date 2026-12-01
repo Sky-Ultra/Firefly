@@ -163,37 +163,56 @@ export async function renderIntegrations(panel, section, { api, admin }) {
 		"今日互动预算",
 		"只统计恋爱纪实，按北京时间 08:00 重置。小批预留中可能包含尚未使用的额度。",
 	);
-	const budget = await api("/budget");
-	usage.append(
-		el(
-			"p",
-			"相册 " +
-				(budget.photoBytes / 1048576).toFixed(1) +
-				" / 80 MiB · 数据库 " +
-				(budget.databaseBytes / 1048576).toFixed(1) +
-				" MiB",
-		),
-	);
-	for (const [key, v] of Object.entries(budget.buckets)) {
-		const names = {
-			visitorRequests: "访客请求",
-			adminRequests: "管理请求",
-			authRequests: "登录及初始化",
-			visitorMutations: "访客写入批次",
-			adminMutations: "管理写入批次",
-		};
+	renderAtmosphere(state, { el, ctrl, group, action, post });
+	const budgetStatus = el("p", "正在读取用量…");
+	budgetStatus.setAttribute("role", "status");
+	const retry = button("重新读取用量");
+	retry.hidden = true;
+	usage.append(budgetStatus, retry);
+	async function loadBudget() {
+		retry.hidden = true;
+		let budget;
+		try {
+			budget = await api("/budget");
+		} catch (error) {
+			budgetStatus.textContent = error.message || "未能读取用量。";
+			retry.hidden = false;
+			return;
+		}
+		budgetStatus.remove();
+		retry.remove();
 		usage.append(
 			el(
 				"p",
-				(names[key] || v.label || key) +
-					" · 已用 " +
-					(v.usedExact ? v.used : v.used + "–" + v.usedUpperBound) +
-					"，已预留 " +
-					v.reserved +
-					" / " +
-					v.limit,
+				"相册 " +
+					(budget.photoBytes / 1048576).toFixed(1) +
+					" / 80 MiB · 数据库 " +
+					(budget.databaseBytes / 1048576).toFixed(1) +
+					" MiB",
 			),
 		);
+		for (const [key, v] of Object.entries(budget.buckets)) {
+			const names = {
+				visitorRequests: "访客请求",
+				adminRequests: "管理请求",
+				authRequests: "登录及初始化",
+				visitorMutations: "访客写入批次",
+				adminMutations: "管理写入批次",
+			};
+			usage.append(
+				el(
+					"p",
+					(names[key] || v.label || key) +
+						" · 已用 " +
+						(v.usedExact ? v.used : v.used + "–" + v.usedUpperBound) +
+						"，已预留 " +
+						v.reserved +
+						" / " +
+						v.limit,
+				),
+			);
+		}
 	}
-	renderAtmosphere(state, { el, ctrl, group, action, post });
+	retry.addEventListener("click", loadBudget);
+	await loadBudget();
 }
