@@ -1,5 +1,6 @@
 // Native SQLite port of OurStory's wish shop, affinity journal and cycle journal.
 // Default prompts and wish presets © 2026 Keeleycenc, MIT (see ./LICENSE).
+import { initWishCovers, storeWishCover } from "./wish-covers.mjs";
 import { digest, fail } from "./security.mjs";
 
 const DAY = 86400000;
@@ -147,6 +148,7 @@ export function initPersonal(sql) {
 		"CREATE INDEX IF NOT EXISTS ps_diary_by_day ON ps_diary(role,day)",
 	])
 		sql.exec(ddl);
+	initWishCovers(sql);
 	if (first(sql, "SELECT id FROM ps_config WHERE id=1")) return;
 	for (const [title, description, redeemMode = "confirm"] of defaultPresets)
 		sql.exec(
@@ -209,7 +211,7 @@ function shop(sql, params, admin) {
 		sql,
 		params,
 		"catalog",
-		"SELECT id,title,description,price,mode,deadline FROM ps_wishes WHERE visible=1 AND state='listed' AND deadline>? ORDER BY id DESC",
+		"SELECT id,title,description,price,mode,deadline,(SELECT wishId FROM ps_wish_covers WHERE wishId=ps_wishes.id) AS cover FROM ps_wishes WHERE visible=1 AND state='listed' AND deadline>? ORDER BY id DESC",
 		Date.now(),
 	);
 	if (!admin) return { catalog };
@@ -217,7 +219,7 @@ function shop(sql, params, admin) {
 		sql,
 		params,
 		"wishes",
-		"SELECT * FROM ps_wishes ORDER BY id DESC",
+		"SELECT w.*,(SELECT wishId FROM ps_wish_covers WHERE wishId=w.id) AS cover FROM ps_wishes w ORDER BY id DESC",
 	);
 	for (const w of wishes.items)
 		if (w.state !== "used" && w.deadline <= Date.now()) w.state = "expired";
@@ -306,10 +308,11 @@ function writeShop(sql, action, b) {
 				number(b.validDays, 1, 3650),
 				now,
 			];
-			sql.exec(
-				"INSERT INTO ps_wishes(title,description,mode,seller,price,visible,state,deadline,valid_days,updated) VALUES(?,?,?,?,?,?,'listed',?,?,?)",
+			const [wish] = sql.exec(
+				"INSERT INTO ps_wishes(title,description,mode,seller,price,visible,state,deadline,valid_days,updated) VALUES(?,?,?,?,?,?,'listed',?,?,?) RETURNING id",
 				...fields,
 			);
+			if (b.cover != null) storeWishCover(sql, wish.id, b.cover);
 			return;
 		}
 		case "redeem":
@@ -785,7 +788,9 @@ export async function handlePersonal({
 		return json(data);
 	}
 	if (method !== "POST" || !action) fail(405, "请求方式有误。");
-	const b = await input(8192);
+	const b = await input(
+		section === "shop" && action === "publish" ? 1024 * 1024 + 8192 : 8192,
+	);
 	if (typeof b.token !== "string" || !/^[a-zA-Z0-9-]{16,80}$/.test(b.token))
 		fail(400, "缺少有效的提交编号。");
 	const fingerprint = await digest(`${path}\n${JSON.stringify(b)}`);

@@ -5,8 +5,8 @@ export const relationshipConfig: RelationshipConfig = {
 	// 后续请替换为真实标题
 	title: "恋爱计时",
 	titleEn: "Relationship Timer",
-	// 2026 年 2 月 6 日悉尼时间零点起算；明确时区可避免访客所在地不同导致日期偏移
-	startAt: "2026-02-06T00:00:00+11:00",
+	// 2022 年 12 月 1 日悉尼时间零点起算；明确时区可避免访客所在地不同导致日期偏移
+	startAt: "2022-12-01T00:00:00+11:00",
 	// 暂时冻结展示；恢复计时时将 frozen 改为 false 即可
 	frozen: true,
 	frozenDuration: {

@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import motionCss from "../../../public/our-story/motion.css?raw";
 import storyCss from "../../../public/our-story/story.css?raw";
 import { siteConfig } from "../../config/siteConfig";
 
@@ -12,8 +13,20 @@ const home = "/our-story/";
 const links = [
 	{ label: "首页", section: "home", icon: "mdi:home-outline" },
 	{ label: "点点滴滴", section: "memories", icon: "mdi:camera-outline" },
+	{
+		label: "心有灵犀",
+		section: "affinity",
+		icon: "mdi:creation-outline",
+		private: true,
+	},
 	{ label: "纪念日", section: "anniversaries", icon: "mdi:calendar-heart" },
-	{ label: "留言信箱", section: "messages", icon: "mdi:email-outline" },
+	{
+		label: "花信如期",
+		section: "cycles",
+		icon: "mdi:calendar-month-outline",
+		private: true,
+	},
+	{ label: "心意商城", section: "shop", icon: "mdi:storefront-outline" },
 ];
 ---
 <!doctype html>
@@ -31,6 +44,8 @@ const links = [
 		<script is:inline>
 			(() => {
 				const root = document.documentElement;
+				root.classList.add("has-js");
+				if (!document.referrer || new URL(document.referrer).origin !== location.origin || performance.getEntriesByType("navigation")[0]?.type === "reload") root.classList.add("nav-arrival");
 				let mode = root.dataset.mode;
 				let hue = root.dataset.hue;
 				try {
@@ -43,30 +58,60 @@ const links = [
 			})();
 		</script>
 		<style is:inline set:html={storyCss}></style>
+		<style is:inline set:html={motionCss}></style>
 		<link rel="stylesheet" href="/our-story/content.css" />
 		<link rel="stylesheet" href="/our-story/personal.css" />
 	</head>
 	<body data-no-swup data-story-page={admin ? "admin" : "home"}>
 		<a class="story-skip" href="#story-main">跳到主要内容</a>
-		<div class="story-sky" aria-hidden="true">
-			<i class="story-orbit west"></i><i class="story-orbit east"></i>
-			{[[8,24],[13,67],[25,13],[33,76],[69,18],[79,83],[87,46],[95,23]].map(([left,top],index) =>
-				<i class="story-star" style={`left:${left}%;top:${top}%;animation-delay:-${index}s`}></i>
-			)}
-			<Icon class="sky-heart heart-west" name="mdi:heart-outline" /><Icon class="sky-heart heart-east" name="mdi:heart-outline" />
-			<Icon class="sky-spark" name="mdi:creation-outline" />
+		<div class="story-ambience" aria-hidden="true">
+		    <div class="story-ambience-track">
+		        <Icon name="mdi:heart-outline" class="ambience-mark ambience-heart-left" />
+		        <Icon name="mdi:heart-outline" class="ambience-mark ambience-heart-right" />
+		        <Icon name="mdi:heart-outline" class="ambience-mark ambience-heart-low" />
+		        <Icon name="mdi:creation-outline" class="ambience-mark ambience-spark-high" />
+		        <Icon name="mdi:creation-outline" class="ambience-mark ambience-spark-low" />
+		    </div>
+		    <div class="story-ambience-orbits"></div>
+		    <div class="story-ambience-sky">
+		        <span class="ambience-star ambience-star-cross" style="--star-x: 7%; --star-y: 18%; --star-delay: -2s"></span>
+		        <span class="ambience-star" style="--star-x: 15%; --star-y: 25%; --star-delay: -7s"></span>
+		        <span class="ambience-star ambience-star-extra" style="--star-x: 23%; --star-y: 15%; --star-delay: -4s"></span>
+		        <span class="ambience-star ambience-star-cross ambience-star-extra" style="--star-x: 31%; --star-y: 32%; --star-delay: -9s"></span>
+		        <span class="ambience-star ambience-star-extra" style="--star-x: 69%; --star-y: 17%; --star-delay: -3s"></span>
+		        <span class="ambience-star" style="--star-x: 78%; --star-y: 28%; --star-delay: -6s"></span>
+		        <span class="ambience-star ambience-star-cross" style="--star-x: 91%; --star-y: 39%; --star-delay: -5s"></span>
+		        <span class="ambience-star" style="--star-x: 95%; --star-y: 25%; --star-delay: -10s"></span>
+		        <span class="ambience-star ambience-star-extra" style="--star-x: 5%; --star-y: 55%; --star-delay: -1s"></span>
+		        <span class="ambience-star ambience-star-cross" style="--star-x: 16%; --star-y: 67%; --star-delay: -8s"></span>
+		        <span class="ambience-star" style="--star-x: 9%; --star-y: 86%; --star-delay: -5.5s"></span>
+		        <span class="ambience-star ambience-star-extra" style="--star-x: 82%; --star-y: 58%; --star-delay: -2.5s"></span>
+		        <span class="ambience-star ambience-star-cross ambience-star-extra" style="--star-x: 77%; --star-y: 90%; --star-delay: -6.5s"></span>
+		        <span class="ambience-star" style="--star-x: 94%; --star-y: 82%; --star-delay: -8.5s"></span>
+		        <Icon name="mdi:heart" class="ambience-mark ambience-heart-petal ambience-petal-left" />
+		        <Icon name="mdi:heart" class="ambience-mark ambience-heart-petal ambience-petal-top" />
+		        <Icon name="mdi:heart" class="ambience-mark ambience-heart-petal ambience-petal-right" />
+		        <span class="ambience-comet ambience-comet-high"></span>
+		        <span class="ambience-comet ambience-comet-west"></span>
+		        <span class="ambience-comet ambience-comet-east"></span>
+		        <span class="ambience-comet ambience-comet-low"></span>
+		    </div>
 		</div>
-		<header class="story-header">
-			<div class="story-navbar">
-				<a href={home} class="story-brand"><span aria-hidden="true">CC</span> Our Story</a>
-				<nav class="story-links" aria-label="故事导航">
-					{links.map(link => <a href={home + (link.section === "home" ? "" : "#" + link.section)} data-story-nav={link.section} aria-current={!admin && link.section === "home" ? "page" : undefined}>
-						<Icon name={link.icon} />{link.label}
+		<header class="site-nav" id="site-nav">
+			<div class="nav-inner">
+				<div class="nav-brand nav-glass"><a href={home} class="logo" aria-label="故事首页"><span>CC</span> Our Story</a></div>
+				<nav class="nav-glass" id="story-navigation" aria-label="故事导航">
+					<span class="nav-highlight" aria-hidden="true"></span>
+					{links.map(link => <a href={(link.private ? "/our-story/admin/" : home) + (link.section === "home" ? "" : "#" + link.section)} data-story-nav={link.section} aria-current={!admin && link.section === "home" ? "page" : undefined}>
+						<Icon name={link.icon} /><span>{link.label}</span>
 					</a>)}
 				</nav>
-				<div class="story-actions">
-					<button type="button" data-theme-toggle title="切换配色" aria-label="切换配色"><Icon name="mdi:theme-light-dark" /></button>
-					<a class="story-admin-link" href="/our-story/admin/" aria-current={admin ? "page" : undefined}><Icon name="mdi:view-dashboard-outline" /> 管理</a>
+				<div class="nav-actions nav-glass">
+					<button type="button" class="theme-toggle" data-theme-toggle title="切换配色" aria-label="切换配色">
+						<Icon name="mdi:theme-light-dark" class="icon-auto" /><Icon name="mdi:white-balance-sunny" class="icon-sun" /><Icon name="mdi:weather-night" class="icon-moon" />
+					</button>
+					<a class="admin-link" href="/our-story/admin/" aria-label="进入管理" title="进入管理" aria-current={admin ? "page" : undefined}><Icon name="mdi:view-dashboard-outline" /><span>管理</span></a>
+					<button class="nav-menu-toggle" type="button" aria-label="故事导航菜单" aria-controls="story-navigation" aria-expanded="false"><span aria-hidden="true"></span></button>
 				</div>
 			</div>
 		</header>
@@ -84,7 +129,19 @@ const links = [
 			<p>Made with <span aria-hidden="true">♥</span> for the two of us.</p>
 			<a href="/">返回 Firefly <Icon name="mdi:arrow-top-right" /></a>
 		</footer>
+		<button class="to-top" type="button" aria-label="回到顶部" title="回到顶部" hidden><Icon name="mdi:arrow-up" /></button>
+		<script is:inline type="module" src="/our-story/motion.js"></script>
 		<script is:inline type="module" src="/our-story/app.js"></script>
-		{!admin && <script is:inline type="module" src="/our-story/heart.js"></script>}
+		<script>
+			if (!customElements.get("story-markdown-engine")) {
+				customElements.define("story-markdown-engine", class extends HTMLElement {
+					static load() { return import("./markdown.js"); }
+				});
+			}
+		</script>
+		{!admin && <>
+			<script is:inline type="module" src="/our-story/heart.js"></script>
+			<script is:inline type="module" src="/our-story/heart-motion.js"></script>
+		</>}
 	</body>
 </html>

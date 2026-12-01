@@ -5,7 +5,7 @@ import { initContent, handleContent } from "./content.mjs";
 import { initSecurity, json, fail } from "./security.mjs";
 import { anniversaryTiming } from "../public/our-story/content.js";
 
-function setup() {
+function setup(afterInit) {
 	const db = new DatabaseSync(":memory:");
 	const sql = {
 		exec(query, ...args) {
@@ -33,6 +33,7 @@ function setup() {
 	};
 	initSecurity(sql);
 	initContent(sql);
+	afterInit?.(sql);
 	return async function request(
 		path,
 		{
@@ -66,6 +67,49 @@ const png =
 	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4////fwAJ+wP9KobjigAAAABJRU5ErkJggg==";
 const rejects = (promise, status) =>
 	assert.rejects(promise, (e) => e.status === status);
+
+test("body format migration preserves old text, Markdown whitespace, revision and locked visibility", async () => {
+	const api = setup((sql) => {
+		sql.exec("ALTER TABLE story_records DROP COLUMN bodyFormat");
+		sql.exec(
+			"INSERT INTO story_records(kind,title,body,summary,day,mood,location,visibility,category,calendar,yearly,commentsOpen,salt,verifier) VALUES('memories','Old','- literal','','2026-01-01','','','draft','','',0,1,'','')",
+		);
+		initContent(sql);
+		initContent(sql);
+	});
+	const route = "/memories/1";
+	const old = await (await api(route, asAdmin("GET"))).json();
+	assert.equal(old.bodyFormat, "legacy");
+	assert.equal(old.body, "- literal");
+	await api(
+		route,
+		asAdmin("PUT", { ...basic, revision: 1, visibility: "draft" }),
+	);
+	assert.equal(
+		(await (await api(route, asAdmin("GET"))).json()).bodyFormat,
+		"legacy",
+	);
+	const markdown = {
+		...basic,
+		revision: 2,
+		visibility: "locked",
+		password: "word",
+		body: "    code\n\ntext  \n",
+		bodyFormat: "markdown",
+	};
+	await api(route, asAdmin("PUT", markdown));
+	const visible = await (await api(route, asAdmin("GET"))).json();
+	assert.equal(visible.bodyFormat, "markdown");
+	assert.equal(visible.body, markdown.body);
+	assert.equal((await (await api(route)).json()).bodyFormat, undefined);
+	await rejects(
+		api(
+			route,
+			asAdmin("PUT", { ...markdown, revision: 3, bodyFormat: "html" }),
+		),
+		400,
+	);
+});
 
 test("locked lists, detail, media, comments, grants and drafts use the record's current visibility", async () => {
 	const api = setup();

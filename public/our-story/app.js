@@ -257,16 +257,33 @@ async function showRecent() {
 	if (overviewRequested) return;
 	overviewRequested = true;
 	const overview = await api("/overview").catch(() => null);
-	if (!overview) return;
+	if (!overview) { overviewRequested = false; return; }
 	for (const group of home.querySelectorAll("[data-recent]")) {
 		const items = overview[group.dataset.recent];
 		if (!Array.isArray(items)) continue;
-		const destination = group.querySelector("a").hash;
+		const memory = group.dataset.recent === "memories";
 		const list = group.querySelector("[data-recent-list]");
 		for (const item of items.slice(0, 3)) {
-			if (!item?.title) continue;
+			if (!item?.title || !Number.isSafeInteger(item.id)) continue;
 			const link = node("a");
-			link.href = destination;
+			link.href = (memory ? "#memories/" : "#shop/") + item.id;
+			const cover = node("span");
+			cover.className = "story-recent-cover";
+			cover.dataset.kind = memory ? "memory" : "wish";
+			cover.setAttribute("aria-hidden", "true");
+			cover.textContent = memory ? "♡" : "✧";
+			if (Number.isSafeInteger(item.cover)) {
+				const img = node("img");
+				img.alt = "";
+				img.loading = "lazy";
+				img.decoding = "async";
+				img.src = memory
+					? "/api/story/memories/" + item.id + "/photos/" + item.cover
+					: "/api/story/shop/" + item.id + "/cover";
+				img.addEventListener("error", () => img.remove(), { once: true });
+				cover.append(img);
+			}
+			link.append(cover);
 			if (item.day) {
 				const date = node("time", item.day);
 				date.dateTime = item.day;
@@ -353,7 +370,8 @@ async function renderRoute(focus = false) {
 	const version = ++generation;
 	const current = () => version === generation;
 	const hash = location.hash.slice(1);
-	const section = Object.hasOwn(titles, hash) ? hash : "";
+	const detail = !adminPage && /^(memories|shop)\/([1-9]\d{0,12})$/.exec(hash);
+	const section = detail ? detail[1] : Object.hasOwn(titles, hash) ? hash : "";
 	if (!adminPage && privateSections.has(section)) {
 		location.replace("/our-story/admin/#" + section);
 		return;
@@ -363,7 +381,7 @@ async function renderRoute(focus = false) {
 	if (sessionLoading) sessionLoading.hidden = true;
 	workspace.hidden = !adminPage && !section;
 	for (const link of document.querySelectorAll("[data-story-nav]")) {
-		if (!adminPage && link.dataset.storyNav === (section || "home"))
+		if (link.pathname === location.pathname && link.dataset.storyNav === (section || "home"))
 			link.setAttribute("aria-current", "page");
 		else link.removeAttribute("aria-current");
 	}
@@ -403,7 +421,14 @@ async function renderRoute(focus = false) {
 			return;
 		}
 		const refresh = () => current() && renderRoute();
-		const ctx = { api, admin: !!session.admin, refresh };
+		const id = detail ? Number(detail[2]) : undefined;
+		const ctx = {
+			api,
+			admin: !!session.admin,
+			refresh,
+			memoryId: section === "memories" ? id : undefined,
+			wishId: section === "shop" ? id : undefined,
+		};
 		if (section === "password") return authForm(panel, "password", current);
 		if (
 			["memories", "anniversaries", "messages", "manage-content"].includes(

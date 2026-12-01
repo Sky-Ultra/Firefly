@@ -21,3 +21,58 @@
 .story-site .sc-gallery figure { min-width: 0; margin: 0; }
 .story-site .sc-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .65rem; }
 .story-site .sc-gallery figcaption { overflow-wrap: anywhere; margin-block: .3rem; }
+
+.story-site .sc-composer { display: grid; gap: .6rem; min-width: 0; }
+.story-site .sc-composer-head, .story-site .sc-editor-modes, .story-site .sc-format { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.story-site .sc-composer-head { justify-content: space-between; }
+.story-site .sc-composer .sc-editor-modes button, .story-site .sc-composer .sc-format button { padding: .4rem .7rem; font-size: .86rem; }
+.story-site .sc-editor-modes [aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor; }
+.story-site .sc-composer textarea, .story-site .sc-composer > div:has(> .sc-markdown), .story-site .sc-composer > div:has(> .sc-prose) { width: 100%; min-height: 12rem; max-height: 65vh; overflow: auto; resize: vertical; border: 1px solid var(--edge); border-radius: .75rem; padding: .85rem; color: inherit; background: var(--surface); }
+.story-site .sc-composer textarea { font-family: ui-monospace, monospace; line-height: 1.65; }
+.story-site .sc-composer [hidden] { display: none; }
+.story-site .sc-markdown { overflow-wrap: anywhere; line-height: 1.8; }
+.story-site .sc-markdown :is(p, li, td, th) { white-space: pre-line; }
+.story-site .sc-markdown :is(p, ul, ol, pre, blockquote, table, hr) { margin-block: .7em; }
+.story-site .sc-markdown :is(ul, ol) { padding-inline-start: 1.7em; }
+.story-site .sc-markdown li:has(> input[type=checkbox]) { list-style: none; }
+.story-site .sc-markdown li > input[type=checkbox] { margin-inline: -1.35em .35em; width: 1em; min-width: 0; }
+.story-site .sc-markdown li > input + p { display: inline; }
+.story-site .sc-markdown h1, .story-site .sc-markdown h2, .story-site .sc-markdown h3 { margin-block: 1em .45em; line-height: 1.35; }
+.story-site .sc-markdown h1 { font-size: 1.85em; }
+.story-site .sc-markdown a, .story-site .sc-actions a { color: var(--accent); text-decoration: underline; text-underline-offset: .17em; }
+.story-site .sc-markdown blockquote { margin-inline: 0; border-inline-start: .2em solid var(--accent); padding-inline-start: 1em; }
+.story-site .sc-markdown code { background: var(--wash); border-radius: .25em; padding: .12em .3em; white-space: pre-wrap; }
+.story-site .sc-markdown pre { background: var(--wash); padding: .8rem 1rem; border-radius: .65em; overflow-x: auto; }
+.story-site .sc-markdown pre code { white-space: pre; padding: 0; }
+.story-site .sc-markdown table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.story-site .sc-markdown :is(td,th) { border: 1px solid var(--edge); padding: .4em .75em; }
+.story-site .sc-markdown th { background: var(--wash); }
+.story-site .sc-markdown img { max-width: 100%; max-height: 65vh; border-radius: .65rem; }
+.story-site .sc-footnotes { border-top: 1px solid var(--edge); margin-top: 1.25rem; padding-block: .7rem; font-size: .9em; }
+.story-site .sc-footnotes > div + div { margin-top: .6rem; }
+.story-site .sc-footnotes p { display: inline; margin-inline: .4em; }
+.story-site .sc-markdown [contenteditable=true] { min-height: 1.8em; cursor: text; }
+.story-site .sc-markdown [contenteditable=true]:focus { outline: 2px solid var(--accent); outline-offset: .12em; }
+.story-site .sc-detail .sc-photo-open { display: inline-block; max-width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; line-height: 0; border-radius: .65rem; }
+.story-site .sc-gallery .sc-photo-open { display: block; width: 100%; }
+
+.story-site:has(.sc-lightbox[open]) { overflow: hidden; }
+.story-site .sc-lightbox { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: #fff; background: #121016; overflow: hidden; overscroll-behavior: contain; }
+.story-site .sc-lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.story-site .sc-lightbox::backdrop { background: #121016; }
+.story-site .sc-lightbox-bar { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; padding: max(.6rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) .55rem max(1rem, env(safe-area-inset-left)); }
+.story-site .sc-lightbox-count { margin-right: auto; font-variant-numeric: tabular-nums; letter-spacing: .1em; }
+.story-site .sc-lightbox button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #ffffff4a; border-radius: 100%; color: #fff; background: #302d37; cursor: pointer; font: 24px/1 system-ui,sans-serif; }
+.story-site .sc-lightbox button:disabled { opacity: .4; cursor: default; }
+.story-site .sc-lightbox button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.story-site .sc-lightbox button[hidden] { display: none; }
+.story-site .sc-lightbox-prev, .story-site .sc-lightbox-next { position: absolute; z-index: 1; top: calc(50% - 22px); }
+.story-site .sc-lightbox-prev { left: max(.5rem, env(safe-area-inset-left)); }
+.story-site .sc-lightbox-next { right: max(.5rem, env(safe-area-inset-right)); }
+.story-site .sc-lightbox-stage { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; touch-action: none; user-select: none; }
+.story-site .sc-lightbox-stage.is-zoomed { cursor: grab; }
+.story-site .sc-lightbox-stage.is-zoomed:active { cursor: grabbing; }
+.story-site .sc-lightbox-image { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; min-width: 0; object-fit: contain; }
+.story-site .sc-lightbox-message { position: absolute; background: #242027; border-radius: 1em; padding: .3em .8em; }
+.story-site .sc-lightbox-message:empty { display: none; }
+.story-site .sc-lightbox-caption { min-height: 2.5rem; max-height: 22vh; overflow: auto; text-align: center; overflow-wrap: anywhere; margin: 0; padding: .7rem 1rem max(.7rem, env(safe-area-inset-bottom)); }

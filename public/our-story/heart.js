@@ -15,7 +15,10 @@ const bus =
 		? new BroadcastChannel("our-story-hearts")
 		: null;
 const isStory = location.pathname.startsWith("/our-story/");
-const cacheKey = "firefly:our-story:hearts:v1";
+const cacheKey = "firefly:our-story:hearts:v2";
+let selectedRole = "shared",
+	members = null,
+	verifiedRole = false;
 const pauses = new Map();
 const authBus =
 	typeof BroadcastChannel === "function"
@@ -28,6 +31,17 @@ let lane,
 	sessionRevision = 0;
 function roleChanged(admin) {
 	sessionRevision++;
+	members = null;
+	verifiedRole = false;
+	selectedRole = "shared";
+	queued = 0;
+	if (!sending) batch = null;
+	for (const w of widgets) w.resetHistory();
+	if (last) paint(last);
+	if (isStory) {
+		lastAttempt = 0;
+		queueMicrotask(schedule);
+	}
 	lane = typeof admin === "boolean" ? (admin ? "admin" : "visitor") : undefined;
 }
 authBus?.addEventListener("message", (event) => roleChanged(event.data?.admin));
@@ -45,7 +59,18 @@ try {
 		lastRead = snapshot.at;
 	}
 } catch {}
-function remember(data) {
+function remember(response, revision) {
+	const { members: privateStats, accepted, reachedLimit, ...data } = response;
+	if (revision === sessionRevision) {
+		if (members && !privateStats) {
+			for (const w of widgets) w.resetHistory();
+			if (selectedRole !== "shared") queued = 0;
+		}
+		verifiedRole = true;
+		members = privateStats || null;
+		lane = members ? "admin" : "visitor";
+		if (!members) selectedRole = "shared";
+	}
 	const at = Date.now();
 	paint(data);
 	try {
@@ -94,20 +119,39 @@ function paint(data) {
 	)
 		return;
 	last = data;
-	for (const w of widgets)
-		for (const key of ["count", "today", "people", "owner"]) {
+	const view = members?.[selectedRole];
+	const values = {
+		count: data.total,
+		boy: data.boy,
+		girl: data.girl,
+		today: view?.today ?? data.today,
+		participants: view?.streak ?? data.participants,
+		best: view?.activeDays ?? data.best,
+		"display-total": view?.total ?? data.total,
+		days: view?.activeDays ?? data.activeDays,
+		streak: view?.streak ?? data.streak,
+	};
+	for (const w of widgets) {
+		for (const [key, value] of Object.entries(values)) {
 			const el = w.querySelector("[data-story-heart-" + key + "]");
-			const v =
-				data[
-					{
-						count: "total",
-						today: "today",
-						people: "people",
-						owner: "ownerTaps",
-					}[key]
-				];
-			if (el && Number.isSafeInteger(v)) el.textContent = String(v);
+			if (el && Number.isSafeInteger(value)) el.textContent = String(value);
 		}
+		const picker = w.querySelector("[data-story-role-picker]");
+		if (!picker) continue;
+		picker.hidden = !members;
+		picker.querySelector("select").value = selectedRole;
+		w.querySelector("[data-story-stat-participants]").textContent = view
+			? "连续天数"
+			: "祝福人次";
+		w.querySelector("[data-story-stat-best]").textContent = view
+			? "心动天数"
+			: "单日最高";
+		w.querySelector("[data-story-history-caption]").hidden = !!view;
+		const button = w.querySelector("[data-story-heart-button]");
+		const hint = view ? "点亮爱心，留下想念" : "点亮爱心，送上祝福";
+		button.title = hint;
+		button.setAttribute("aria-label", hint);
+	}
 }
 bus?.addEventListener("message", (e) => {
 	lastRead = Date.now();
@@ -117,7 +161,9 @@ async function read(force = false) {
 	if (
 		!visible() ||
 		paused(false) ||
-		(!force && Date.now() - lastRead < (isStory ? 300000 : 1800000)) ||
+		(!force &&
+			(!isStory || verifiedRole) &&
+			Date.now() - lastRead < (isStory ? 300000 : 1800000)) ||
 		inFlight ||
 		Date.now() - lastAttempt < (force ? 8000 : 30000)
 	)
@@ -135,7 +181,7 @@ async function read(force = false) {
 				throw Error();
 			}
 			lastRead = Date.now();
-			remember(data);
+			remember(data, revision);
 		})
 		.catch(() => {
 			if (!last) status("暂时无法同步心动数");
@@ -180,7 +226,12 @@ async function flush() {
 	if (!batch) {
 		const count = Math.min(queued, 20);
 		queued -= count;
-		batch = { id: crypto.randomUUID(), at: Date.now(), count };
+		batch = {
+			id: crypto.randomUUID(),
+			at: Date.now(),
+			count,
+			role: selectedRole,
+		};
 	}
 	sending = true;
 	const revision = sessionRevision;
@@ -195,6 +246,7 @@ async function flush() {
 		if (!res.ok && res.status >= 500) throw Error();
 		const data = await res.json();
 		if (!res.ok) {
+			if (isStory) window.dispatchEvent(new Event("story-heart-stop"));
 			backoff(data, revision);
 			status(data.error || "暂时无法送达。");
 			batch = null;
@@ -202,10 +254,21 @@ async function flush() {
 			return;
 		}
 		lastRead = Date.now();
-		remember(data);
-		bus?.postMessage(data);
+		remember(data, revision);
+		bus?.postMessage(last);
+		if (data.reachedLimit && revision === sessionRevision) {
+			queued = 0;
+			if (isStory)
+				window.dispatchEvent(
+					new CustomEvent("story-heart-limit", {
+						detail: { role: batch.role },
+					}),
+				);
+		}
 		status(
-			data.accepted < batch.count ? "今天的 99 颗心意都已送达。" : "心意已送达",
+			data.reachedLimit || data.accepted < batch.count
+				? "今天的 99 颗心意都已送达。"
+				: "心意已送达",
 		);
 		batch = null;
 		retryDelay = 1200;
@@ -285,7 +348,91 @@ function flourish(w, button) {
 	}
 }
 class StoryHeart extends HTMLElement {
+	historyVersion = 0;
+	resetHistory() {
+		this.historyVersion++;
+		const history = this.querySelector("[data-story-heart-history]");
+		if (!history) return;
+		history.open = false;
+		this.historyBefore = undefined;
+		this.querySelector("[data-story-history-list]").replaceChildren();
+		this.querySelector("[data-story-history-status]").textContent = "";
+		this.querySelector("[data-story-history-more]").hidden = true;
+	}
+	onHistoryToggle = () => {
+		if (this.history.open) this.loadHistory();
+		else this.resetHistory();
+	};
+	async loadHistory() {
+		const message = this.querySelector("[data-story-history-status]");
+		const more = this.querySelector("[data-story-history-more]");
+		const revision = sessionRevision;
+		const version = ++this.historyVersion;
+		const params = new URLSearchParams({ role: selectedRole });
+		if (this.historyBefore) params.set("before", this.historyBefore);
+		more.hidden = true;
+		if (paused(false)) {
+			message.textContent = "今天的读取额度已用完。";
+			return;
+		}
+		message.textContent = "正在读取…";
+		try {
+			const res = await fetch("/api/story/heart/history?" + params, {
+				credentials: "same-origin",
+				cache: "no-store",
+			});
+			const data = await res.json();
+			if (version !== this.historyVersion) return;
+			if (!res.ok) {
+				backoff(data, revision);
+				throw Error(data.error || "读取失败");
+			}
+			const list = this.querySelector("[data-story-history-list]");
+			for (const row of data.days) {
+				const item = document.createElement("li");
+				const date = document.createElement("time");
+				date.dateTime = new Date(row.day * 86400000).toISOString().slice(0, 10);
+				date.textContent = date.dateTime;
+				const amount = document.createElement("span");
+				amount.textContent =
+					row.amount +
+					" 次" +
+					(row.people === undefined ? "" : " · " + row.people + " 人");
+				item.append(date, amount);
+				list.append(item);
+			}
+			this.historyBefore = data.next;
+			more.hidden = !data.next;
+			more.textContent = "更早记录";
+			message.textContent = list.childElementCount ? "" : "还没有心动记录。";
+		} catch (err) {
+			if (version !== this.historyVersion) return;
+			message.textContent = err.message || "暂时无法读取。";
+			more.textContent = "重试";
+			more.hidden = false;
+		}
+	}
+	onRole = (e) => {
+		if (!e.target.matches("[data-story-heart-role]") || !members) return;
+		if (sending || queued || batch) {
+			e.target.value = selectedRole;
+			status("待当前心意送达后即可切换身份。");
+			return;
+		}
+		selectedRole = e.target.value;
+		this.resetHistory();
+		paint(last);
+		status(
+			selectedRole === "shared"
+				? "点亮爱心，送上祝福"
+				: "点亮爱心，把此刻的想念留在这里",
+		);
+	};
 	onTap = (e) => {
+		if (e.target.closest?.("[data-story-history-more]")) {
+			this.loadHistory();
+			return;
+		}
 		if (e.target.closest?.("[data-story-heart-sync]")) {
 			wake();
 			read(true);
@@ -318,8 +465,11 @@ class StoryHeart extends HTMLElement {
 	connectedCallback() {
 		if (widgets.has(this)) return;
 		widgets.add(this);
+		this.history = this.querySelector("[data-story-heart-history]");
+		this.history?.addEventListener("toggle", this.onHistoryToggle);
 		if (last) paint(last);
 		this.addEventListener("click", this.onTap);
+		this.addEventListener("change", this.onRole);
 		if (typeof IntersectionObserver === "function") {
 			this.io = new IntersectionObserver((entries) => {
 				this.isVisible = entries[0].isIntersecting;
@@ -334,7 +484,10 @@ class StoryHeart extends HTMLElement {
 	disconnectedCallback() {
 		this.io?.disconnect();
 		widgets.delete(this);
+		this.history?.removeEventListener("toggle", this.onHistoryToggle);
+		this.resetHistory();
 		this.removeEventListener("click", this.onTap);
+		this.removeEventListener("change", this.onRole);
 		schedule();
 	}
 }

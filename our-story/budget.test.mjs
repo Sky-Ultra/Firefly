@@ -31,8 +31,8 @@ const matches = (e, bucket) =>
 	e.bucket === bucket;
 test("anonymous session reads cannot consume login or admin pools; read batching has a bounded write cost", (t) => {
 	const { budget, ops } = setup(t);
-	for (let i = 0; i < 4000; i++) budget.admit(visit);
-	assert.equal(ops.writes, 201); // one UTC reset + 200 leases of 20
+	for (let i = 0; i < 38000; i++) budget.admit(visit);
+	assert.equal(ops.writes, 1901); // one UTC reset + 1,900 leases of 20
 	const queries = ops.total;
 	for (let i = 0; i < 30; i++)
 		assert.throws(
@@ -46,7 +46,7 @@ test("anonymous session reads cannot consume login or admin pools; read batching
 		() => budget.admit(login),
 		(e) => matches(e, "authRequests"),
 	);
-	for (let i = 0; i < 400; i++) budget.admit(admin);
+	for (let i = 0; i < 1900; i++) budget.admit(admin);
 	assert.throws(
 		() => budget.admit(admin),
 		(e) => matches(e, "adminRequests"),
@@ -56,16 +56,16 @@ test("anonymous session reads cannot consume login or admin pools; read batching
 	assert.equal(s.resetAt, "2026-12-02T00:00:00.000Z");
 	for (const b of Object.values(s.buckets))
 		assert.equal(b.used, b.usedUpperBound);
-	assert.equal(s.buckets.visitorRequests.used, 4000);
-	assert.equal(s.buckets.adminRequests.used, 400);
+	assert.equal(s.buckets.visitorRequests.used, 38000);
+	assert.equal(s.buckets.adminRequests.used, 1900);
 	assert.equal(s.buckets.authRequests.used, 100);
 	assert.equal(s.buckets.visitorMutations.used, 0);
 });
 test("caps count accepted mutation batches and rejected writes leave read slots intact", (t) => {
 	const { budget } = setup(t);
 	for (const [request, name, cap, total] of [
-		[visit, "visitor", 1400, 4000],
-		[admin, "admin", 240, 400],
+		[visit, "visitor", 2100, 38000],
+		[admin, "admin", 400, 1900],
 	]) {
 		const mutate = { ...request, path: "/hearts", method: "POST" };
 		for (let i = 0; i < cap; i++) budget.admit(mutate);
@@ -86,26 +86,26 @@ test("snapshot distinguishes spent slots from abandoned lease capacity after res
 	for (let i = 0; i < 22; i++) budget.admit(visit);
 	const live = budget.snapshot(now).buckets.visitorRequests;
 	assert.deepEqual(live, {
-		limit: 4000,
+		limit: 38000,
 		batch: 20,
 		reserved: 40,
 		used: 22,
 		usedUpperBound: 22,
 		usedExact: true,
-		available: 3978,
+		available: 37978,
 	});
 	const next = new StoryBudget(sql);
 	const after = next.snapshot(now).buckets.visitorRequests;
 	assert.deepEqual(after, {
-		limit: 4000,
+		limit: 38000,
 		batch: 20,
 		reserved: 40,
 		used: 20,
 		usedUpperBound: 40,
 		usedExact: false,
-		available: 3960,
+		available: 37960,
 	});
-	for (let i = 0; i < 3960; i++) next.admit(visit);
+	for (let i = 0; i < 37960; i++) next.admit(visit);
 	assert.throws(
 		() => next.admit(visit),
 		(e) => matches(e, "visitorRequests"),
@@ -114,13 +114,13 @@ test("snapshot distinguishes spent slots from abandoned lease capacity after res
 test("two independent instances can only spend their own leases", (t) => {
 	const { budget, sql } = setup(t);
 	const other = new StoryBudget(sql);
-	for (let i = 0; i < 4000; i++) (i % 2 ? budget : other).admit(visit);
+	for (let i = 0; i < 38000; i++) (i % 2 ? budget : other).admit(visit);
 	for (const b of [budget, other])
 		assert.throws(
 			() => b.admit(visit),
 			(e) => matches(e, "visitorRequests"),
 		);
-	assert.equal(budget.snapshot(now).buckets.visitorRequests.reserved, 4000);
+	assert.equal(budget.snapshot(now).buckets.visitorRequests.reserved, 38000);
 });
 test("UTC day boundaries abandon old local slots and cannot roll storage backward", (t) => {
 	const { budget, sql, db } = setup(t);
