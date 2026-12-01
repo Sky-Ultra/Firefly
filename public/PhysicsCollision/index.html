@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fb">
+  <meta name="description" content="将物理量拖入空白画布，重复组合出平方与立方，让 54 个物理公式化为运动、场与波。">
+  <title>碰撞！ · 互动公式实验室</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><i></i></div>
+        <div class="brand-copy"><strong>碰撞<span class="brand-period">！</span></strong><small>PHYSICS IN MOTION</small></div>
+      </div>
+      <div class="topbar-center" aria-hidden="true"><span class="topbar-line"></span><span>让公式成为一场实验</span><span class="topbar-line"></span></div>
+      <div class="topbar-right"><span class="live-dot"></span><span class="topbar-note">交互式物理实验室</span></div>
+    </header>
+
+    <main class="stage" id="stage" aria-label="交互式物理模拟画布">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="stage-texture" aria-hidden="true"></div>
+      <div class="composition-layer" id="composition-layer" aria-label="画布中的物理量"></div>
+      <div class="effect-layer" id="effect-layer" aria-hidden="true"></div>
+      <div class="reaction-layer" id="reaction-layer" aria-live="polite"></div>
+
+      <div class="stage-eyebrow"><span class="eyebrow-spark">✦</span> LAB / 001 <span class="eyebrow-divider"></span> 互动公式实验室</div>
+      <div class="stage-intro" id="stage-intro"><span class="intro-line"></span>拖动物理量到画布，见证关系如何变成运动<span class="intro-line"></span></div>
+
+      <div class="selected-area" id="selected-area" aria-live="polite">
+        <div class="selected-title"><span>已加入的物理量</span><button class="quiet-button" id="clear-tokens" type="button">清空</button></div>
+        <div class="selected-tokens" id="selected-tokens"></div>
+      </div>
+
+      <button class="trash-drop empty" id="trash-drop" type="button" aria-label="垃圾桶：将已加入的物理量拖到这里删除一个" title="拖入物理量，删除一个">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v6m4-6v6"/></svg>
+        <span>拖入垃圾桶</span>
+      </button>
+
+      <div class="drop-prompt" id="drop-prompt" aria-hidden="true"><span class="drop-icon">＋</span><strong>松开以加入画布</strong><small>让物理量发生联系</small></div>
+
+      <aside class="menu" id="menu" aria-label="物理量和公式菜单">
+        <button class="menu-trigger" id="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-panel">
+          <span class="menu-trigger-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>探索物理量</span><span class="menu-trigger-count" id="menu-count">49</span>
+          <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="menu-panel" id="menu-panel">
+          <div class="panel-heading"><span class="panel-kicker">THE PHYSICS PALETTE</span><strong>万物皆可组合<span class="brand-period">.</span></strong><p>从一个量开始，拼出一个世界。</p></div>
+          <div class="panel-tabs" role="tablist" aria-label="探索内容">
+            <button type="button" class="panel-tab active" data-tab="quantities" role="tab" aria-selected="true">物理量</button>
+            <button type="button" class="panel-tab" data-tab="formulas" role="tab" aria-selected="false">公式图鉴</button>
+            <button type="button" class="panel-tab" data-tab="parameters" role="tab" aria-selected="false">参数调节</button>
+          </div>
+          <div class="panel-content">
+            <div class="panel-view active" id="view-quantities" role="tabpanel">
+              <label class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="quantity-search" type="search" placeholder="搜索物理量 / 符号" autocomplete="off"></label>
+              <div class="category-filters" id="quantity-filters"></div>
+              <div class="quantity-list" id="quantity-list"></div>
+            </div>
+            <div class="panel-view" id="view-formulas" role="tabpanel">
+              <label class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="formula-search" type="search" placeholder="搜索公式或现象" autocomplete="off"></label>
+              <div class="category-filters" id="formula-filters"></div>
+              <div class="formula-list" id="formula-list"></div>
+            </div>
+            <div class="panel-view" id="view-parameters" role="tabpanel">
+              <div class="parameter-lead"><span class="parameter-icon">◈</span><div><strong>实时改变条件</strong><small>结果与画面会随参数一起变化</small></div></div>
+              <div id="parameter-list" class="parameter-list"></div>
+              <div class="parameter-separator"></div>
+              <label class="parameter-row global-row"><span><strong>模拟速度</strong><small>调整动画播放速度</small></span><span id="speed-readout">1.0×</span></label>
+              <input id="speed-range" type="range" min="0.25" max="2.5" step="0.05" value="1">
+              <label class="switch-row"><span>显示网格</span><input id="grid-toggle" type="checkbox" checked><i aria-hidden="true"></i></label>
+              <button class="reset-parameters" id="reset-parameters" type="button">重置当前参数 <span>↗</span></button>
+            </div>
+          </div>
+          <div class="panel-foot"><span><i></i> 拖拽或点击以添加</span><span>54 个公式 · 28 种场景</span></div>
+        </div>
+      </aside>
+
+      <div class="scene-badge" id="scene-badge"><span class="scene-badge-dot"></span><span id="scene-category">等待发现</span><span class="badge-index" id="badge-index">00 / 54</span></div>
+
+      <section class="formula-hud" id="formula-hud" aria-live="polite">
+        <div class="hud-top"><span class="hud-label">NOW EXPLORING</span><span class="hud-num" id="hud-num">01</span></div>
+        <h1 id="formula-title">从一个物理量开始</h1>
+        <div class="equation" id="formula-equation">∑ 物理量 → 现象</div>
+        <p id="formula-description">把物理量拖进画布，看看会发生什么。</p>
+        <div class="hud-divider"></div>
+        <div class="hud-result"><span>当前计算结果</span><strong id="formula-result">—</strong></div>
+        <div class="hud-suggestions" id="hud-suggestions"></div>
+      </section>
+
+      <div class="stage-controls" aria-label="模拟控制">
+        <button id="clear-all-button" class="control-button clear-all-control" type="button" title="一键清空画布" aria-label="一键清空画布" disabled>清空画布</button>
+        <button id="play-toggle" class="control-button primary-control" type="button" title="暂停 / 播放" aria-label="暂停模拟"><span id="play-icon">Ⅱ</span></button>
+        <button id="reset-button" class="control-button" type="button" title="重新播放" aria-label="重新播放">↺</button>
+        <button id="random-button" class="control-button" type="button" title="随机公式" aria-label="随机公式">✳</button>
+      </div>
+      <div class="stage-footer"><span>把公式，变成直觉。</span><span>点击右上角探索更多 <span aria-hidden="true">↗</span></span></div>
+      <div class="toast" id="toast" role="status"></div>
+    </main>
+  </div>
+</body>
+</html>

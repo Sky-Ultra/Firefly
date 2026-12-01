@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="候潮小馆">
+  <defs>
+    <linearGradient id="water" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#214d57"/>
+      <stop offset="1" stop-color="#102c39"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#water)" stroke="#80afb0" stroke-width="1.5"/>
+  <path d="M39 23l12-5m-12 8h14" fill="none" stroke="#f6b967" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
+  <path d="M27 30v-8l4-3v-3h2v3l4 3v8z" fill="#f7be76"/>
+  <path d="M30 23h4v5h-4z" fill="#fff2d3"/>
+  <path d="M16 35h32c-1 9-7 15-16 15s-15-6-16-15z" fill="#f7e7c8"/>
+  <path d="M15 35c0-2 34-2 34 0s-34 2-34 0z" fill="#fff7e3"/>
+  <path d="M10 52q4-4 8 0t8 0m12 0q4-4 8 0t8 0" fill="none" stroke="#8fc7c0" stroke-width="2.1" stroke-linecap="round"/>
+</svg>

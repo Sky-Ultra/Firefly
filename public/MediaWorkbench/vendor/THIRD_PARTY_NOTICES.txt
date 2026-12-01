@@ -1,0 +1,10 @@
+# Third-party notices
+
+## Runtime
+
+- **@ffmpeg/ffmpeg 0.12.15** — MIT. Copyright (c) 2019 Jerome Wu. Source and build history: https://github.com/ffmpegwasm/ffmpeg.wasm/tree/main
+- **@ffmpeg/core 0.12.10** — GPL-2.0-or-later, as declared in its distributed package.json. The WASM binary includes FFmpeg and libx264 and other components under their respective licenses. Upstream source/build configuration: https://github.com/ffmpegwasm/ffmpeg.wasm/tree/main and https://github.com/ffmpegwasm/ffmpeg.wasm/tree/main/build
+
+The hosted version serves the unmodified MIT wrapper from this project. The pinned single-thread core is loaded by the browser directly from the published npm package via jsDelivr. Media stays local in the browser.
+
+Wrapper license: ffmpeg/LICENSE
