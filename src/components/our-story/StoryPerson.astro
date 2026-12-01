@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import type { RelationshipPersonConfig } from "../../types/relationshipConfig";
 import ImageWrapper from "../common/ImageWrapper.astro";
 
@@ -18,5 +19,6 @@ const blur = right ? Math.max(0, person.avatarBlur ?? 0) : 0;
 		<p class="story-label">{right ? "GIRL" : "BOY"}</p>
 		<h2>{person.name}</h2>
 		<p>{right ? "我们的旅途未完待续..." : "只属于我的蒙娜丽莎..."}</p>
+		<span class="story-miss"><Icon name="mdi:heart-outline" /> 想你 <strong data-story-heart-boy={right ? undefined : ""} data-story-heart-girl={right ? "" : undefined}>5201314</strong></span>
 	</div>
 </article>

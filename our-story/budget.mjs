@@ -2,11 +2,11 @@
 // Leases never transfer to a restarted instance.
 const DAY = 86400000;
 const limits = {
-	visitorRequests: { limit: 4000, batch: 20 },
-	adminRequests: { limit: 400, batch: 10 },
+	visitorRequests: { limit: 38000, batch: 20 },
+	adminRequests: { limit: 1900, batch: 10 },
 	authRequests: { limit: 100, batch: 4 },
-	visitorMutations: { limit: 1400, batch: 7 },
-	adminMutations: { limit: 240, batch: 4 },
+	visitorMutations: { limit: 2100, batch: 7 },
+	adminMutations: { limit: 400, batch: 4 },
 };
 const lanes = Object.keys(limits);
 const zeroes = () => Object.fromEntries(lanes.map((lane) => [lane, 0]));

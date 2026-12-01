@@ -19,7 +19,7 @@ const visibleUnits = units.filter(
 		!couple.frozen ||
 		couple.frozenDuration?.days !== undefined,
 );
-const date = couple.startAt.split("T")[0];
+const [year, month, day] = couple.startAt.split("T")[0].split("-").map(Number);
 ---
 <StoryDocument>
 	<div data-story-home>
@@ -34,8 +34,10 @@ const date = couple.startAt.split("T")[0];
 						<div class="story-heart-wrap">
 							<button type="button" data-story-heart-button class="story-heart-button" aria-label="点亮爱心，送上祝福" title="点亮爱心，送上祝福"><Icon name="mdi:heart" /></button>
 							<span data-story-particles aria-hidden="true"></span>
+							<small data-story-combo aria-hidden="true"></small>
 						</div>
 						<span class="story-label">LOVE</span>
+						<span class="story-miss"><Icon name="mdi:creation-outline" />祝福 <strong data-story-heart-count>—</strong></span>
 					</div>
 					<StoryPerson person={couple.people[1]} right />
 				</div>
@@ -47,16 +49,30 @@ const date = couple.startAt.split("T")[0];
 							<span><strong data-unit={key}>{couple.frozen ? (couple.frozenDuration?.[key] ?? 99) : "0"}</strong> {unit}</span>
 						</>)}
 					</div>
-					<p class="story-start">始于 <time datetime={couple.startAt}>{date.replaceAll("-", ".")}</time>{couple.frozen && " · 计时已暂停"}</p>
+					<p class="story-start">始于 <time datetime={couple.startAt}>{year}年{month}月{day}日</time></p>
 					<div class="story-ledger">
 						<div class="story-ledger-title"><span>LOVE LETTER</span><i></i>心动珍藏</div>
+						<label class="story-heart-role" hidden data-story-role-picker>心动身份
+							<select data-story-heart-role aria-label="心动身份">
+								<option value="shared">访客祝福</option>
+								<option value="boy">男主 · {couple.people[0].name}</option>
+								<option value="girl">女主 · {couple.people[1].name}</option>
+							</select>
+						</label>
 						<p role="status" data-story-heart-status>点亮爱心，把此刻的想念留在这里</p>
 						<dl>
 							<div><dd data-story-heart-today>—</dd><dt>今日心动</dt></div>
-							<div><dd data-story-heart-people>—</dd><dt>祝福人数</dt></div>
-							<div><dd data-story-heart-owner>—</dd><dt>主人心动</dt></div>
-							<div><dd data-story-heart-count>—</dd><dt>累计心动</dt></div>
+							<div><dd data-story-heart-participants>—</dd><dt data-story-stat-participants>祝福人次</dt></div>
+							<div><dd data-story-heart-best>—</dd><dt data-story-stat-best>单日最高</dt></div>
+							<div><dd data-story-heart-display-total>—</dd><dt>累计心动</dt></div>
 						</dl>
+						<p data-story-history-caption>连续心动 <b data-story-heart-streak>—</b> 天 · 累计记录 <b data-story-heart-days>—</b> 天</p>
+						<details data-story-heart-history class="story-history">
+							<summary>历史心动记录</summary>
+							<ol data-story-history-list></ol>
+							<p data-story-history-status role="status"></p>
+							<button hidden type="button" data-story-history-more>更早记录</button>
+						</details>
 						<button class="story-sync" type="button" data-story-heart-sync><Icon name="mdi:refresh" />刷新心动数</button>
 					</div>
 				</div>

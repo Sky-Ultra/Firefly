@@ -17,7 +17,7 @@ const categories = [
 const first = (sql, query, ...params) =>
 	sql.exec(query, ...params).toArray()[0];
 const fields =
-	"id, kind, title, body, summary, day, mood, location, visibility, category, calendar, yearly, commentsOpen, revision";
+	"id, kind, title, body, bodyFormat, summary, day, mood, location, visibility, category, calendar, yearly, commentsOpen, revision";
 
 export function initContent(sql) {
 	const statements = [
@@ -38,6 +38,16 @@ export function initContent(sql) {
 		"CREATE INDEX IF NOT EXISTS story_unlock_expiry ON story_unlocks(expires)",
 	];
 	for (const query of statements) sql.exec(query);
+	// Older records use the original, limited text formatter until explicitly converted.
+	if (
+		!sql
+			.exec("PRAGMA table_info(story_records)")
+			.toArray()
+			.some((col) => col.name === "bodyFormat")
+	)
+		sql.exec(
+			"ALTER TABLE story_records ADD COLUMN bodyFormat TEXT NOT NULL DEFAULT 'legacy'",
+		);
 	sql.exec(
 		"CREATE TABLE IF NOT EXISTS story_album_size(id INTEGER PRIMARY KEY, size INTEGER NOT NULL)",
 	);
@@ -182,10 +192,19 @@ async function saveRecord(ctx, kind, id) {
 		data.visibility,
 		memory ? ["public", "draft", "locked"] : ["public", "private"],
 	);
+	const body = data.body ?? "";
+	if (typeof body !== "string" || body.length > 12000)
+		ctx.fail(400, "正文最多 12000 个字符。");
+	const bodyFormat = options(
+		ctx,
+		data.bodyFormat ?? previous?.bodyFormat ?? "legacy",
+		["legacy", "markdown"],
+	);
 	const values = [
 		kind,
 		title,
-		stringField(ctx, data.body, 12000),
+		body,
+		bodyFormat,
 		stringField(ctx, data.summary, 200),
 		day,
 		stringField(ctx, data.mood, 32),
@@ -214,7 +233,7 @@ async function saveRecord(ctx, kind, id) {
 		}
 	}
 	const columns =
-		"kind,title,body,summary,day,mood,location,visibility,category,calendar,yearly,commentsOpen,salt,verifier".split(
+		"kind,title,body,bodyFormat,summary,day,mood,location,visibility,category,calendar,yearly,commentsOpen,salt,verifier".split(
 			",",
 		);
 	values.push(salt, verifier);
@@ -300,24 +319,26 @@ function photoType(bytes) {
 	return null;
 }
 
-async function attachPhoto(ctx, kind, id) {
-	requireAdmin(ctx);
-	const data = await ctx.input(Math.ceil((photoLimit * 4) / 3) + 1024);
-	const caption = stringField(ctx, data.caption, 100);
-	if (
-		typeof data.base64 !== "string" ||
-		data.base64.length > (photoLimit * 4) / 3
-	)
+export function decodeStoryImage(ctx, base64) {
+	if (typeof base64 !== "string" || base64.length > (photoLimit * 4) / 3)
 		ctx.fail(413, "每张照片最多 768 KiB。");
 	let bytes;
 	try {
-		bytes = Uint8Array.from(atob(data.base64), (c) => c.charCodeAt(0));
+		bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
 	} catch {
 		ctx.fail(400, "照片数据无效。");
 	}
 	const mime = photoType(bytes);
 	if (!mime || bytes.length < 24 || bytes.length > photoLimit)
 		ctx.fail(415, "请上传 JPEG、PNG 或 WebP 照片。");
+	return { mime, bytes };
+}
+
+async function attachPhoto(ctx, kind, id) {
+	requireAdmin(ctx);
+	const data = await ctx.input(Math.ceil((photoLimit * 4) / 3) + 1024);
+	const caption = stringField(ctx, data.caption, 100);
+	const { mime, bytes } = decodeStoryImage(ctx, data.base64);
 	record(ctx, id, kind);
 	if (
 		first(

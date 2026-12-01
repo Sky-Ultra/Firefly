@@ -1,3 +1,5 @@
+import { renderAtmosphere } from "./atmosphere.js";
+
 const el = (tag, text) => {
 	const node = document.createElement(tag);
 	if (text) node.textContent = text;
@@ -47,6 +49,7 @@ export async function renderIntegrations(panel, section, { api, admin }) {
 			}
 		});
 		g.append(b);
+		return b;
 	};
 	const push = group(
 		"浏览器通知",
@@ -192,56 +195,5 @@ export async function renderIntegrations(panel, section, { api, admin }) {
 			),
 		);
 	}
-	const ai = group(
-		"氛围组",
-		"仅使用允许评论的公开回忆。每天最多生成三条，自动生成的留言先进入后台审核。",
-	);
-	const [whoL, who] = ctrl("角色名", "text", state.persona),
-		[autoL, auto] = ctrl(
-			"发布回忆后自动生成待审留言",
-			"checkbox",
-			state.autoAI,
-		);
-	who.maxLength = 30;
-	ai.append(whoL, autoL);
-	action(ai, "保存角色设置", async () => {
-		await post("persona", { persona: who.value, autoAI: auto.checked });
-	});
-	if (!state.memories.length) {
-		ai.append(el("p", "发布一条允许评论的公开回忆后，可以在这里试写留言。"));
-		return;
-	}
-	const choose = el("select");
-	for (const m of state.memories) {
-		const o = el("option", m.title);
-		o.value = m.id;
-		choose.append(o);
-	}
-	const record = el("label", "公开回忆");
-	record.append(choose);
-	ai.append(record);
-	const draft = el("textarea");
-	draft.setAttribute("aria-label", "留言草稿");
-	draft.maxLength = 300;
-	action(ai, "生成留言草稿", async () => {
-		const id = choose.value;
-		const res = await post("draft", { id });
-		if (choose.value === id) {
-			draft.dataset.id = id;
-			draft.value = res.text;
-		}
-		return "草稿已生成。";
-	});
-	choose.addEventListener("change", () => {
-		draft.value = "";
-		delete draft.dataset.id;
-	});
-	ai.append(draft);
-	action(ai, "发布为 AI 留言", async () => {
-		if (!draft.value.trim() || draft.dataset.id !== choose.value)
-			throw Error("请先生成这条回忆的草稿。");
-		await post("publish", { id: choose.value, text: draft.value });
-		draft.value = "";
-		return "已发布。";
-	});
+	renderAtmosphere(state, { el, ctrl, group, action, post });
 }

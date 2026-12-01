@@ -1,3 +1,6 @@
+import { photoData } from "./photo-upload.js";
+import { createStoryEditor, markdownEngine } from "./story-editor.js";
+import { openLightbox } from "./lightbox.js";
 const sectionNames = {
 	memories: "点点滴滴",
 	anniversaries: "纪念日",
@@ -223,31 +226,7 @@ function picture(url, name) {
 	return image;
 }
 
-async function photoData(file) {
-	if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type))
-		throw new Error("请选择 JPEG、PNG 或 WebP 照片。");
-	if (file.size > 16 * 1024 * 1024)
-		throw new Error("请选择小于 16 MiB 的原图。");
-	const bitmap = await createImageBitmap(file);
-	const canvas = el("canvas");
-	try {
-		const scale = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
-		canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-		canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-		canvas
-			.getContext("2d")
-			.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-	} finally {
-		bitmap.close();
-	}
-	for (const quality of [0.85, 0.7, 0.5, 0.32]) {
-		const data = canvas.toDataURL("image/webp", quality).split(",")[1];
-		if (data && data.length <= 1024 * 1024) return data;
-	}
-	throw new Error("压缩后的照片仍过大，请裁剪后重试。");
-}
-
-export async function renderContent(panel, section, { api, admin }) {
+export async function renderContent(panel, section, { api, admin, memoryId }) {
 	if (!sectionNames[section]) return;
 	const root = el("section", null, "sc-view");
 	const heading = el("h2", sectionNames[section]);
@@ -259,6 +238,12 @@ export async function renderContent(panel, section, { api, admin }) {
 	const managing = section === "manage-content";
 	let listKind = managing ? "memories" : section;
 	let listPage = 1;
+	function link(text, href) {
+		const anchor = el("a", text);
+		anchor.href = href;
+		return anchor;
+	}
+	const memoryListLink = () => link("返回回忆列表", "#memories");
 
 	function show(...children) {
 		status.textContent = "";
@@ -286,6 +271,8 @@ export async function renderContent(panel, section, { api, admin }) {
 		listPage = num;
 		const result = await api("/" + kind + "?page=" + num);
 		if (listKind !== kind) return;
+		if (section === "memories" && location.hash === "#memories")
+			history.replaceState({ ...history.state, storyMemoryPage: num }, "");
 		const region = el("div");
 		show(...(managing ? [tools()] : []), region);
 		if (kind === "moderation") {
@@ -317,10 +304,11 @@ export async function renderContent(panel, section, { api, admin }) {
 					if (item.summary) card.append(el("p", item.summary));
 				}
 				const actions = el("div", null, "sc-actions");
+				const name = item.locked ? "解锁回忆" : "查看详情";
 				actions.append(
-					button(item.locked ? "解锁回忆" : "查看详情", () =>
-						open(kind, item.id),
-					),
+					isMemory && !managing
+						? link(name, "#memories/" + item.id)
+						: button(name, () => open(kind, item.id)),
 				);
 				if (managing)
 					actions.append(
@@ -348,10 +336,16 @@ export async function renderContent(panel, section, { api, admin }) {
 		const route = "/" + kind + "/" + id;
 		const item = await api(route);
 		const article = el("article", null, "sc-detail");
-		show(
-			button("返回列表", () => list()),
-			article,
+		const actions = el("nav", null, "sc-actions");
+		actions.ariaLabel = "记录导航";
+		actions.append(
+			kind === "memories" && !managing
+				? memoryListLink()
+				: button("返回列表", () => list()),
 		);
+		if (kind === "memories")
+			actions.append(link("回忆永久链接", "/our-story/#memories/" + id));
+		show(actions, article);
 		article.append(el("h3", item.title));
 		if (item.locked) {
 			const form = el("form");
@@ -378,16 +372,48 @@ export async function renderContent(panel, section, { api, admin }) {
 			meta.push(visibilityNames[item.visibility]);
 		article.append(el("p", meta.filter(Boolean).join(" · "), "sc-meta"));
 		if (item.summary) article.append(el("p", item.summary));
-		article.append(prose(item.body));
+		const photos = item.photos.map((p) => ({
+			id: p.id,
+			src: imagePath(kind, id, p.id),
+			caption: p.caption,
+			alt: p.caption || item.title + "的照片",
+		}));
+		function photoButton(image, index) {
+			const control = el("button", null, "sc-photo-open");
+			control.type = "button";
+			control.ariaLabel = "查看大图 · " + (image.alt || photos[index].alt);
+			control.append(image);
+			control.addEventListener("click", () =>
+				openLightbox(article, photos, index, control),
+			);
+			return control;
+		}
+		if (item.bodyFormat === "markdown") {
+			try {
+				const engine = await markdownEngine();
+				const body = engine.renderMarkdown(item.body, {
+					photos: item.photos,
+					photoPath: (photoId) => imagePath(kind, id, photoId),
+				}).root;
+				for (const image of body.querySelectorAll("img[data-photo-id]")) {
+					if (image.closest("a")) continue;
+					const parent = image.parentNode,
+						after = image.nextSibling;
+					const index = photos.findIndex(
+						(photo) => photo.id === Number(image.dataset.photoId),
+					);
+					parent.insertBefore(photoButton(image, index), after);
+				}
+				article.append(body);
+			} catch {
+				article.append(el("div", item.body, "sc-prose"));
+				feedback(status, "Markdown 排版未载入，当前显示原文。", true);
+			}
+		} else article.append(prose(item.body));
 		const gallery = el("div", null, "sc-gallery");
-		for (const p of item.photos) {
+		for (const [index, p] of photos.entries()) {
 			const figure = el("figure");
-			const link = el("a");
-			link.href = imagePath(kind, id, p.id);
-			link.target = "_blank";
-			link.rel = "noopener";
-			link.append(picture(link.href, p.caption || item.title + "的照片"));
-			figure.append(link);
+			figure.append(photoButton(picture(p.src, p.alt), index));
 			if (p.caption) figure.append(el("figcaption", p.caption));
 			gallery.append(figure);
 		}
@@ -441,7 +467,18 @@ export async function renderContent(panel, section, { api, admin }) {
 			field(form, "每年重复", "yearly", "checkbox", item.yearly ?? true);
 		}
 		field(form, "摘要", "summary", "text", item.summary).maxLength = 200;
-		field(form, "正文", "body", "textarea", item.body).maxLength = 12000;
+		const composer = createStoryEditor(
+			form,
+			item,
+			{
+				get photos() {
+					return item.photos || [];
+				},
+				photoPath: (photoId) => imagePath(kind, item.id, photoId),
+			},
+			(message) => feedback(status, message, true),
+			prose,
+		);
 		const vis = field(
 			form,
 			"可见范围",
@@ -480,6 +517,7 @@ export async function renderContent(panel, section, { api, admin }) {
 			);
 		}
 		formAction(form, item.id ? "保存修改" : "创建记录", status, async () => {
+			composer.sync();
 			const body = Object.fromEntries(new FormData(form));
 			body.revision = item.revision;
 			body.yearly = form.elements.yearly?.checked ?? false;
@@ -497,7 +535,7 @@ export async function renderContent(panel, section, { api, admin }) {
 		}
 		const attachments = el("section");
 		view.append(attachments);
-		drawPhotos(attachments, route, item);
+		drawPhotos(attachments, route, item, composer);
 		view.append(
 			button(
 				"删除记录",
@@ -513,7 +551,7 @@ export async function renderContent(panel, section, { api, admin }) {
 		);
 	}
 
-	function drawPhotos(area, route, item) {
+	function drawPhotos(area, route, item, composer) {
 		area.replaceChildren(el("h3", "照片（" + item.photos.length + "/9）"));
 		const grid = el("div", null, "sc-gallery");
 		area.append(grid);
@@ -523,11 +561,12 @@ export async function renderContent(panel, section, { api, admin }) {
 			figure.append(
 				picture(url, p.caption || item.title),
 				el("figcaption", p.caption),
+				button("插入正文", () => composer.insertPhoto(p.id, p.caption)),
 				button("移除照片", async () => {
 					if (!confirm("移除这张照片？")) return;
 					await api(route + "/photos/" + p.id, { method: "DELETE" });
 					item.photos = item.photos.filter((photo) => photo.id !== p.id);
-					drawPhotos(area, route, item);
+					drawPhotos(area, route, item, composer);
 					feedback(status, "照片已移除。");
 				}),
 			);
@@ -540,6 +579,7 @@ export async function renderContent(panel, section, { api, admin }) {
 		file.accept = "image/jpeg,image/png,image/webp";
 		const caption = field(form, "照片说明", "caption");
 		caption.maxLength = 100;
+		const insert = field(form, "上传后插入正文", "insert", "checkbox");
 		formAction(form, "上传照片", status, async () => {
 			feedback(status, "正在处理照片…");
 			const base64 = await photoData(file.files[0]);
@@ -548,7 +588,8 @@ export async function renderContent(panel, section, { api, admin }) {
 				body: { base64, caption: caption.value },
 			});
 			item.photos.push({ id: photo.id, caption: caption.value });
-			drawPhotos(area, route, item);
+			drawPhotos(area, route, item, composer);
+			if (insert.checked) await composer.insertPhoto(photo.id, caption.value);
 			feedback(status, "照片已上传。");
 		});
 		area.append(form);
@@ -713,6 +754,11 @@ export async function renderContent(panel, section, { api, admin }) {
 	try {
 		if (managing && !admin) show(el("p", "请先登录管理账号。"));
 		else if (section === "messages") await discussion(view, "/messages", true);
+		else if (section === "memories" && memoryId) {
+			show(memoryListLink());
+			await open("memories", memoryId);
+		} else if (section === "memories")
+			await list(history.state?.storyMemoryPage || 1);
 		else await list(1);
 	} catch (error) {
 		feedback(status, error.message, true);

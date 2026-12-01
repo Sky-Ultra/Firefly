@@ -19,6 +19,8 @@ import {
 } from "./integrations.mjs";
 
 import { initReminders } from "./reminders.mjs";
+import { storyOverview } from "./overview.mjs";
+import { wishDetailRoute } from "./wish-covers.mjs";
 import { StoryBudget } from "./budget.mjs";
 export class OurStoryBackend extends DurableObject {
 	constructor(ctx, env) {
@@ -32,7 +34,7 @@ export class OurStoryBackend extends DurableObject {
 		);
 		if (
 			(sql.exec("SELECT version FROM story_schema WHERE id=1").toArray()[0]
-				?.version ?? 0) < 2
+				?.version ?? 0) < 3
 		) {
 			this.storage.transactionSync(() => {
 				for (const init of [
@@ -44,7 +46,7 @@ export class OurStoryBackend extends DurableObject {
 					initReminders,
 				])
 					init(sql);
-				sql.exec("INSERT OR REPLACE INTO story_schema VALUES(1,2)");
+				sql.exec("INSERT OR REPLACE INTO story_schema VALUES(1,3)");
 			});
 		}
 		this.budget = new StoryBudget(this.sql);
@@ -88,21 +90,8 @@ export class OurStoryBackend extends DurableObject {
 					photoLimitBytes: 80 * 1024 * 1024,
 				});
 			}
-			if (path === "/overview" && method === "GET") {
-				return json({
-					memories: sql
-						.exec(
-							"SELECT id,title,day,substr(CASE WHEN summary='' THEN body ELSE summary END,1,110) AS summary FROM story_records WHERE kind='memories' AND visibility='public' ORDER BY day DESC,id DESC LIMIT 3",
-						)
-						.toArray(),
-					wishes: sql
-						.exec(
-							"SELECT id,title,substr(description,1,110) AS summary FROM ps_wishes WHERE visible=1 AND state='listed' AND deadline>? ORDER BY id DESC LIMIT 3",
-							Date.now(),
-						)
-						.toArray(),
-				});
-			}
+			if (path === "/overview" && method === "GET")
+				return json(storyOverview(sql));
 			// No raw IP or browser string is persisted. Changing UA does not reset login limits.
 			const clientKey = await digest(this.pepper + "\n" + (ip || "unknown"));
 			const now = Date.now(),
@@ -112,7 +101,6 @@ export class OurStoryBackend extends DurableObject {
 				sql.exec("DELETE FROM story_limits WHERE expires<=?", now);
 				sql.exec("DELETE FROM story_heart_batches WHERE day<?", day - 2);
 				sql.exec("DELETE FROM story_heart_days WHERE day<?", day - 2);
-				sql.exec("DELETE FROM story_heart_stats WHERE day<?", day - 2);
 				this.cleanedDay = day;
 			}
 			const ctx = {
@@ -135,6 +123,7 @@ export class OurStoryBackend extends DurableObject {
 				authRoute,
 				heartRoute,
 				handleContent,
+				wishDetailRoute,
 				handlePersonal,
 				handleIntegrations,
 			]) {

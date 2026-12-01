@@ -99,7 +99,66 @@ function blank(parent, message) {
 	add(parent, "p", message, "ps-muted");
 }
 
-export async function renderPersonal(panel, section, { api, admin }) {
+function wishImage(parent, wish) {
+	if (!wish.cover) return;
+	const img = add(parent, "img", null, "ps-wish-cover");
+	img.alt = "";
+	img.loading = "lazy";
+	img.decoding = "async";
+	img.src = "/api/story/shop/" + wish.id + "/cover";
+	img.addEventListener("error", () => img.remove(), { once: true });
+}
+async function selectedCover(picker) {
+	const file = picker.files?.[0];
+	if (!file) return undefined;
+	const { photoData } = await import("./photo-upload.js");
+	return photoData(file);
+}
+function coverField(parent) {
+	return field(parent, "封面图片", "input", {
+		type: "file",
+		accept: "image/jpeg,image/png,image/webp",
+	});
+}
+function editCover(parent, wish, { api, render }) {
+	const box = disclosure(parent, "设置封面");
+	const f = form(box),
+		picker = coverField(f);
+	const path = "/shop/" + wish.id + "/cover";
+	const save = add(f, "button", "保存封面");
+	save.type = "submit";
+	picker.required = true;
+	const status = add(box, "output");
+	status.setAttribute("aria-live", "polite");
+	const remove = wish.cover
+		? button(box, "移除封面", () => change(true))
+		: null;
+	f.addEventListener("submit", (e) => {
+		e.preventDefault();
+		void change(false);
+	});
+	async function change(removing) {
+		if (save.disabled || (removing && !window.confirm("移除这张心愿封面？")))
+			return;
+		save.disabled = true;
+		if (remove) remove.disabled = true;
+		try {
+			if (removing) await api(path, { method: "DELETE" });
+			else
+				await api(path, {
+					method: "PUT",
+					body: { base64: await selectedCover(picker) },
+				});
+			await render();
+		} catch (error) {
+			status.textContent = error.message || "保存失败。";
+		} finally {
+			save.disabled = false;
+			if (remove) remove.disabled = false;
+		}
+	}
+}
+export async function renderPersonal(panel, section, { api, admin, wishId }) {
 	const root = el("div", null, "ps-module");
 	panel.replaceChildren(root);
 	const params = new URLSearchParams();
@@ -107,10 +166,38 @@ export async function renderPersonal(panel, section, { api, admin }) {
 	const render = async () => {
 		const version = ++drawVersion;
 		try {
-			const data = await api(`/${section}${params.size ? `?${params}` : ""}`);
+			if (section === "shop" && wishId) {
+				const wish = await api("/shop/" + wishId);
+				if (version !== drawVersion) return;
+				const detail = el("article", null, "ps-card ps-wish-detail");
+				const back = add(detail, "a", "返回心愿商店");
+				back.href = "#shop";
+				wishImage(detail, wish);
+				add(detail, "h3", wish.title);
+				add(detail, "p", wish.description);
+				add(
+					detail,
+					"p",
+					wish.price + " 心意 · " + modes[wish.mode],
+					"ps-muted",
+				);
+				root.replaceChildren(detail);
+				document.title = wish.title + " · Our Story";
+				return;
+			}
+			const data = await api("/" + section + (params.size ? "?" + params : ""));
 			if (version !== drawVersion) return;
 			const view = el("div");
-			const ctx = { root: view, data, admin, params, render, submit, pager };
+			const ctx = {
+				root: view,
+				data,
+				admin,
+				api,
+				params,
+				render,
+				submit,
+				pager,
+			};
 			if (section === "shop") renderShop(ctx);
 			if (section === "affinity") renderAffinity(ctx);
 			if (section === "cycles") renderCycles(ctx);
@@ -155,7 +242,7 @@ export async function renderPersonal(panel, section, { api, admin }) {
 			go.disabled = true;
 			message.textContent = "正在保存…";
 			try {
-				const body = read();
+				const body = await read();
 				const snapshot = JSON.stringify(body);
 				if (snapshot !== previous) {
 					token = crypto.randomUUID();
@@ -187,6 +274,10 @@ function renderShop(ctx) {
 		if (!data.catalog.items.length) blank(root, "暂时没有公开上架的心愿。");
 		for (const w of data.catalog.items) {
 			const c = card(root, w.title);
+			wishImage(c, w);
+			const link = el("a", w.title);
+			link.href = "#shop/" + w.id;
+			c.querySelector("h4").replaceChildren(link);
 			add(c, "p", w.description);
 			add(
 				c,
@@ -250,7 +341,9 @@ function renderShop(ctx) {
 	const listing = num(publish, "上架天数", 30, 1, 3650);
 	const valid = num(publish, "兑换后有效天数", 30, 1, 3650);
 	const visible = field(publish, "公开上架", "input", { type: "checkbox" });
-	submit(publish, "上架", "publish", () => ({
+	const picture = coverField(publish);
+	submit(publish, "上架", "publish", async () => ({
+		cover: await selectedCover(picture),
 		title: title.value,
 		description: desc.value,
 		seller: seller.value,
@@ -275,6 +368,8 @@ function renderShop(ctx) {
 		blank(stock, "还没有心愿。可以从预设发布第一件。");
 	for (const w of data.wishes.items) {
 		const c = card(stock, w.title);
+		wishImage(c, w);
+		editCover(c, w, ctx);
 		add(c, "p", w.description);
 		add(
 			c,
