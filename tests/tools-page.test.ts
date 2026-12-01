@@ -40,6 +40,9 @@ test("personal tools link to their deployed folder paths and retain the featured
 			["Rhine ZZZ", "/RhineZZZ/"],
 			["Sticker website", "/Stickerwebsite/"],
 			["思想之间 · 哲学倾向测试", "/PhilosophyTest/"],
+			["轻件 · 本地媒体工具", "/MediaWorkbench/"],
+			["碰撞！", "/PhysicsCollision/"],
+			["候潮小馆", "/HouchaoHarbor/"],
 		],
 	);
 	for (const project of personalTools) {

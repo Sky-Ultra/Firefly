@@ -1,0 +1,23 @@
+.story-site .sc-view { min-width: 0; }
+.story-site .sc-view .sc-status { margin-block: .5rem; }
+.story-site .sc-status:empty { display: none; }
+.story-site .sc-view .sc-error, .story-site .sc-view .sc-danger { color: var(--story-danger, #b03956); }
+.story-site .sc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-block: .75rem; }
+.story-site .sc-tabs button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.story-site .sc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin-block: 1rem; }
+.story-site .sc-card, .story-site .sc-note { padding: 1rem; border: 1px solid color-mix(in srgb, currentColor 15%, transparent); border-radius: 1rem; min-width: 0; overflow-wrap: anywhere; }
+.story-site .sc-note { margin-block: .8rem; }
+.story-site .sc-card > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: .6rem; margin-bottom: .65rem; }
+.story-site .sc-meta, .story-site .sc-empty, .story-site .sc-gallery figcaption { font-size: .88rem; opacity: .82; }
+.story-site .sc-detail, .story-site .sc-prose { overflow-wrap: anywhere; }
+.story-site .sc-prose { white-space: pre-wrap; line-height: 1.85; }
+.story-site .sc-view form { display: grid; gap: .75rem; align-items: start; margin-block: .85rem 1.4rem; }
+.story-site .sc-view form > button { justify-self: start; }
+.story-site .sc-field { display: grid; gap: .3rem; min-width: 0; }
+.story-site .sc-field:has(input[type="checkbox"]) { display: flex; align-items: center; gap: .5rem; }
+.story-site .sc-field[hidden] { display: none; }
+.story-site .sc-field textarea { resize: vertical; }
+.story-site .sc-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: .75rem; }
+.story-site .sc-gallery figure { min-width: 0; margin: 0; }
+.story-site .sc-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .65rem; }
+.story-site .sc-gallery figcaption { overflow-wrap: anywhere; margin-block: .3rem; }

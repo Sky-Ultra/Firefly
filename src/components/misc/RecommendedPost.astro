@@ -223,17 +223,9 @@ function renderRandomPosts(preserveSelection) {
     container.appendChild(fragment);
   }
 
-  // 使用缓存避免 swup 导航时重复请求
-  if (window.__allPostMetaCache) {
-    render(window.__allPostMetaCache);
-  } else {
-    fetch(apiUrl)
-      .then(function(r) { return r.json(); })
-      .then(function(data) {
-        window.__allPostMetaCache = data;
-        render(data);
-      });
-  }
+  window.fireflyPostMetadata()
+    .then(data => { if (container.isConnected) render(data); })
+    .catch(error => console.error("Failed to fetch article recommendations", error));
 }
 
 renderRandomPosts();

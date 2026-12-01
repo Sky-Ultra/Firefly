@@ -1,0 +1,124 @@
+.story-site .ps-module {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.story-site .ps-module h3 {
+	margin-block: 1.25rem 0.6rem;
+}
+.story-site .ps-module h4 {
+	margin: 0;
+	font-size: 1.05rem;
+}
+.story-site .ps-module .ps-muted,
+.story-site .ps-module small {
+	opacity: 0.82;
+}
+.story-site .ps-module .ps-card,
+.story-site .ps-module .ps-wallet > div {
+	border: 1px solid color-mix(in srgb, currentColor 17%, transparent);
+	padding: 1rem;
+	border-radius: 0.8rem;
+	margin-block: 0.65rem;
+}
+.story-site .ps-module .ps-card > p {
+	margin-block: 0.5rem;
+	white-space: pre-line;
+}
+.story-site .ps-module .ps-wallet {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.65rem;
+}
+.story-site .ps-module .ps-wallet strong {
+	font-size: 1.75rem;
+	display: block;
+	line-height: 1.3;
+}
+.story-site .ps-module .ps-disclosure {
+	margin-block: 0.75rem;
+}
+.story-site .ps-module .ps-disclosure > summary {
+	cursor: pointer;
+	font-weight: 600;
+	padding: 0.55rem 0.15rem;
+}
+.story-site .ps-module .ps-form {
+	display: grid;
+	gap: 0.7rem;
+	margin-block: 0.75rem;
+}
+.story-site .ps-module .ps-field {
+	display: grid;
+	gap: 0.3rem;
+	align-items: start;
+	min-width: 0;
+}
+.story-site
+	.ps-module
+	.ps-field:has(input:is([type="checkbox"], [type="radio"])) {
+	display: inline-flex;
+	align-items: center;
+	flex-direction: row-reverse;
+	justify-content: flex-end;
+	gap: 0.4rem;
+	margin-inline-end: 0.7rem;
+}
+.story-site .ps-module .ps-field > :is(input, textarea, select) {
+	max-width: 100%;
+	box-sizing: border-box;
+	min-width: 0;
+}
+.story-site .ps-module .ps-field > input:is([type="checkbox"], [type="radio"]) {
+	width: 1.1em;
+	min-height: 1.1em;
+	height: 1.1em;
+	margin: 0;
+}
+.story-site .ps-module fieldset {
+	min-width: 0;
+	margin: 0;
+	padding: 0.6rem 0.75rem;
+	border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	border-radius: 0.65rem;
+}
+.story-site .ps-module [hidden] {
+	display: none;
+}
+.story-site .ps-module .ps-form button {
+	justify-self: start;
+}
+.story-site .ps-module .ps-inline {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.3rem;
+	margin: 0.6rem 0.5rem 0 0;
+}
+.story-site .ps-module .ps-inline output:empty {
+	display: none;
+}
+.story-site .ps-module .ps-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-block: 0.6rem;
+}
+.story-site .ps-module .ps-calendar {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 0.15rem;
+	margin-block: 0.65rem;
+	text-align: center;
+}
+.story-site .ps-module .ps-calendar button {
+	min-width: 0;
+	padding: 0.35rem 0.05rem;
+	font-size: 0.85rem;
+}
+.story-site .ps-module .ps-calendar [aria-current="date"] {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+.story-site .ps-module button:disabled {
+	opacity: 0.55;
+}

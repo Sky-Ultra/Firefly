@@ -1,0 +1,720 @@
+const sectionNames = {
+	memories: "点点滴滴",
+	anniversaries: "纪念日",
+	messages: "留言板",
+	"manage-content": "内容管理",
+};
+const visibilityNames = {
+	public: "公开",
+	draft: "草稿",
+	private: "私密",
+	locked: "已上锁",
+};
+const categoryNames = [
+	"恋爱",
+	"生日",
+	"里程碑",
+	"初遇",
+	"旅行",
+	"节日",
+	"约定",
+	"家庭",
+	"结婚",
+	"其他",
+];
+const dayMs = 86400000;
+const imagePath = (kind, id, photo) =>
+	"/api/story/" + kind + "/" + id + "/photos/" + photo;
+const dateInShanghai = () =>
+	new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+
+function el(tag, text, cls) {
+	const node = document.createElement(tag);
+	if (text != null) node.textContent = text;
+	if (cls) node.className = cls;
+	return node;
+}
+
+function field(form, label, name, type = "text", value = "", list) {
+	const wrapper = el("label", null, "sc-field");
+	const labelText = el("span", label);
+	labelText.id = "sc-label-" + crypto.randomUUID();
+	wrapper.append(labelText);
+	let control;
+	if (list) {
+		control = el("select");
+		for (const [key, title] of list) control.add(new Option(title, key));
+	} else if (type === "textarea") {
+		control = el("textarea");
+		control.rows = 5;
+	} else {
+		control = el("input");
+		control.type = type;
+	}
+	control.name = name;
+	control.setAttribute("aria-labelledby", labelText.id);
+	if (type === "checkbox") control.checked = !!value;
+	else control.value = value ?? "";
+	wrapper.append(control);
+	form.append(wrapper);
+	return control;
+}
+
+function feedback(target, text, error = false) {
+	target.textContent = text;
+	target.classList.toggle("sc-error", error);
+}
+
+function button(title, action, cls) {
+	const node = el("button", title, cls);
+	node.type = "button";
+	node.addEventListener("click", async () => {
+		if (node.disabled) return;
+		node.disabled = true;
+		try {
+			await action();
+		} catch (error) {
+			const area = node.closest(".sc-view");
+			const status = area?.querySelector(".sc-status");
+			if (status) feedback(status, error.message, true);
+		} finally {
+			node.disabled = false;
+		}
+	});
+	return node;
+}
+
+function formAction(form, title, status, action) {
+	const submit = el("button", title);
+	submit.type = "submit";
+	form.append(submit);
+	form.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		if (submit.disabled) return;
+		submit.disabled = true;
+		try {
+			await action();
+		} catch (error) {
+			feedback(status, error.message, true);
+		} finally {
+			submit.disabled = false;
+		}
+	});
+}
+
+function pager(target, result, load) {
+	if (result.page === 1 && !result.more) return;
+	const nav = el("nav", null, "sc-actions");
+	nav.ariaLabel = "分页";
+	if (result.page > 1)
+		nav.append(button("上一页", () => load(result.page - 1)));
+	nav.append(el("span", "第 " + result.page + " 页"));
+	if (result.more) nav.append(button("下一页", () => load(result.page + 1)));
+	target.append(nav);
+}
+
+const lunarFormatter = new Intl.DateTimeFormat("en-u-ca-chinese", {
+	year: "numeric",
+	month: "numeric",
+	day: "numeric",
+	timeZone: "UTC",
+});
+function lunarParts(ms) {
+	const parts = Object.fromEntries(
+		lunarFormatter.formatToParts(ms).map((part) => [part.type, part.value]),
+	);
+	return {
+		year: +parts.relatedYear,
+		month: parseInt(parts.month, 10),
+		leap: parts.month.includes("bis"),
+		day: +parts.day,
+	};
+}
+const lunarYears = new Map();
+function lunarYear(year) {
+	if (lunarYears.has(year)) return lunarYears.get(year);
+	const months = new Map();
+	for (
+		let date = Date.UTC(year, 0, 15);
+		date <= Date.UTC(year + 1, 1, 28);
+		date += dayMs
+	) {
+		const parts = lunarParts(date);
+		if (parts.year !== year) continue;
+		const key = parts.month + (parts.leap ? "L" : "");
+		const month = months.get(key) || {
+			start: date - (parts.day - 1) * dayMs,
+			days: 0,
+		};
+		month.days = Math.max(month.days, parts.day);
+		months.set(key, month);
+	}
+	lunarYears.set(year, months);
+	return months;
+}
+
+export function anniversaryTiming(item, today = dateInShanghai()) {
+	const now = Date.parse(today + "T00:00:00Z");
+	const original = Date.parse(item.day + "T00:00:00Z");
+	let next = original;
+	if (item.yearly && original < now) {
+		if (item.calendar === "lunar") {
+			const source = lunarParts(original);
+			const year = lunarParts(now).year;
+			for (const candidate of [year, year + 1]) {
+				const months = lunarYear(candidate);
+				const month =
+					(source.leap && months.get(source.month + "L")) ||
+					months.get(String(source.month));
+				next = month.start + (Math.min(source.day, month.days) - 1) * dayMs;
+				if (next >= now) break;
+			}
+		} else {
+			const source = new Date(original);
+			const year = new Date(now).getUTCFullYear();
+			for (const candidate of [year, year + 1]) {
+				const month = source.getUTCMonth();
+				const last = new Date(Date.UTC(candidate, month + 1, 0)).getUTCDate();
+				next = Date.UTC(candidate, month, Math.min(source.getUTCDate(), last));
+				if (next >= now) break;
+			}
+		}
+	}
+	const days = (next - now) / dayMs;
+	return days === 0
+		? "就是今天"
+		: days < 0
+			? "已过去 " + -days + " 天"
+			: "还有 " + days + " 天 · " + new Date(next).toISOString().slice(0, 10);
+}
+
+// Keep prose and formatting entirely in DOM text nodes, including user-supplied Markdown.
+function prose(body) {
+	const region = el("div", null, "sc-prose");
+	for (const block of body.split(/\n\s*\n/)) {
+		const heading = /^(#{1,4})\s+(.+)$/.exec(block);
+		const quote =
+			/^>\s?/m.test(block) &&
+			block.split("\n").every((line) => line.startsWith(">"));
+		const node = el(heading ? "h4" : quote ? "blockquote" : "p");
+		const content = heading
+			? heading[2]
+			: quote
+				? block.replace(/^>\s?/gm, "")
+				: block;
+		for (const part of content.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g)) {
+			if (part.startsWith("**") && part.endsWith("**") && part.length > 4)
+				node.append(el("strong", part.slice(2, -2)));
+			else if (part.startsWith("`") && part.endsWith("`") && part.length > 2)
+				node.append(el("code", part.slice(1, -1)));
+			else node.append(document.createTextNode(part));
+		}
+		region.append(node);
+	}
+	return region;
+}
+
+function picture(url, name) {
+	const image = el("img");
+	image.src = url;
+	image.alt = name;
+	image.loading = "lazy";
+	image.decoding = "async";
+	return image;
+}
+
+async function photoData(file) {
+	if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type))
+		throw new Error("请选择 JPEG、PNG 或 WebP 照片。");
+	if (file.size > 16 * 1024 * 1024)
+		throw new Error("请选择小于 16 MiB 的原图。");
+	const bitmap = await createImageBitmap(file);
+	const canvas = el("canvas");
+	try {
+		const scale = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
+		canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+		canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+		canvas
+			.getContext("2d")
+			.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+	} finally {
+		bitmap.close();
+	}
+	for (const quality of [0.85, 0.7, 0.5, 0.32]) {
+		const data = canvas.toDataURL("image/webp", quality).split(",")[1];
+		if (data && data.length <= 1024 * 1024) return data;
+	}
+	throw new Error("压缩后的照片仍过大，请裁剪后重试。");
+}
+
+export async function renderContent(panel, section, { api, admin }) {
+	if (!sectionNames[section]) return;
+	const root = el("section", null, "sc-view");
+	const heading = el("h2", sectionNames[section]);
+	const status = el("p", "", "sc-status");
+	status.setAttribute("role", "status");
+	const view = el("div", null, "sc-content");
+	root.append(heading, status, view);
+	panel.replaceChildren(root);
+	const managing = section === "manage-content";
+	let listKind = managing ? "memories" : section;
+	let listPage = 1;
+
+	function show(...children) {
+		status.textContent = "";
+		view.replaceChildren(...children);
+	}
+	function tools() {
+		const nav = el("div", null, "sc-actions sc-tabs");
+		for (const [key, name] of [
+			["memories", "回忆"],
+			["anniversaries", "纪念日"],
+			["moderation", "留言审核"],
+		]) {
+			const tab = button(name, async () => {
+				listKind = key;
+				await list(1);
+			});
+			tab.setAttribute("aria-pressed", String(listKind === key));
+			nav.append(tab);
+		}
+		return nav;
+	}
+
+	async function list(num = listPage) {
+		const kind = listKind;
+		listPage = num;
+		const result = await api("/" + kind + "?page=" + num);
+		if (listKind !== kind) return;
+		const region = el("div");
+		show(...(managing ? [tools()] : []), region);
+		if (kind === "moderation") {
+			for (const item of result.items) region.append(moderationCard(item));
+			if (!result.items.length)
+				region.append(el("p", "还没有需要管理的留言。", "sc-empty"));
+		} else {
+			const isMemory = kind === "memories";
+			if (managing)
+				region.append(
+					button(isMemory ? "写一条回忆" : "添加纪念日", () => editor(kind)),
+				);
+			const cards = el("div", null, "sc-grid");
+			for (const item of result.items) {
+				const card = el("article", null, "sc-card");
+				if (item.cover)
+					card.append(picture(imagePath(kind, item.id, item.cover), ""));
+				if (item.day) card.append(el("time", item.day, "sc-meta"));
+				card.append(el("h3", item.title));
+				if (item.locked) card.append(el("p", "这条回忆需要访问密码。"));
+				else {
+					const meta = isMemory
+						? [item.mood, item.location]
+						: [item.category, anniversaryTiming(item)];
+					if (item.visibility !== "public")
+						meta.push(visibilityNames[item.visibility]);
+					if (meta.some(Boolean))
+						card.append(el("p", meta.filter(Boolean).join(" · "), "sc-meta"));
+					if (item.summary) card.append(el("p", item.summary));
+				}
+				const actions = el("div", null, "sc-actions");
+				actions.append(
+					button(item.locked ? "解锁回忆" : "查看详情", () =>
+						open(kind, item.id),
+					),
+				);
+				if (managing)
+					actions.append(
+						button("编辑", async () =>
+							editor(kind, await api("/" + kind + "/" + item.id)),
+						),
+					);
+				card.append(actions);
+				cards.append(card);
+			}
+			region.append(cards);
+			if (!result.items.length)
+				region.append(
+					el(
+						"p",
+						isMemory ? "还没有可展示的回忆。" : "还没有可展示的纪念日。",
+						"sc-empty",
+					),
+				);
+		}
+		pager(region, result, list);
+	}
+
+	async function open(kind, id) {
+		const route = "/" + kind + "/" + id;
+		const item = await api(route);
+		const article = el("article", null, "sc-detail");
+		show(
+			button("返回列表", () => list()),
+			article,
+		);
+		article.append(el("h3", item.title));
+		if (item.locked) {
+			const form = el("form");
+			const password = field(form, "访问密码", "password", "password");
+			password.required = true;
+			password.maxLength = 128;
+			formAction(form, "解锁", status, async () => {
+				await api(route + "/unlock", {
+					method: "POST",
+					body: { password: password.value },
+				});
+				await open(kind, id);
+			});
+			article.append(form);
+			return;
+		}
+		const meta = [item.day, item.mood, item.location, item.category];
+		if (kind === "anniversaries")
+			meta.push(
+				item.calendar === "lunar" ? "农历" : "公历",
+				anniversaryTiming(item),
+			);
+		if (item.visibility !== "public")
+			meta.push(visibilityNames[item.visibility]);
+		article.append(el("p", meta.filter(Boolean).join(" · "), "sc-meta"));
+		if (item.summary) article.append(el("p", item.summary));
+		article.append(prose(item.body));
+		const gallery = el("div", null, "sc-gallery");
+		for (const p of item.photos) {
+			const figure = el("figure");
+			const link = el("a");
+			link.href = imagePath(kind, id, p.id);
+			link.target = "_blank";
+			link.rel = "noopener";
+			link.append(picture(link.href, p.caption || item.title + "的照片"));
+			figure.append(link);
+			if (p.caption) figure.append(el("figcaption", p.caption));
+			gallery.append(figure);
+		}
+		article.append(gallery);
+		if (managing) article.append(button("编辑记录", () => editor(kind, item)));
+		if (kind === "memories") {
+			const comments = el("section");
+			article.append(el("h3", "评论"), comments);
+			await discussion(comments, route + "/comments", !!item.commentsOpen);
+		}
+	}
+
+	function editor(kind, item = {}) {
+		const isMemory = kind === "memories";
+		const route = "/" + kind + (item.id ? "/" + item.id : "");
+		const form = el("form", null, "sc-editor");
+		show(
+			button("返回列表", () => list()),
+			el("h3", item.id ? "编辑记录" : isMemory ? "写一条回忆" : "添加纪念日"),
+			form,
+		);
+		const title = field(form, "标题", "title", "text", item.title);
+		title.required = true;
+		title.maxLength = 100;
+		const day = field(
+			form,
+			"发生日期（公历）",
+			"day",
+			"date",
+			item.day || dateInShanghai(),
+		);
+		day.required = true;
+		day.min = "1901-01-01";
+		day.max = "2100-12-31";
+		if (isMemory) {
+			field(form, "心情", "mood", "text", item.mood).maxLength = 32;
+			field(form, "地点", "location", "text", item.location).maxLength = 100;
+		} else {
+			field(
+				form,
+				"分类",
+				"category",
+				"",
+				item.category || "恋爱",
+				categoryNames.map((name) => [name, name]),
+			);
+			field(form, "纪念历法", "calendar", "", item.calendar || "solar", [
+				["solar", "公历"],
+				["lunar", "农历"],
+			]);
+			field(form, "每年重复", "yearly", "checkbox", item.yearly ?? true);
+		}
+		field(form, "摘要", "summary", "text", item.summary).maxLength = 200;
+		field(form, "正文", "body", "textarea", item.body).maxLength = 12000;
+		const vis = field(
+			form,
+			"可见范围",
+			"visibility",
+			"",
+			item.visibility || (isMemory ? "draft" : "private"),
+			(isMemory ? ["public", "draft", "locked"] : ["public", "private"]).map(
+				(key) => [key, visibilityNames[key]],
+			),
+		);
+		if (isMemory) {
+			const pass = field(
+				form,
+				item.visibility === "locked"
+					? "新访问密码（留空保留原密码）"
+					: "访问密码（至少 4 个字符）",
+				"password",
+				"password",
+			);
+			pass.minLength = 4;
+			pass.maxLength = 128;
+			pass.autocomplete = "new-password";
+			function sync() {
+				pass.disabled = vis.value !== "locked";
+				pass.parentElement.hidden = pass.disabled;
+				pass.required = !pass.disabled && item.visibility !== "locked";
+			}
+			sync();
+			vis.addEventListener("change", sync);
+			field(
+				form,
+				"允许评论",
+				"commentsOpen",
+				"checkbox",
+				item.commentsOpen ?? true,
+			);
+		}
+		formAction(form, item.id ? "保存修改" : "创建记录", status, async () => {
+			const body = Object.fromEntries(new FormData(form));
+			body.revision = item.revision;
+			body.yearly = form.elements.yearly?.checked ?? false;
+			body.commentsOpen = form.elements.commentsOpen?.checked ?? false;
+			const saved = await api(route, {
+				method: item.id ? "PUT" : "POST",
+				body,
+			});
+			editor(kind, await api("/" + kind + "/" + saved.id));
+			feedback(status, "记录已保存。");
+		});
+		if (!item.id) {
+			form.append(el("p", "保存记录后可以添加照片。", "sc-meta"));
+			return;
+		}
+		const attachments = el("section");
+		view.append(attachments);
+		drawPhotos(attachments, route, item);
+		view.append(
+			button(
+				"删除记录",
+				async () => {
+					if (!confirm("删除《" + item.title + "》以及它的全部照片和评论？"))
+						return;
+					await api(route, { method: "DELETE" });
+					await list(1);
+					feedback(status, "记录已删除。");
+				},
+				"sc-danger",
+			),
+		);
+	}
+
+	function drawPhotos(area, route, item) {
+		area.replaceChildren(el("h3", "照片（" + item.photos.length + "/9）"));
+		const grid = el("div", null, "sc-gallery");
+		area.append(grid);
+		for (const p of item.photos) {
+			const figure = el("figure");
+			const url = "/api/story" + route + "/photos/" + p.id;
+			figure.append(
+				picture(url, p.caption || item.title),
+				el("figcaption", p.caption),
+				button("移除照片", async () => {
+					if (!confirm("移除这张照片？")) return;
+					await api(route + "/photos/" + p.id, { method: "DELETE" });
+					item.photos = item.photos.filter((photo) => photo.id !== p.id);
+					drawPhotos(area, route, item);
+					feedback(status, "照片已移除。");
+				}),
+			);
+			grid.append(figure);
+		}
+		if (item.photos.length >= 9) return;
+		const form = el("form");
+		const file = field(form, "选择照片", "photo", "file");
+		file.required = true;
+		file.accept = "image/jpeg,image/png,image/webp";
+		const caption = field(form, "照片说明", "caption");
+		caption.maxLength = 100;
+		formAction(form, "上传照片", status, async () => {
+			feedback(status, "正在处理照片…");
+			const base64 = await photoData(file.files[0]);
+			const photo = await api(route + "/photos", {
+				method: "POST",
+				body: { base64, caption: caption.value },
+			});
+			item.photos.push({ id: photo.id, caption: caption.value });
+			drawPhotos(area, route, item);
+			feedback(status, "照片已上传。");
+		});
+		area.append(form);
+	}
+
+	async function discussion(area, route, allow, page = 1) {
+		const result = await api(route + "?page=" + page);
+		area.replaceChildren();
+		const composer = el("div");
+		if (allow) area.append(composer);
+		else area.append(el("p", "评论已关闭。", "sc-meta"));
+		function compose(parent) {
+			const form = el("form");
+			composer.replaceChildren(form);
+			if (parent)
+				form.append(
+					el("p", "回复 " + parent.name),
+					button("取消回复", () => compose(null)),
+				);
+			const name = admin ? null : field(form, "怎么称呼你", "name");
+			if (name) {
+				name.required = true;
+				name.maxLength = 40;
+			}
+			const body = field(
+				form,
+				parent ? "回复内容" : "写下留言",
+				"body",
+				"textarea",
+			);
+			body.required = true;
+			body.maxLength = 2000;
+			if (!admin) form.append(el("p", "留言审核后公开。", "sc-meta"));
+			formAction(form, parent ? "提交回复" : "提交留言", status, async () => {
+				const saved = await api(route, {
+					method: "POST",
+					body: {
+						name: name?.value,
+						body: body.value,
+						parentId: parent?.id ?? null,
+					},
+				});
+				await discussion(area, route, allow, 1);
+				feedback(
+					status,
+					saved.approved ? "留言已发布。" : "已收到，留言正在等待审核。",
+				);
+			});
+			if (parent) body.focus();
+		}
+		if (allow) compose(null);
+		for (const item of result.items) {
+			const card = noteCard(item);
+			if (allow && !item.parentId)
+				card.append(button("回复", () => compose(item)));
+			area.append(card);
+		}
+		if (!result.items.length)
+			area.append(el("p", "还没有公开留言。", "sc-empty"));
+		pager(area, result, (num) => discussion(area, route, allow, num));
+	}
+
+	function noteCard(item) {
+		const card = el("article", null, "sc-note");
+		card.append(
+			el(
+				"h4",
+				item.name +
+					(item.owner ? " · 管理员" : "") +
+					(item.replyTo ? " 回复 " + item.replyTo : ""),
+			),
+			el(
+				"time",
+				new Date(item.created).toLocaleString("zh-CN", {
+					timeZone: "Asia/Shanghai",
+					hour12: false,
+				}),
+				"sc-meta",
+			),
+			el("p", item.body, "sc-prose"),
+		);
+		return card;
+	}
+	function moderationCard(item) {
+		const card = noteCard(item);
+		card.prepend(
+			el(
+				"p",
+				(item.approved ? "已公开" : "待审核") +
+					" · " +
+					(item.recordTitle || "留言板"),
+				"sc-meta",
+			),
+		);
+		const route = "/moderation/" + item.id;
+		const actions = el("div", null, "sc-actions");
+		if (item.approved && !item.parentId)
+			actions.append(
+				button("回复", () => {
+					const form = el("form");
+					const body = field(form, "回复 " + item.name, "body", "textarea");
+					body.required = true;
+					body.maxLength = 2000;
+					formAction(form, "发布回复", status, async () => {
+						const endpoint = item.recordId
+							? "/memories/" + item.recordId + "/comments"
+							: "/messages";
+						await api(endpoint, {
+							method: "POST",
+							body: { parentId: item.id, body: body.value },
+						});
+						await list(1);
+						feedback(status, "回复已发布。");
+					});
+					actions.replaceChildren(
+						form,
+						button("取消", () => list()),
+					);
+					body.focus();
+				}),
+			);
+		actions.append(
+			button(item.approved ? "隐藏" : "通过审核", async () => {
+				await api(route, {
+					method: "PATCH",
+					body: { approved: !item.approved },
+				});
+				await list();
+			}),
+			button("编辑文字", () => {
+				const form = el("form");
+				const body = field(form, "留言内容", "body", "textarea", item.body);
+				body.required = true;
+				body.maxLength = 2000;
+				formAction(form, "保存", status, async () => {
+					await api(route, {
+						method: "PATCH",
+						body: { approved: !!item.approved, body: body.value },
+					});
+					await list();
+				});
+				actions.replaceChildren(
+					form,
+					button("取消", () => list()),
+				);
+				body.focus();
+			}),
+			button(
+				"删除",
+				async () => {
+					if (!confirm("删除这条留言及其回复？")) return;
+					await api(route, { method: "DELETE" });
+					await list(1);
+				},
+				"sc-danger",
+			),
+		);
+		card.append(actions);
+		return card;
+	}
+
+	try {
+		if (managing && !admin) show(el("p", "请先登录管理账号。"));
+		else if (section === "messages") await discussion(view, "/messages", true);
+		else await list(1);
+	} catch (error) {
+		feedback(status, error.message, true);
+	}
+}

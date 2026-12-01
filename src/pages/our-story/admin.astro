@@ -1,0 +1,15 @@
+---
+import { Icon } from "astro-icon/components";
+import StoryDocument from "../../components/our-story/StoryDocument.astro";
+import { adminSections } from "../../components/our-story/sections";
+---
+<StoryDocument admin>
+	<section class="story-admin-home" data-admin-home hidden aria-labelledby="story-admin-title">
+		<a class="story-back" href="/our-story/"><Icon name="mdi:arrow-left" />故事首页</a>
+		<p class="story-label">OUR STORY ADMIN</p>
+		<div class="story-admin-heading"><h1 id="story-admin-title" tabindex="-1">管理小宇宙</h1><button type="button" data-logout>退出登录</button></div>
+		<p data-identity></p>
+		<nav class="story-admin-grid" aria-label="管理模块">{adminSections.map(s => <a href={"#" + s.id}><Icon name={s.icon} /><span>{s.title}</span><Icon name="mdi:arrow-right" /></a>)}</nav>
+	</section>
+	<p class="story-loading" role="status" data-session-loading>正在读取登录状态…</p>
+</StoryDocument>

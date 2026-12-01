@@ -48,7 +48,8 @@ const getInitial = (name: string): string =>
 				<span>{config.people[1].name}</span>
 			</div>
 
-			<div class="mb-6 flex items-center justify-center gap-4">
+			<story-heart class="mb-5 block text-center">
+			<div class="flex items-center justify-center gap-4">
 				{
 					config.people[0].avatar ? (
 						<ImageWrapper
@@ -71,12 +72,14 @@ const getInitial = (name: string): string =>
 					<div
 						class="pointer-events-none absolute left-1/2 top-1/2 z-20 h-0 w-0 -translate-x-1/2 -translate-y-1/2 overflow-visible"
 						data-heart-burst-layer
+						data-story-particles
 						aria-hidden="true"
 					></div>
 					<button
 						type="button"
 						class="relative z-10 flex h-10 w-10 touch-manipulation select-none items-center justify-center rounded-full text-2xl text-red-500 transition-transform duration-150 active:scale-90 motion-safe:hover:rotate-6 motion-safe:hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)"
 						data-heart-trigger
+						data-story-heart-button
 						data-i18n-zh="点击爱心"
 						data-i18n-en="Tap the heart"
 						data-i18n-attr="aria-label"
@@ -120,6 +123,10 @@ const getInitial = (name: string): string =>
 				}
 			</div>
 
+			<p class="mt-2 text-xs font-semibold tabular-nums text-(--primary)"><span data-story-heart-count>…</span> <LocalizedText zh="份心动" en="hearts" /></p>
+			<span class="sr-only" aria-live="polite" data-story-heart-status></span>
+			</story-heart>
+
 			<div
 				class="flex max-w-full items-center justify-center gap-x-1 overflow-x-auto whitespace-nowrap py-1 text-sm"
 				role="timer"
@@ -148,11 +155,13 @@ const getInitial = (name: string): string =>
 				<p>晓看天色暮看云，行也思君，坐也思君</p>
 				<p>愿我如星君如月，夜夜流光相皎洁</p>
 			</div>
+			<a class="mt-4 inline-flex items-center gap-1.5 rounded-full border border-current px-4 py-1.5 text-xs font-semibold text-(--primary) transition-colors hover:bg-(--btn-regular-bg) focus-visible:outline-2" href="/our-story/" data-no-swup><span aria-hidden="true">♡</span><LocalizedText zh="恋爱纪实" en="Our Story" /><span aria-hidden="true">→</span></a>
 			<span class="sr-only" data-timer-status></span>
 		</div>
 	</relationship-timer>
 </WidgetLayout>
 
+<script is:inline type="module" src="/our-story/heart.js"></script>
 <script>
 	type DurationParts = {
 		years: number;

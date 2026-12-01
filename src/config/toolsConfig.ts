@@ -17,81 +17,6 @@ export interface ToolItem {
 
 export const personalTools: ToolItem[] = [
 	{
-		name: "轻件 · 本地媒体工具",
-		description: {
-			zh: "在浏览器里压缩视频、图片和音频，也可以一键去除图片白底。媒体文件留在本机。",
-			en: "Compress video, images and audio, or remove a white background. Media stays on your device.",
-		},
-		icon: "material-symbols:perm-media-rounded",
-		image: "/MediaWorkbench/mark.svg",
-		href: "/MediaWorkbench/",
-		accent: "#29796b",
-		tags: [
-			{
-				zh: "媒体处理",
-				en: "Media tools",
-			},
-			{
-				zh: "本地处理",
-				en: "On-device",
-			},
-		],
-		category: {
-			zh: "本人项目",
-			en: "My project",
-		},
-	},
-	{
-		name: "碰撞！",
-		description: {
-			zh: "把物理量放上画布，拼出公式，看轨道、场线、波与粒子随参数运动。",
-			en: "Combine quantities on a canvas and watch orbits, fields, waves and particles react to your inputs.",
-		},
-		icon: "material-symbols:science-rounded",
-		image: "/PhysicsCollision/icon.svg",
-		href: "/PhysicsCollision/",
-		accent: "#687bd6",
-		tags: [
-			{
-				zh: "物理实验",
-				en: "Physics lab",
-			},
-			{
-				zh: "互动模拟",
-				en: "Simulation",
-			},
-		],
-		category: {
-			zh: "本人项目",
-			en: "My project",
-		},
-	},
-	{
-		name: "候潮小馆",
-		description: {
-			zh: "在青岬港经营一家候船餐馆。看船期、备好饭，在旅人登船前端上热菜。",
-			en: "Run a ferry-side diner in Qingjia Harbor. Check the sailings and serve a hot meal before your guests board.",
-		},
-		icon: "material-symbols:restaurant-rounded",
-		image: "/HouchaoHarbor/favicon.svg",
-		href: "/HouchaoHarbor/",
-		accent: "#427e7b",
-		tags: [
-			{
-				zh: "经营模拟",
-				en: "Management sim",
-			},
-			{
-				zh: "本地存档",
-				en: "Local saves",
-			},
-		],
-		category: {
-			zh: "本人项目",
-			en: "My project",
-		},
-	},
-	{
 		name: "Rhine Genshin",
 		description: {
 			zh: "提瓦特旅途档案：以三维档案阵列，选编原神任务、人物、典籍与旅途摘句。",
@@ -184,6 +109,81 @@ export const personalTools: ToolItem[] = [
 				en: "Interactive quiz",
 			},
 		],
+	},
+	{
+		name: "轻件 · 本地媒体工具",
+		description: {
+			zh: "在浏览器里压缩视频、图片和音频，也可以一键去除图片白底。媒体文件留在本机。",
+			en: "Compress video, images and audio, or remove a white background. Media stays on your device.",
+		},
+		icon: "material-symbols:perm-media-rounded",
+		image: "/MediaWorkbench/mark.svg",
+		href: "/MediaWorkbench/",
+		accent: "#29796b",
+		tags: [
+			{
+				zh: "媒体处理",
+				en: "Media tools",
+			},
+			{
+				zh: "本地处理",
+				en: "On-device",
+			},
+		],
+		category: {
+			zh: "本人项目",
+			en: "My project",
+		},
+	},
+	{
+		name: "碰撞！",
+		description: {
+			zh: "把物理量放上画布，拼出公式，看轨道、场线、波与粒子随参数运动。",
+			en: "Combine quantities on a canvas and watch orbits, fields, waves and particles react to your inputs.",
+		},
+		icon: "material-symbols:science-rounded",
+		image: "/PhysicsCollision/icon.svg",
+		href: "/PhysicsCollision/",
+		accent: "#687bd6",
+		tags: [
+			{
+				zh: "物理实验",
+				en: "Physics lab",
+			},
+			{
+				zh: "互动模拟",
+				en: "Simulation",
+			},
+		],
+		category: {
+			zh: "本人项目",
+			en: "My project",
+		},
+	},
+	{
+		name: "候潮小馆",
+		description: {
+			zh: "在青岬港经营一家候船餐馆。看船期、备好饭，在旅人登船前端上热菜。",
+			en: "Run a ferry-side diner in Qingjia Harbor. Check the sailings and serve a hot meal before your guests board.",
+		},
+		icon: "material-symbols:restaurant-rounded",
+		image: "/HouchaoHarbor/favicon.svg",
+		href: "/HouchaoHarbor/",
+		accent: "#427e7b",
+		tags: [
+			{
+				zh: "经营模拟",
+				en: "Management sim",
+			},
+			{
+				zh: "本地存档",
+				en: "Local saves",
+			},
+		],
+		category: {
+			zh: "本人项目",
+			en: "My project",
+		},
 	},
 ];
 

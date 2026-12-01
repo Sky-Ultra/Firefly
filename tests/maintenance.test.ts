@@ -83,6 +83,6 @@ test("the secured release restores normal assets while keeping private APIs behi
 	assert.match(pkg.scripts.build, /astro build/);
 	assert.equal(pkg.scripts["build:site"], undefined);
 	assert.equal(config.main, "worker/index.mjs");
-	assert.deepEqual(config.assets.run_worker_first, ["/api/private/*"]);
+	assert.deepEqual(config.assets.run_worker_first, ["/api/private/*", "/api/story/*"]);
 	assert.equal(config.preview_urls, false);
 });

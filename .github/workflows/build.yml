@@ -49,6 +49,9 @@ jobs:
       - name: Run regression tests
         run: pnpm test:i18n
 
+      - name: Test the Our Story backend
+        run: node --test our-story/*.test.mjs
+
   build:
     strategy:
       matrix:
