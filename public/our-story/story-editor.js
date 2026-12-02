@@ -53,21 +53,66 @@ export function createStoryEditor(form, item, context, report, legacyProse) {
 		visual,
 		generation = 0;
 	const controls = new Map();
+	function fits(value) {
+		if (value.length <= area.maxLength) return true;
+		report("正文最多 12000 个字符。");
+		return false;
+	}
 	function sourceFormat(open, close, hint) {
 		const start = area.selectionStart,
 			end = area.selectionEnd;
 		const value = area.value.slice(start, end) || hint;
 		const insert = open + value + close;
-		if (area.value.length - (end - start) + insert.length > area.maxLength) {
-			report("正文最多 12000 个字符。");
+		if (!fits(area.value.slice(0, start) + insert + area.value.slice(end)))
 			return;
-		}
 		area.setRangeText(insert, start, end, "end");
 		area.setSelectionRange(
 			start + open.length,
 			start + open.length + value.length,
 		);
 		area.focus();
+	}
+	function sourceFootnote() {
+		const end = area.selectionEnd;
+		let id = 1;
+		while (area.value.includes("[^" + id + "]")) id++;
+		const ref = "[^" + id + "]";
+		const value = area.value.slice(0, end) + ref + area.value.slice(end);
+		const definition = "脚注内容";
+		const body = value + "\n\n" + ref + ": " + definition;
+		if (!fits(body)) return;
+		area.value = body;
+		area.focus();
+		area.setSelectionRange(body.length - definition.length, body.length);
+	}
+	const blocks = [
+		["标题", "## ", "", "标题"],
+		["引用", "> ", "", "引用"],
+		["列表", "- ", "", "条目"],
+		["有序列表", "1. ", "", "条目"],
+		["任务", "- [ ] ", "", "待办"],
+		["代码块", "```\n", "\n```", "代码"],
+		["表格", "| ", " | 项目 |\n| --- | --- |\n| 内容 | 内容 |", "日期"],
+		["独立公式", "$$\n", "\n$$", "x^2"],
+	];
+	function insertMenu() {
+		const menu = node("select");
+		menu.setAttribute("aria-label", "插入内容块");
+		const title = node("option", "插入内容…");
+		title.value = "";
+		title.disabled = true;
+		title.selected = true;
+		menu.append(title);
+		for (const [label] of blocks) menu.append(node("option", label));
+		menu.addEventListener("change", () => {
+			const block = blocks.find(([label]) => label === menu.value);
+			menu.value = "";
+			if (!block) return;
+			const [, open, close, hint] = block;
+			if (mode === "visual") visual.insertBlock(open + hint + close);
+			else sourceFormat("\n\n" + open, close + "\n\n", hint);
+		});
+		return menu;
 	}
 	function updateTools() {
 		toolbar.replaceChildren();
@@ -105,22 +150,25 @@ export function createStoryEditor(form, item, context, report, legacyProse) {
 				button.addEventListener("mousedown", (event) => event.preventDefault());
 				toolbar.append(button);
 			}
-			toolbar.append(tool("添加段落", () => visual.appendParagraph()));
+			const note = tool("脚注", () => visual.insertFootnote());
+			note.addEventListener("mousedown", (event) => event.preventDefault());
+			toolbar.append(
+				note,
+				tool("添加段落", () => visual.appendParagraph()),
+				insertMenu(),
+			);
 			return;
 		}
 		for (const [label, open, close, hint] of [
 			["粗体", "**", "**", "文字"],
 			["斜体", "*", "*", "文字"],
 			["删除线", "~~", "~~", "文字"],
-			["标题", "\n## ", "\n", "标题"],
-			["引用", "\n> ", "\n", "引用"],
-			["列表", "\n- ", "\n", "条目"],
-			["任务", "\n- [ ] ", "\n", "待办"],
 			["链接", "[", "](https://)", "链接文字"],
-			["代码", "\n```\n", "\n```\n", "代码"],
-			["表格", "\n| ", " | 项目 |\n| --- | --- |\n| 内容 | 内容 |\n", "日期"],
+			["行内代码", "`", "`", "代码"],
+			["行内公式", "$", "$", "x^2"],
 		])
 			toolbar.append(tool(label, () => sourceFormat(open, close, hint)));
+		toolbar.append(tool("脚注", sourceFootnote), insertMenu());
 	}
 
 	function sync() {

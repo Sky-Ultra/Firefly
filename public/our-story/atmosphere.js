@@ -32,6 +32,53 @@ export function renderAtmosphere(state, { el, ctrl, group, action, post }) {
 	personality.maxLength = 240;
 	personalityL.append(personality);
 	const [activeL, active] = ctrl("启用成员", "checkbox");
+	const service = select(members, "模型服务");
+	const [baseL, base] = ctrl("API 基础地址", "url");
+	base.placeholder = "https://api.openai.com/v1";
+	base.maxLength = 320;
+	members.append(baseL);
+	const protocol = select(members, "API 协议");
+	options(
+		protocol,
+		[
+			["responses", "Responses"],
+			["chat", "Chat Completions"],
+		],
+		"responses",
+	);
+	const [keyL, key] = ctrl("API Key", "password");
+	key.autocomplete = "new-password";
+	key.maxLength = 2048;
+	members.append(keyL);
+	const [modelL, model] = ctrl("外部模型名称", "text");
+	model.maxLength = 120;
+	const providers = state.providers ?? [];
+	members.append(
+		modelL,
+		el(
+			"p",
+			"选用外部服务并保存后，手动和自动试写都会向该服务发送角色人设和公开回忆的文字摘录。服务商按其规则计费。切回 Workers AI 并保存会清除本成员单独保存的密钥。",
+		),
+	);
+	function showServiceFields() {
+		const custom = service.value === "custom";
+		baseL.hidden = protocol.parentElement.hidden = keyL.hidden = !custom;
+		modelL.hidden = !service.value;
+		key.value = "";
+		const previous = current()?.provider;
+		key.placeholder =
+			previous?.custom &&
+			previous.baseUrl === base.value.trim().replace(/\/$/, "") &&
+			previous.protocol === protocol.value
+				? "已保存，留空沿用"
+				: "请输入此地址的 API Key";
+	}
+	base.addEventListener("input", showServiceFields);
+	protocol.addEventListener("change", showServiceFields);
+	service.addEventListener("change", () => {
+		showServiceFields();
+		model.value = "";
+	});
 	const number = (label, min, max) => {
 		const [wrap, field] = ctrl(label, "number");
 		field.min = min;
@@ -60,11 +107,41 @@ export function renderAtmosphere(state, { el, ctrl, group, action, post }) {
 		chance.value = m.chance;
 		min.value = m.delayMin;
 		max.value = m.delayMax;
+		const external = m.provider;
+		const entries = providers.map((p) => [
+			p.baseUrl,
+			p.baseUrl + " · " + p.protocol,
+		]);
+		if (
+			external &&
+			!external.custom &&
+			!providers.some((p) => p.baseUrl === external.baseUrl)
+		)
+			entries.push([external.baseUrl, external.baseUrl + "（已移除）"]);
+		options(
+			service,
+			[["", "Workers AI"], ...entries, ["custom", "自定义 API"]],
+			external?.custom ? "custom" : (external?.baseUrl ?? ""),
+		);
+		base.value = external?.custom ? external.baseUrl : "";
+		protocol.value = external?.custom ? external.protocol : "responses";
+		showServiceFields();
+		model.value = external?.model ?? "";
 		remove.hidden = !current();
 	}
 	pick.addEventListener("change", showMember);
 	action(members, "保存成员", async () => {
 		const m = current();
+		const selected =
+			service.value === "custom"
+				? {
+						baseUrl: base.value.trim(),
+						protocol: protocol.value,
+						apiKey: key.value,
+						custom: true,
+					}
+				: providers.find((p) => p.baseUrl === service.value);
+		if (service.value && !selected) throw Error("请选择仍可用的模型服务。");
 		const saved = await post("member", {
 			id: m?.id,
 			revision: m?.revision,
@@ -75,6 +152,7 @@ export function renderAtmosphere(state, { el, ctrl, group, action, post }) {
 			chance: chance.valueAsNumber,
 			delayMin: min.valueAsNumber,
 			delayMax: max.valueAsNumber,
+			provider: selected ? { ...selected, model: model.value.trim() } : null,
 		});
 		state.members = state.members
 			.filter((v) => v.id !== saved.id)
@@ -188,17 +266,32 @@ export function renderAtmosphere(state, { el, ctrl, group, action, post }) {
 			active.map((m) => [m.id, label(m)]),
 			previous?.id ?? active[0]?.id,
 		);
-		hint.textContent = !state.ai
-			? "尚未绑定 Workers AI。"
-			: !state.memories.length
-				? "发布允许评论的公开回忆后即可试写。"
-				: !active.length
-					? "请先启用一位成员。"
-					: "";
-		generate.disabled = !!hint.textContent;
+		updateAvailability();
 		discard();
 	}
+	function updateAvailability() {
+		const chosen = state.members.find((m) => String(m.id) === author.value);
+		const external = chosen?.provider;
+		if (!chosen) hint.textContent = "请先启用一位成员。";
+		else if (!state.memories.length)
+			hint.textContent = "发布允许评论的公开回忆后即可试写。";
+		else if (
+			external &&
+			!external.custom &&
+			!providers.some(
+				(p) =>
+					p.baseUrl === external.baseUrl && p.protocol === external.protocol,
+			)
+		)
+			hint.textContent = "这位成员的外部服务已移除或配置有误，请重新选择。";
+		else if (!external && !state.ai) hint.textContent = "尚未绑定 Workers AI。";
+		else hint.textContent = "";
+		generate.disabled = !!hint.textContent;
+	}
 	record.addEventListener("change", discard);
-	author.addEventListener("change", discard);
+	author.addEventListener("change", () => {
+		updateAvailability();
+		discard();
+	});
 	refresh(state.members[0]?.id || "");
 }

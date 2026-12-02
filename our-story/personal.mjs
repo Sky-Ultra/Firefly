@@ -1,3 +1,4 @@
+import { photoBase64Limit } from "../public/our-story/photo-format.js";
 // Native SQLite port of OurStory's wish shop, affinity journal and cycle journal.
 // Default prompts and wish presets © 2026 Keeleycenc, MIT (see ./LICENSE).
 import { initWishCovers, storeWishCover } from "./wish-covers.mjs";
@@ -789,7 +790,7 @@ export async function handlePersonal({
 	}
 	if (method !== "POST" || !action) fail(405, "请求方式有误。");
 	const b = await input(
-		section === "shop" && action === "publish" ? 1024 * 1024 + 8192 : 8192,
+		section === "shop" && action === "publish" ? photoBase64Limit + 8192 : 8192,
 	);
 	if (typeof b.token !== "string" || !/^[a-zA-Z0-9-]{16,80}$/.test(b.token))
 		fail(400, "缺少有效的提交编号。");

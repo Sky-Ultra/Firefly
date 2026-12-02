@@ -1,3 +1,5 @@
+import { photoAccept, photoHint } from "./photo-format.js";
+
 const people = { self: "本人", partner: "对方" };
 const opposite = (value) => (value === "self" ? "partner" : "self");
 const modes = { confirm: "记录履约后核销", instant: "使用时直接核销" };
@@ -115,10 +117,12 @@ async function selectedCover(picker) {
 	return photoData(file);
 }
 function coverField(parent) {
-	return field(parent, "封面图片", "input", {
+	const picker = field(parent, "封面图片", "input", {
 		type: "file",
-		accept: "image/jpeg,image/png,image/webp",
+		accept: photoAccept,
 	});
+	add(parent, "small", photoHint, "ps-muted");
+	return picker;
 }
 function editCover(parent, wish, { api, render }) {
 	const box = disclosure(parent, "设置封面");

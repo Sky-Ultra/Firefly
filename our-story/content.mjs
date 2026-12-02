@@ -1,7 +1,12 @@
+import {
+	inspectPhoto,
+	photoLimit,
+	photoBase64Limit,
+	photoFormatError,
+} from "../public/our-story/photo-format.js";
 import { consume, equal, passwordVerifier, random } from "./security.mjs";
 
 const pageSize = 12;
-const photoLimit = 768 * 1024;
 const categories = [
 	"恋爱",
 	"生日",
@@ -302,41 +307,27 @@ function deleteRecord(ctx, row) {
 	return ctx.json({ ok: true });
 }
 
-function photoType(bytes) {
-	const starts = (signature) => signature.every((v, i) => bytes[i] === v);
-	if (starts([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82]))
-		return "image/png";
-	if (starts([255, 216, 255]) && bytes.at(-2) === 255 && bytes.at(-1) === 217)
-		return "image/jpeg";
-	if (
-		starts([82, 73, 70, 70]) &&
-		String.fromCharCode(...bytes.slice(8, 12)) === "WEBP" &&
-		["VP8 ", "VP8L", "VP8X"].includes(
-			String.fromCharCode(...bytes.slice(12, 16)),
-		)
-	)
-		return "image/webp";
-	return null;
-}
-
 export function decodeStoryImage(ctx, base64) {
-	if (typeof base64 !== "string" || base64.length > (photoLimit * 4) / 3)
-		ctx.fail(413, "每张照片最多 768 KiB。");
+	if (typeof base64 !== "string") ctx.fail(400, "缺少照片数据。");
+	if (base64.length > photoBase64Limit) ctx.fail(413, "每张照片最多 1.5 MB。");
 	let bytes;
 	try {
-		bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+		// Avoid an intermediate array of millions of character entries on the Worker.
+		const binary = atob(base64);
+		bytes = new Uint8Array(binary.length);
+		for (let i = 0; i < bytes.length; i++) bytes[i] = binary.charCodeAt(i);
 	} catch {
 		ctx.fail(400, "照片数据无效。");
 	}
-	const mime = photoType(bytes);
-	if (!mime || bytes.length < 24 || bytes.length > photoLimit)
-		ctx.fail(415, "请上传 JPEG、PNG 或 WebP 照片。");
-	return { mime, bytes };
+	if (bytes.length > photoLimit) ctx.fail(413, "每张照片最多 1.5 MB。");
+	const info = inspectPhoto(bytes);
+	if (!info) ctx.fail(415, photoFormatError);
+	return { mime: info.mime, bytes };
 }
 
 async function attachPhoto(ctx, kind, id) {
 	requireAdmin(ctx);
-	const data = await ctx.input(Math.ceil((photoLimit * 4) / 3) + 1024);
+	const data = await ctx.input(photoBase64Limit + 1024);
 	const caption = stringField(ctx, data.caption, 100);
 	const { mime, bytes } = decodeStoryImage(ctx, data.base64);
 	record(ctx, id, kind);

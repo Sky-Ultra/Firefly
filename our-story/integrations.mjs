@@ -12,6 +12,7 @@ import {
 	queueMemory,
 	runDueMembers,
 	saveMember,
+	saveConfiguredMember,
 	writeAiNote,
 } from "./atmosphere.mjs";
 const bytesToUrl = (a) =>
@@ -189,7 +190,7 @@ export async function processActivity(storage, env) {
 		save(sql, "pendingNotice", false);
 		result.delivery = await deliver(sql);
 	}
-	const ai = await runDueMembers(sql, env, now);
+	const ai = await runDueMembers(storage, env, now);
 	if (ai) result.ai = ai;
 	save(sql, "lastRun", result);
 	await nextAlarm(storage);
@@ -220,7 +221,7 @@ export async function handleIntegrations({
 			},
 			hosts: smtpHosts,
 			ai: !!env.STORY_AI,
-			...atmosphereState(sql),
+			...atmosphereState(sql, env),
 			lastRun: get(sql, "lastRun"),
 			memories: sql
 				.exec(
@@ -303,12 +304,14 @@ export async function handleIntegrations({
 			return json(delivery);
 		}
 		case "/integrations/member": {
-			const saved = saveMember(sql, data);
+			const saved = storage.transactionSync(() =>
+				saveConfiguredMember(storage, env, data),
+			);
 			await nextAlarm(storage);
 			return json(saved);
 		}
 		case "/integrations/remove-member":
-			deleteMember(sql, data);
+			storage.transactionSync(() => deleteMember(sql, data));
 			await nextAlarm(storage);
 			return json({ ok: true });
 		case "/integrations/group":
@@ -330,7 +333,7 @@ export async function handleIntegrations({
 		}
 		case "/integrations/draft":
 			return json(
-				await generateDraft(sql, env, Number(data.id), data.memberId),
+				await generateDraft(storage, env, Number(data.id), data.memberId),
 			);
 		case "/integrations/publish":
 			writeAiNote(sql, Number(data.id), data, true);

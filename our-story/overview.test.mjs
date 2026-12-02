@@ -7,7 +7,7 @@ import { initPersonal } from "./personal.mjs";
 import { storeWishCover, wishDetailRoute } from "./wish-covers.mjs";
 import { json } from "./security.mjs";
 const png =
-	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4//8/AAX+Av6nMwAAAABJRU5ErkJggg==";
+	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4////fwAJ+wP9KobjigAAAABJRU5ErkJggg==";
 test("only available public records provide covers; editing and removing a wish cover updates shared media usage", async (t) => {
 	const db = new DatabaseSync(":memory:");
 	t.after(() => db.close());
