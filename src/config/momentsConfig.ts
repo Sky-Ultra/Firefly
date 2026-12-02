@@ -5,6 +5,783 @@ export const momentsConfig: PersonalPagesConfig["moments"] = {
 	...personalPagesConfig.moments,
 	items: [
 		{
+			id: "clear-sky-lighthouse-dec02",
+			date: "2026-12-02T22:58:00+08:00",
+			content: "愿天空澄澈，灯塔长明...",
+			contentEn: "May the sky stay clear and the lighthouse shine on...",
+		},
+		{
+			id: "bilibili-BV1UDyoz6EoM",
+			date: "2026-12-02T21:00:00+08:00",
+			content: "确实是这样的……但也确实是我难以控制的呀……唉",
+			contentEn:
+				"It really is like that…… but I really can’t help it either…… sigh.",
+			contentParts: [
+				{
+					text: "确实是这样的……但也确实是我难以控制的呀……唉",
+					textEn:
+						"It really is like that…… but I really can’t help it either…… sigh.",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1UDyoz6EoM/",
+				title: "不是他好，是你的喜欢给他加了滤镜",
+				titleEn: "It’s your affection that makes him look so good",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1UDyoz6EoM.webp",
+					alt: "不是他好，是你的喜欢给他加了滤镜：视频封面",
+					altEn: "Video cover: It’s your affection that makes him look so good",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1YZ1AzFEEh",
+			date: "2026-12-02T21:00:00+08:00",
+			content: "这题对vibe coder很有教育意义",
+			contentEn: "Every vibe coder could learn something from this one.",
+			contentParts: [
+				{
+					text: "这题对vibe coder很有教育意义",
+					textEn: "Every vibe coder could learn something from this one.",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-174f78bd569805a883dc738e3cb8492c5d5526d7.webp",
+						alt: "[鸣潮·致予新世界动态表情包_知道啦~]",
+						altEn: "Got it",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-174f78bd569805a883dc738e3cb8492c5d5526d7.webp",
+						alt: "[鸣潮·致予新世界动态表情包_知道啦~]",
+						altEn: "Got it",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1YZ1AzFEEh/",
+				title: "许愿式编程为什么会失败？",
+				titleEn: "Why wish-driven programming fails",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1YZ1AzFEEh.webp",
+					alt: "许愿式编程为什么会失败？：视频封面",
+					altEn: "Video cover: Why wish-driven programming fails",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1Hc1tzLEiM",
+			date: "2026-12-02T21:00:00+08:00",
+			content: "这期我是真的炸绷了……我大抵是看KPI看魔了",
+			contentEn:
+				"I actually lost it at this one…… I must have been staring at KPIs for too long.",
+			contentParts: [
+				{
+					text: "这期我是真的炸绷了……我大抵是看KPI看魔了",
+					textEn:
+						"I actually lost it at this one…… I must have been staring at KPIs for too long.",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-23b19246702e841f43fb28c307406bd3fbe54046.webp",
+						alt: "[鸣潮·致予新世界动态表情包_哇哦~]",
+						altEn: "Wow",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-23b19246702e841f43fb28c307406bd3fbe54046.webp",
+						alt: "[鸣潮·致予新世界动态表情包_哇哦~]",
+						altEn: "Wow",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1Hc1tzLEiM/",
+				title: "OA争霸总决赛宣传片：浪花淘尽，唯GPT不倒",
+				titleEn:
+					"OA finals trailer: The waves sweep everything away, but GPT stands",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1Hc1tzLEiM.webp",
+					alt: "OA争霸总决赛宣传片：浪花淘尽，唯GPT不倒：视频封面",
+					altEn:
+						"Video cover: OA finals trailer: The waves sweep everything away, but GPT stands",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1zX1uzoELB",
+			date: "2026-12-02T21:00:00+08:00",
+			content:
+				"容易破碎的真相，无需告诉，不容易破碎的真相，无需告诉，容易而不容易破碎的真相，要告诉。\n以无知而言，是看对方何等无知，如果对方无知浅薄，很快就会自己清醒，如果无知深刻，你说了也改变不了，在二者之间，就要告知了，早一步告知就早一步止损，因为单靠自己是清醒不过来的。",
+			contentEn:
+				"If the truth is easy to shatter, there’s no need to tell it. If it’s hard to shatter, there’s no need either. If it’s somewhere in between, you should tell it.\nAs for ignorance, it depends on how little the other person knows. If it’s only skin-deep, they’ll soon figure it out. If it runs deep, nothing you say will change their mind. In between, you should say something. The sooner they know, the sooner they can cut their losses, because they won’t see it on their own.",
+			contentParts: [
+				{
+					text: "容易破碎的真相，无需告诉，不容易破碎的真相，无需告诉，容易而不容易破碎的真相，要告诉。\n以无知而言，是看对方何等无知，如果对方无知浅薄，很快就会自己清醒，如果无知深刻，你说了也改变不了，在二者之间，就要告知了，早一步告知就早一步止损，因为单靠自己是清醒不过来的。",
+					textEn:
+						"If the truth is easy to shatter, there’s no need to tell it. If it’s hard to shatter, there’s no need either. If it’s somewhere in between, you should tell it.\nAs for ignorance, it depends on how little the other person knows. If it’s only skin-deep, they’ll soon figure it out. If it runs deep, nothing you say will change their mind. In between, you should say something. The sooner they know, the sooner they can cut their losses, because they won’t see it on their own.",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1zX1uzoELB/",
+				title: "如果一个人的幸福建立在自己的无知上，你有权告诉他真相吗？",
+				titleEn:
+					"If someone’s happiness depends on their own ignorance, do you have the right to tell them the truth?",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1zX1uzoELB.webp",
+					alt: "如果一个人的幸福建立在自己的无知上，你有权告诉他真相吗？：视频封面",
+					altEn:
+						"Video cover: If someone’s happiness depends on their own ignorance, do you have the right to tell them the truth?",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV11DWX6HEXF",
+			date: "2026-12-02T20:00:00+08:00",
+			content: "哪个猪头写的玩意？看完感觉生理不适的来了……",
+			contentEn:
+				"What idiot wrote this? I felt physically sick after finishing it……",
+			contentParts: [
+				{
+					text: "哪个猪头写的玩意？",
+					textEn: "What idiot wrote this?",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sit tight",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sit tight",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sit tight",
+					},
+				},
+				{
+					text: "看完感觉生理不适的来了……",
+					textEn: "I felt physically sick after finishing it……",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-0677df2c369315a08477c7ae60fef9b4d179b984.webp",
+						alt: "[鸣潮·致予新世界动态表情包_好奇怪...]",
+						altEn: "So strange...",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-0677df2c369315a08477c7ae60fef9b4d179b984.webp",
+						alt: "[鸣潮·致予新世界动态表情包_好奇怪...]",
+						altEn: "So strange...",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-4e9230d000172902485f8c20e5afde07bed12e66.webp",
+						alt: "[鸣潮·致予新世界动态表情包_说什么呢！]",
+						altEn: "What are you saying?",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV11DWX6HEXF/",
+				title: "《麦穗与羊》  《死在17岁的你》  贴吧原文  作者：羊馍干",
+				titleEn:
+					"Ears of Wheat and Sheep · You Who Died at Seventeen — Original Tieba post by 羊馍干",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV11DWX6HEXF.webp",
+					alt: "《麦穗与羊》  《死在17岁的你》  贴吧原文  作者：羊馍干：视频封面",
+					altEn:
+						"Video cover: Ears of Wheat and Sheep · You Who Died at Seventeen — Original Tieba post by 羊馍干",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1uh1rzAEs2",
+			date: "2026-12-02T19:00:00+08:00",
+			content:
+				"已经可以死一死了，这种东西...看着感觉恶心依旧情绪价值，依旧我接受≠我同意🤣🤣🤣到底是谁炒起来的？真该枪毙……",
+			contentEn:
+				"This can just curl up and die. Looking at this stuff makes me sick. Emotional value again. As ever, accepting it ≠ agreeing with it 🤣🤣🤣 Who on earth hyped this up? They ought to be shot……",
+			contentParts: [
+				{
+					text: "已经可以死一死了，这种东西...看着感觉恶心",
+					textEn:
+						"This can just curl up and die. Looking at this stuff makes me sick.",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-78b0eef60921ff358c08c82c43f5004229aab7c4.webp",
+						alt: "[鸣潮·致予新世界动态表情包_这你都信]",
+						altEn: "You believe that?",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-78b0eef60921ff358c08c82c43f5004229aab7c4.webp",
+						alt: "[鸣潮·致予新世界动态表情包_这你都信]",
+						altEn: "You believe that?",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-78b0eef60921ff358c08c82c43f5004229aab7c4.webp",
+						alt: "[鸣潮·致予新世界动态表情包_这你都信]",
+						altEn: "You believe that?",
+					},
+				},
+				{
+					text: "依旧情绪价值，依旧我接受≠我同意🤣🤣🤣",
+					textEn:
+						"Emotional value again. As ever, accepting it ≠ agreeing with it 🤣🤣🤣",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-23b19246702e841f43fb28c307406bd3fbe54046.webp",
+						alt: "[鸣潮·致予新世界动态表情包_哇哦~]",
+						altEn: "Wow",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-23b19246702e841f43fb28c307406bd3fbe54046.webp",
+						alt: "[鸣潮·致予新世界动态表情包_哇哦~]",
+						altEn: "Wow",
+					},
+				},
+				{
+					text: "到底是谁炒起来的？真该枪毙……",
+					textEn: "Who on earth hyped this up? They ought to be shot……",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-87f8d3511a71e47b14e63a5b5a39cff85c4a48e1.webp",
+						alt: "[鸣潮·致予新世界动态表情包_拜托拜托！]",
+						altEn: "Please, please!",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-87f8d3511a71e47b14e63a5b5a39cff85c4a48e1.webp",
+						alt: "[鸣潮·致予新世界动态表情包_拜托拜托！]",
+						altEn: "Please, please!",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1uh1rzAEs2/",
+				title: "【IPN】4分，《水桶草莓蛋糕》评测：我！就！知！道！",
+				titleEn:
+					"[IPN] Four points: reviewing the bucket of strawberry cake. I! Knew! It!",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1uh1rzAEs2.webp",
+					alt: "【IPN】4分，《水桶草莓蛋糕》评测：我！就！知！道！：视频封面",
+					altEn:
+						"Video cover: [IPN] Four points: reviewing the bucket of strawberry cake. I! Knew! It!",
+				},
+			},
+		},
+		{
+			id: "how-long-can-i-stay-dec02",
+			date: "2026-12-02T17:00:00+08:00",
+			content:
+				"我能陪你多久？\n一秒？那我可以捏一下你的脸\n一分钟？那就我们可以短暂的抱抱\n一刻钟？那我们可以去散步聊天\n一小时？那我们可以一起吃顿好的\n一天？那我可以陪你去玩一天，去游乐园，去水族馆，去电影院\n一个月？可以租个属于我们的小家，我们可以一起养花，一起做饭，一起在晚上说悄悄话\n一年？我会给你一个特别的礼物，你一直想要的那个礼物\n一辈子？对不起……我好像又开始说胡话了",
+			contentEn:
+				"How long can I stay with you?\nA second? Then I can give your cheek a squeeze.\nA minute? Then we can have a quick hug.\nA quarter of an hour? Then we can take a walk and talk.\nAn hour? Then we can have a nice meal together.\nA day? I can spend the whole day with you at the amusement park, the aquarium, the movies.\nA month? We could rent a little place of our own, grow flowers, cook together, and whisper to each other at night.\nA year? I’d give you a special present, the one you’ve always wanted.\nA lifetime? Sorry…… I think I’m talking nonsense again.",
+			contentParts: [
+				{
+					text: "我能陪你多久？\n一秒？那我可以捏一下你的脸\n一分钟？那就我们可以短暂的抱抱\n一刻钟？那我们可以去散步聊天\n一小时？那我们可以一起吃顿好的\n一天？那我可以陪你去玩一天，去游乐园，去水族馆，去电影院\n一个月？可以租个属于我们的小家，我们可以一起养花，一起做饭，一起在晚上说悄悄话\n一年？我会给你一个特别的礼物，你一直想要的那个礼物\n一辈子？对不起……我好像又开始说胡话了",
+					textEn:
+						"How long can I stay with you?\nA second? Then I can give your cheek a squeeze.\nA minute? Then we can have a quick hug.\nA quarter of an hour? Then we can take a walk and talk.\nAn hour? Then we can have a nice meal together.\nA day? I can spend the whole day with you at the amusement park, the aquarium, the movies.\nA month? We could rent a little place of our own, grow flowers, cook together, and whisper to each other at night.\nA year? I’d give you a special present, the one you’ve always wanted.\nA lifetime? Sorry…… I think I’m talking nonsense again.",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+			],
+		},
+		{
+			id: "bilibili-BV1cPx461EXA",
+			date: "2026-12-02T15:00:00+08:00",
+			content:
+				"说的对呀，没有什么是真正的主线任务……地球Online虚假的任务是结婚，而真实的任务是学会爱。虚假的任务是成功，而真实的任务是获得属于我的幸福……",
+			contentEn:
+				"Exactly. There’s no such thing as a real main quest…… In Earth Online, the fake quest is to get married. The real quest is learning how to love. The fake quest is to succeed. The real one is finding happiness that’s mine……",
+			contentParts: [
+				{
+					text: "说的对呀，没有什么是真正的主线任务……",
+					textEn: "Exactly. There’s no such thing as a real main quest……",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sit tight",
+					},
+				},
+				{
+					text: "地球Online虚假的任务是结婚，而真实的任务是学会爱。",
+					textEn:
+						"In Earth Online, the fake quest is to get married. The real quest is learning how to love.",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending hearts",
+					},
+				},
+				{
+					text: "虚假的任务是成功，而真实的任务是获得属于我的幸福……",
+					textEn:
+						"The fake quest is to succeed. The real one is finding happiness that’s mine……",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-23b19246702e841f43fb28c307406bd3fbe54046.webp",
+						alt: "[鸣潮·致予新世界动态表情包_哇哦~]",
+						altEn: "Wow",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1cPx461EXA/",
+				title: "人生主线应该是怎么样的呢？",
+				titleEn: "What is the main quest in life supposed to look like?",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1cPx461EXA.webp",
+					alt: "人生主线应该是怎么样的呢？：视频封面",
+					altEn:
+						"Video cover: What is the main quest in life supposed to look like?",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV12MsS67EA5",
+			date: "2026-12-02T11:00:00+08:00",
+			content: "我喜欢这个…！！！😘",
+			contentEn: "I love this one…!!! 😘",
+			contentParts: [
+				{
+					text: "我喜欢这个…！！！😘",
+					textEn: "I love this one…!!! 😘",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-23b19246702e841f43fb28c307406bd3fbe54046.webp",
+						alt: "[鸣潮·致予新世界动态表情包_哇哦~]",
+						altEn: "Wow",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-23b19246702e841f43fb28c307406bd3fbe54046.webp",
+						alt: "[鸣潮·致予新世界动态表情包_哇哦~]",
+						altEn: "Wow",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-23b19246702e841f43fb28c307406bd3fbe54046.webp",
+						alt: "[鸣潮·致予新世界动态表情包_哇哦~]",
+						altEn: "Wow",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV12MsS67EA5/",
+				title: "美瞳滑片meme（语文版）",
+				titleEn: "The sliding contact lens meme (Chinese class edition)",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV12MsS67EA5.webp",
+					alt: "美瞳滑片meme（语文版）：视频封面",
+					altEn:
+						"Video cover: The sliding contact lens meme (Chinese class edition)",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1deHg6LEMT",
+			date: "2026-12-02T00:00:00+08:00",
+			content:
+				"ber，怎么又刷到一个…但依然是肯定的…我说的是真正的爱，那肯定遗憾的，你要单说是小头那我懒得说…虽然说能遇见已经是幸事了…唉…或许很难再找到…？",
+			contentEn:
+				"Bruh, how did I land on another one… But my answer’s still yes… I mean real love. Of course I’d regret it. If you just mean thinking with your dick, I can’t be bothered… Even getting to meet them was already a blessing… Sigh… maybe that’s hard to find again…?",
+			contentParts: [
+				{
+					text: "ber，怎么又刷到一个…",
+					textEn: "Bruh, how did I land on another one…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-23b19246702e841f43fb28c307406bd3fbe54046.webp",
+						alt: "[鸣潮·致予新世界动态表情包_哇哦~]",
+						altEn: "Wow",
+					},
+				},
+				{
+					text: "但依然是肯定的…我说的是真正的爱，那肯定遗憾的，你要单说是小头那我懒得说…",
+					textEn:
+						"But my answer’s still yes… I mean real love. Of course I’d regret it. If you just mean thinking with your dick, I can’t be bothered…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sit tight",
+					},
+				},
+				{
+					text: "虽然说能遇见已经是幸事了…",
+					textEn: "Even getting to meet them was already a blessing…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					text: "唉…或许很难再找到…？",
+					textEn: "Sigh… maybe that’s hard to find again…?",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-0677df2c369315a08477c7ae60fef9b4d179b984.webp",
+						alt: "[鸣潮·致予新世界动态表情包_好奇怪...]",
+						altEn: "So strange...",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1deHg6LEMT/",
+				title: "不能娶或嫁自己爱的人真的是一件遗憾的事吗",
+				titleEn:
+					"Is it really a regret to miss out on marrying the person you love?",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1deHg6LEMT.webp",
+					alt: "不能娶或嫁自己爱的人真的是一件遗憾的事吗：视频封面",
+					altEn:
+						"Video cover: Is it really a regret to miss out on marrying the person you love?",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1SWY16FEtZ",
+			date: "2026-12-02T00:00:00+08:00",
+			content:
+				"唉。是。非常非常的遗憾……但是放心，如果遇不见下一个自己爱和喜欢的人，就单身一辈子了…毕竟...这么多年都已经过去了…我是INFJ真的很长情吧……真的很难淡下去呀",
+			contentEn:
+				"Sigh. Yes. I regret it very, very much…… But don’t worry. If I never meet anyone else I love and like, I’ll stay single for life… After all... all these years have already gone by… I’m an INFJ. I really do stay in love for a long time, don’t I…… It’s so hard for those feelings to fade.",
+			contentParts: [
+				{
+					text: "唉。是。非常非常的遗憾……",
+					textEn: "Sigh. Yes. I regret it very, very much……",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					text: "但是放心，如果遇不见下一个自己爱和喜欢的人，就单身一辈子了…毕竟...这么多年都已经过去了…",
+					textEn:
+						"But don’t worry. If I never meet anyone else I love and like, I’ll stay single for life… After all... all these years have already gone by…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-56f703b8c38b9aeab668338e64e88e7b16175239.webp",
+						alt: "[鸣潮·致予新世界动态表情包_认真]",
+						altEn: "Taking this seriously",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending hearts",
+					},
+				},
+				{
+					text: "我是INFJ真的很长情吧……真的很难淡下去呀",
+					textEn:
+						"I’m an INFJ. I really do stay in love for a long time, don’t I…… It’s so hard for those feelings to fade.",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending hearts",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending hearts",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-9533d4d827199227a205247bf7b9526ea8ae7de2.webp",
+						alt: "[鸣潮·致予新世界动态表情包_摸摸头]",
+						altEn: "Head pats",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1SWY16FEtZ/",
+				title: "不能娶或嫁自己爱的人真的是一件遗憾的事情吗？",
+				titleEn:
+					"Is it really something to regret if you can’t marry the person you love?",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1SWY16FEtZ.webp",
+					alt: "不能娶或嫁自己爱的人真的是一件遗憾的事情吗？：视频封面",
+					altEn:
+						"Video cover: Is it really something to regret if you can’t marry the person you love?",
+				},
+			},
+		},
+		{
+			id: "first-love-dec01",
+			date: "2026-12-01T23:00:00+08:00",
+			content:
+				"唉…\n\n多么期盼……这两人会是同一个人呀……真的很希望呢……但是现在看来，FIRST LOVE真的很难得呀……",
+			contentEn:
+				"Sigh…\n\nHow I wish…… those two could be the same person…… I really do wish that…… But looking at it now, FIRST LOVE is so rare……",
+			contentParts: [
+				{
+					text: "唉…\n\n多么期盼……这两人会是同一个人呀……",
+					textEn: "Sigh…\n\nHow I wish…… those two could be the same person……",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending hearts",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending hearts",
+					},
+				},
+				{
+					text: "真的很希望呢……但是现在看来，FIRST LOVE真的很难得呀……",
+					textEn:
+						"I really do wish that…… But looking at it now, FIRST LOVE is so rare……",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+			],
+			images: [
+				{
+					src: "/assets/images/moments/first-love-dec01.webp",
+					width: 328,
+					height: 560,
+					fit: "contain",
+					alt: "关于 First love 和 first LOVE 是否有区别的帖子，转发者分别说自己等了这句话二十多年。",
+					altEn:
+						"A post about the difference between First love and first LOVE, shared by two people who say they waited more than twenty years to hear it.",
+				},
+			],
+		},
+		{
+			id: "bilibili-BV1PL1Lz7Enj",
+			date: "2026-12-01T16:38:00+08:00",
+			content:
+				"是的是的呀，对的对的！！！！\n而且想和「她」一起喵…！就该这样吧…",
+			contentEn:
+				"Yes, yes, exactly!!!!\nAnd I want to be with “her,” meow…! That’s how it should be…",
+			contentParts: [
+				{
+					text: "是的是的呀，对的对的！！！！",
+					textEn: "Yes, yes, exactly!!!!",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-9dd5b961cb9a24a0e5feaeabbd8d6e6835f454fb.webp",
+						alt: "[鸣潮2周年同人绘画动态表情包_对的]",
+						altEn: "Exactly",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-9dd5b961cb9a24a0e5feaeabbd8d6e6835f454fb.webp",
+						alt: "[鸣潮2周年同人绘画动态表情包_对的]",
+						altEn: "Exactly",
+					},
+				},
+				{
+					text: "\n而且想和「她」一起喵…！",
+					textEn: "\nAnd I want to be with “her,” meow…!",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-0d607209dee106aa4df6904c11ac3cdd9d70c26f.webp",
+						alt: "[鸣潮2周年同人绘画动态表情包_捏捏]",
+						altEn: "Squish",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-0d607209dee106aa4df6904c11ac3cdd9d70c26f.webp",
+						alt: "[鸣潮2周年同人绘画动态表情包_捏捏]",
+						altEn: "Squish",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-a804626ec96a1fad2bbd0cd0f3010d34ab6299bd.webp",
+						alt: "[鸣潮2周年同人绘画动态表情包_哼]",
+						altEn: "Hmph",
+					},
+				},
+				{
+					text: "就该这样吧…",
+					textEn: "That’s how it should be…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-7d4d58adfe504c71700c1bea0764a42c4ece817c.webp",
+						alt: "[鸣潮2周年同人绘画动态表情包_睡觉]",
+						altEn: "Sleeping",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-7d4d58adfe504c71700c1bea0764a42c4ece817c.webp",
+						alt: "[鸣潮2周年同人绘画动态表情包_睡觉]",
+						altEn: "Sleeping",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-be882665ddea29ce845459f160fbc988aa8609be.webp",
+						alt: "[鸣潮2周年同人绘画动态表情包_大手]",
+						altEn: "Big hands",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1PL1Lz7Enj/",
+				title: "这个时代我们需要有深度的交流",
+				titleEn: "We need deeper conversations in this day and age",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1PL1Lz7Enj.webp",
+					alt: "这个时代我们需要有深度的交流：视频封面",
+					altEn:
+						"Video cover: We need deeper conversations in this day and age",
+				},
+			},
+		},
+		{
 			id: "bluebird-dec01",
 			date: "2026-12-01T10:01:17+08:00",
 			content:
