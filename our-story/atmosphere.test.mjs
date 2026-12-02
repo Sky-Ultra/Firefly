@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import { initContent } from "./content.mjs";
 import { initSecurity } from "./security.mjs";
+import { StoryBudget } from "./budget.mjs";
 import { get, one, save } from "./preferences.mjs";
 import { dailyAiLimit, initAtmosphere, nextAiDue } from "./atmosphere.mjs";
 
@@ -59,9 +60,31 @@ function setup(t, legacy = false) {
 		);
 	}
 	initIntegrations(sql);
+	sql.exec("CREATE TABLE mock_hidden_kv(key TEXT PRIMARY KEY,value BLOB)");
 	let alarm = null;
 	const storage = {
 		sql,
+		kv: {
+			get: (key) =>
+				one(sql, "SELECT value FROM mock_hidden_kv WHERE key=?", key)?.value,
+			put: (key, value) =>
+				sql.exec(
+					"INSERT OR REPLACE INTO mock_hidden_kv VALUES(?,?)",
+					key,
+					value,
+				),
+		},
+		transactionSync(fn) {
+			db.exec("BEGIN");
+			try {
+				const result = fn();
+				db.exec("COMMIT");
+				return result;
+			} catch (error) {
+				db.exec("ROLLBACK");
+				throw error;
+			}
+		},
 		getAlarm: async () => alarm,
 		setAlarm: async (at) => {
 			alarm = at;
@@ -292,6 +315,314 @@ test("model excerpts omit inline photos and link destinations from a rich memory
 	const excerpt = calls[0].payload.messages[1].content;
 	assert.match(excerpt, /散步。.*相册/);
 	assert.doesNotMatch(excerpt, /画面|127|example|secret|base64|ABC123/);
+	sql.exec(
+		"UPDATE story_records SET body=? WHERE id=?",
+		"[散步](/album/(first)?private=abc) 来信 [星星](<relative/)private>) ![画面][photo-id]\n[photo-id]:\n /hidden?private=999",
+		recordId,
+	);
+	await api("/draft", { id: recordId });
+	assert.match(calls[1].payload.messages[1].content, /散步 来信 星星/);
+	assert.doesNotMatch(
+		calls[1].payload.messages[1].content,
+		/private|hidden|photo-id|画面|album/,
+	);
+});
+
+const remote = {
+	baseUrl: "https://ai.provider.com/v1",
+	protocol: "responses",
+	model: "story-small",
+};
+const chat = {
+	baseUrl: "https://second.provider.com/compatible-mode/v1",
+	protocol: "chat",
+	model: "story-chat",
+};
+const secret = "fixture-only-key";
+function configureCredentials(env) {
+	env.STORY_AI_PROVIDERS = JSON.stringify([
+		{ baseUrl: remote.baseUrl, apiKey: secret },
+		{ baseUrl: chat.baseUrl, protocol: "chat", apiKey: "other-fixture-key" },
+	]);
+}
+
+test("provisioned services remain unused until owner selection, and only receive redacted public text", async (t) => {
+	const { api, add, sql, env, calls, recordId, memory } = setup(t);
+	configureCredentials(env);
+	let requests = 0;
+	t.mock.method(globalThis, "fetch", async (url, init) => {
+		requests++;
+		assert.equal(url, remote.baseUrl + "/responses");
+		assert.equal(init.method, "POST");
+		assert.equal(init.redirect, "manual");
+		assert.equal(init.headers.Authorization, "Bearer " + secret);
+		assert.ok(init.signal instanceof AbortSignal);
+		const body = JSON.parse(init.body);
+		assert.equal(body.model, remote.model);
+		assert.equal(body.store, false);
+		assert.equal(body.max_output_tokens, 90);
+		assert.match(body.instructions, /月亮.*喜欢短诗/);
+		assert.match(body.input, /星光/);
+		assert.doesNotMatch(body.input, /photo:|private|example|secret/);
+		return Response.json({
+			output: [
+				{
+					type: "message",
+					role: "assistant",
+					content: [{ type: "output_text", text: "青石上的星光。" }],
+				},
+			],
+		});
+	});
+	assert.equal((await api()).providers.length, 2);
+	await api("/draft", { id: recordId });
+	assert.equal(calls.length, 1);
+	assert.equal(requests, 0);
+	const moon = await add("月亮", { provider: remote });
+	assert.deepEqual(moon.provider, remote);
+	assert.equal(requests, 0);
+	assert.ok(!JSON.stringify(await api()).includes(secret));
+	assert.ok(
+		!JSON.stringify(sql.exec("SELECT * FROM story_preferences")).includes(
+			secret,
+		),
+	);
+	await rejects(api("/draft", { id: recordId, memberId: moon.id }, false), 401);
+	for (const id of [
+		memory("locked"),
+		memory("draft"),
+		memory("public", "关闭", 0),
+	])
+		await rejects(api("/draft", { id, memberId: moon.id }), 404);
+	assert.equal(requests, 0);
+	sql.exec(
+		"UPDATE story_records SET body=? WHERE id=?",
+		"星光 ![图](photo:42) [链接](https://example.org/?secret=1)",
+		recordId,
+	);
+	const draft = await api("/draft", { id: recordId, memberId: moon.id });
+	assert.equal(draft.text, "青石上的星光。");
+	assert.equal(draft.aiUsed, 2);
+	assert.equal(requests, 1);
+	const { provider, ...legacyEdit } = moon;
+	assert.deepEqual(
+		(await api("/member", { ...legacyEdit, name: "新月", enabled: true }))
+			.provider,
+		provider,
+	);
+	delete env.STORY_AI_PROVIDERS;
+	await rejects(api("/draft", { id: recordId, memberId: moon.id }), 503);
+	assert.equal(requests, 1);
+	assert.equal(calls.length, 1);
+});
+
+test("a provider key is tied to the exact configured public base and protocol", async (t) => {
+	const { env, api, add } = setup(t);
+	const fetch = t.mock.method(globalThis, "fetch", () => {
+		throw Error("unexpected network access");
+	});
+	for (const baseUrl of [
+		"http://api.provider.com/v1",
+		"https://127.0.0.1",
+		"https://0x7f000001",
+		"https://[::1]/v1",
+		"https://169.254.169.254/v1",
+		"https://redis",
+		"https://a.localhost",
+		"https://box.home.arpa",
+		"https://a.internal",
+		"https://ai.xiaoxiaoboluo.cn",
+		"https://example.org:8443/v1",
+		"https://alice@example.org/v1",
+		"https://api.provider.com/v1?x=1",
+		"https://api.provider.com/v1#frag",
+		"https://api.provider.com/v1/../elsewhere",
+	]) {
+		env.STORY_AI_PROVIDERS = JSON.stringify([{ baseUrl, apiKey: secret }]);
+		assert.deepEqual((await api()).providers, []);
+		await rejects(add("无效服务", { provider: { ...remote, baseUrl } }), 400);
+	}
+	configureCredentials(env);
+	for (const provider of [
+		{ ...remote, baseUrl: remote.baseUrl + "/other" },
+		{ ...remote, protocol: "chat" },
+		{ ...remote, baseUrl: "https://unconfigured.com/v1" },
+		{ ...remote, model: "bad\nmodel" },
+	])
+		await rejects(add("无效服务", { provider }), 400);
+	assert.equal((await api()).members.length, 1);
+	assert.equal((await api()).aiUsed, 0);
+	assert.equal(fetch.mock.callCount(), 0);
+});
+
+test("external alarms and manual Workers AI share one daily cap; provider changes invalidate pending drafts", async (t) => {
+	const { sql, storage, env, api, add, recordId, calls } = setup(t);
+	configureCredentials(env);
+	const moon = await add("月亮", { provider: chat });
+	const first = (await api()).members[0];
+	await api("/member", { ...first, enabled: false });
+	let invalidate = true;
+	const fetch = t.mock.method(globalThis, "fetch", async (url, init) => {
+		assert.equal(url, chat.baseUrl + "/chat/completions");
+		assert.equal(init.headers.Authorization, "Bearer other-fixture-key");
+		assert.equal(JSON.parse(init.body).max_tokens, 90);
+		if (invalidate) {
+			invalidate = false;
+			await api("/member", { ...moon, enabled: true, provider: null });
+		}
+		return Response.json({
+			choices: [{ message: { content: "来自月亮的草稿" } }],
+		});
+	});
+	await rejects(api("/draft", { id: recordId, memberId: moon.id }), 409);
+	await api("/draft", { id: recordId, memberId: moon.id });
+	assert.equal(calls.length, 1);
+	const latest = (await api()).members.find((m) => m.id === moon.id);
+	await api("/member", { ...latest, enabled: true, provider: chat });
+	await api("/group", { autoAI: true, voices: 1 });
+	await queueActivity(storage, { memoryId: recordId });
+	sql.exec("UPDATE story_ai_jobs SET due=0");
+	await processActivity(storage, env);
+	assert.equal(one(sql, "SELECT approved FROM story_notes").approved, 0);
+	for (let i = 3; i < 24; i++)
+		await api("/draft", { id: recordId, memberId: moon.id });
+	await rejects(api("/draft", { id: recordId, memberId: moon.id }), 429);
+	assert.equal(fetch.mock.callCount() + calls.length, 24);
+	assert.equal(await storage.getAlarm(), null);
+});
+
+test("failed, oversize and credential-echoing responses stay private and count once", async (t) => {
+	const { api, env, add, recordId } = setup(t);
+	configureCredentials(env);
+	const moon = await add("月亮", { provider: remote });
+	const results = [
+		() =>
+			new Response(secret, {
+				status: 307,
+				headers: { Location: "https://elsewhere.org" },
+			}),
+		() => new Response(secret, { status: 401 }),
+		() => new Response("bad JSON " + secret),
+		() => Response.json({ output_text: secret }),
+		() => Response.json({ output_text: "x".repeat(24577) }),
+		() => {
+			throw Error(secret);
+		},
+	];
+	const fetch = t.mock.method(globalThis, "fetch", () => results.shift()());
+	while (results.length)
+		await assert.rejects(
+			api("/draft", { id: recordId, memberId: moon.id }),
+			(error) => error.status === 502 && !error.message.includes(secret),
+		);
+	assert.equal(fetch.mock.callCount(), 6);
+	assert.equal((await api()).aiUsed, 6);
+});
+
+test("provider edits share the ordinary owner mutation budget and consume no inference attempts", async (t) => {
+	const { api, sql } = setup(t);
+	const budget = new StoryBudget(sql);
+	const admit = () =>
+		budget.admit({ admin: true, method: "POST", path: "/integrations/member" });
+	let m = (await api()).members[0];
+	for (let i = 0; i < 400; i++) {
+		admit();
+		m = await api("/member", {
+			...m,
+			enabled: true,
+			provider: {
+				...remote,
+				custom: true,
+				model: "model-" + i,
+				apiKey: i ? "" : secret,
+			},
+		});
+	}
+	assert.throws(
+		admit,
+		(e) => e.status === 429 && e.bucket === "adminMutations",
+	);
+	assert.equal((await api()).aiUsed, 0);
+});
+
+test("owners can configure a private per-member key, retain it only at the same destination, and clear it", async (t) => {
+	const { env, api, sql, add, recordId } = setup(t);
+	delete env.STORY_AI;
+	const custom = { ...remote, custom: true };
+	const m = await add("自定义成员", {
+		provider: { ...custom, apiKey: secret },
+	});
+	assert.deepEqual(m.provider, custom);
+	const pref = "aiMemberProvider:" + m.id;
+	const stored = get(sql, pref);
+	assert.ok(stored.sealedKey);
+	for (const payload of [await api(), m]) {
+		assert.ok(!JSON.stringify(payload).includes(secret));
+		assert.ok(!JSON.stringify(payload).includes(stored.sealedKey));
+	}
+	assert.ok(
+		!JSON.stringify(sql.exec("SELECT * FROM story_preferences")).includes(
+			secret,
+		),
+	);
+	let expectedKey = secret,
+		endpoint = remote.baseUrl;
+	const fetch = t.mock.method(globalThis, "fetch", async (url, init) => {
+		assert.equal(init.headers.Authorization, "Bearer " + expectedKey);
+		assert.equal(url, endpoint + "/responses");
+		return Response.json({ output_text: "模拟草稿" });
+	});
+	await api("/draft", { id: recordId, memberId: m.id });
+	let updated = await api("/member", {
+		...m,
+		enabled: true,
+		provider: { ...custom, model: "v2", apiKey: "" },
+	});
+	assert.equal(get(sql, pref).sealedKey, stored.sealedKey);
+	for (const change of [
+		{ baseUrl: remote.baseUrl + "/other" },
+		{ protocol: "chat" },
+	])
+		await rejects(
+			api("/member", {
+				...updated,
+				enabled: true,
+				provider: { ...custom, ...change },
+			}),
+			400,
+		);
+	for (const baseUrl of [
+		"https://127.0.0.1",
+		"https://site.internal",
+		"https://a.xiaoxiaoboluo.cn",
+		"https://host.com/?key=secret",
+	])
+		await rejects(
+			api("/member", {
+				...updated,
+				enabled: true,
+				provider: { ...custom, baseUrl, apiKey: "new-key" },
+			}),
+			400,
+		);
+	endpoint = chat.baseUrl;
+	expectedKey = "replacement-key";
+	updated = await api("/member", {
+		...updated,
+		enabled: true,
+		provider: { ...custom, baseUrl: endpoint, apiKey: expectedKey },
+	});
+	assert.notEqual(get(sql, pref).sealedKey, stored.sealedKey);
+	await api("/draft", { id: recordId, memberId: m.id });
+	const other = await add("另一位");
+	save(sql, "aiMemberProvider:" + other.id, get(sql, pref));
+	await rejects(api("/draft", { id: recordId, memberId: other.id }), 503);
+	save(sql, pref, { ...get(sql, pref), baseUrl: remote.baseUrl });
+	await rejects(api("/draft", { id: recordId, memberId: m.id }), 503);
+	assert.equal(fetch.mock.callCount(), 2);
+	await api("/member", { ...updated, enabled: true, provider: null });
+	assert.equal(get(sql, pref), null);
+	await rejects(api("/draft", { id: recordId, memberId: m.id }), 503);
 });
 
 test("admin can add and select a distinct persona, review its draft and publish from the integration panel", async (t) => {
@@ -307,10 +638,12 @@ test("admin can add and select a distinct persona, review its draft and publish 
 		globalThis.document = doc;
 		await w.happyDOM.close();
 	});
-	const { api, sql, calls } = setup(t);
+	const { api, sql, calls, env } = setup(t);
+	configureCredentials(env);
 	let budgetReads = 0;
 	const request = (path, opts) => {
-		if (path !== "/budget") return api(path.slice("/integrations".length), opts?.body);
+		if (path !== "/budget")
+			return api(path.slice("/integrations".length), opts?.body);
 		if (++budgetReads === 1) throw Error("用量暂时不可用");
 		return { buckets: {}, photoBytes: 0, databaseBytes: 0 };
 	};
@@ -360,4 +693,34 @@ test("admin can add and select a distinct persona, review its draft and publish 
 		[note.name, note.body, note.approved],
 		["AI · ✨ 夜航", "修改后的留言", 1],
 	);
+	set("编辑成员", "2");
+	set("模型服务", remote.baseUrl);
+	set("外部模型名称", remote.model);
+	assert.match(await click("保存成员"), /已保存成员/);
+	const custom = (await api()).members[1];
+	assert.deepEqual(custom.provider, remote);
+	const fetch = t.mock.method(globalThis, "fetch", async () =>
+		Response.json({ output_text: "模拟外部草稿" }),
+	);
+	set("发言成员", "2");
+	assert.match(await click("生成草稿"), /草稿已生成/);
+	assert.equal(field("留言草稿").value, "模拟外部草稿");
+	assert.equal(fetch.mock.callCount(), 1);
+	set("模型服务", "");
+	assert.match(await click("保存成员"), /已保存成员/);
+	assert.equal((await api()).members[1].provider, null);
+	set("模型服务", "custom");
+	set("API 基础地址", remote.baseUrl);
+	set("API 协议", "responses");
+	set("API Key", secret);
+	set("外部模型名称", remote.model);
+	assert.match(await click("保存成员"), /已保存成员/);
+	assert.equal(field("API Key").value, "");
+	assert.match(field("API Key").placeholder, /已保存/);
+	assert.deepEqual((await api()).members[1].provider, {
+		...remote,
+		custom: true,
+	});
+	assert.match(await click("生成草稿"), /草稿已生成/);
+	assert.equal(fetch.mock.callCount(), 2);
 });

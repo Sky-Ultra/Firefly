@@ -44,6 +44,20 @@
 .story-site .sc-markdown code { background: var(--wash); border-radius: .25em; padding: .12em .3em; white-space: pre-wrap; }
 .story-site .sc-markdown pre { background: var(--wash); padding: .8rem 1rem; border-radius: .65em; overflow-x: auto; }
 .story-site .sc-markdown pre code { white-space: pre; padding: 0; }
+.story-site .sc-markdown { --sc-code-string: #28664d; --sc-code-literal: #845214; }
+.story-site[data-theme=dark] .sc-markdown { --sc-code-string: #95d9bb; --sc-code-literal: #ebc388; }
+.story-site .sc-markdown :is(.sc-token-keyword, .sc-token-tag, .sc-token-selector, .sc-token-function) { color: var(--accent); }
+.story-site .sc-markdown :is(.sc-token-string, .sc-token-attr-value, .sc-token-property) { color: var(--sc-code-string); }
+.story-site .sc-markdown :is(.sc-token-number, .sc-token-boolean, .sc-token-constant, .sc-token-attr-name) { color: var(--sc-code-literal); }
+.story-site .sc-markdown .sc-token-comment { color: var(--muted); font-style: italic; }
+.story-site .sc-markdown .sc-math-block { overflow-x: auto; margin-block: .8rem; padding-block: .4rem; text-align: center; }
+.story-site .sc-markdown .sc-math-error { font-family: ui-monospace, monospace; text-decoration: underline dotted; }
+.story-site .sc-markdown .sc-literal-editor { display: grid; gap: .3rem; margin-block: .7rem; }
+.story-site .sc-markdown .sc-literal-editor input { max-width: 20rem; }
+.story-site .sc-markdown .sc-literal-editor textarea { min-height: 3rem; white-space: pre; }
+.story-site .sc-composer .sc-format select { width: auto; max-width: 100%; padding: .4rem .7rem; font-size: .86rem; }
+.story-site .sc-table-editor > div { display: flex; flex-wrap: wrap; gap: .4rem; }
+.story-site .sc-composer .sc-table-editor button { padding: .25rem .65rem; font-size: .85rem; }
 .story-site .sc-markdown table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .story-site .sc-markdown :is(td,th) { border: 1px solid var(--edge); padding: .4em .75em; }
 .story-site .sc-markdown th { background: var(--wash); }

@@ -1,3 +1,4 @@
+import { photoBase64Limit } from "../public/our-story/photo-format.js";
 import { decodeStoryImage } from "./content.mjs";
 import { fail } from "./security.mjs";
 
@@ -75,7 +76,7 @@ export async function wishDetailRoute({
 			});
 		}
 		if (method === "PUT") {
-			const body = await input(1024 * 1024 + 1024);
+			const body = await input(photoBase64Limit + 1024);
 			storeWishCover(sql, id, body.base64);
 			return json({ ok: true });
 		}

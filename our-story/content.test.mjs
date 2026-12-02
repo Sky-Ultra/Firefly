@@ -226,7 +226,7 @@ test("anniversary changes and image uploads enforce record ownership, visibility
 	await rejects(
 		api(
 			"/anniversaries/1/photos",
-			asAdmin("POST", { base64: "x".repeat(1024 * 1024 + 1) }),
+			asAdmin("POST", { base64: "x".repeat(2_000_001) }),
 		),
 		413,
 	);

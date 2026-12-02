@@ -1,3 +1,4 @@
+import { photoAccept, photoHint } from "./photo-format.js";
 import { photoData } from "./photo-upload.js";
 import { createStoryEditor, markdownEngine } from "./story-editor.js";
 import { openLightbox } from "./lightbox.js";
@@ -576,7 +577,8 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 		const form = el("form");
 		const file = field(form, "选择照片", "photo", "file");
 		file.required = true;
-		file.accept = "image/jpeg,image/png,image/webp";
+		file.accept = photoAccept;
+		form.append(el("small", photoHint, "sc-meta"));
 		const caption = field(form, "照片说明", "caption");
 		caption.maxLength = 100;
 		const insert = field(form, "上传后插入正文", "insert", "checkbox");

@@ -1,10 +1,27 @@
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { gfmFromMarkdown, gfmToMarkdown } from "mdast-util-gfm";
+import { mathFromMarkdown, mathToMarkdown } from "mdast-util-math";
 import { toMarkdown } from "mdast-util-to-markdown";
 import { gfm } from "micromark-extension-gfm";
+import { math } from "micromark-extension-math";
+import { renderCode, renderFormula } from "./markdown-literals.js";
 
-const parser = { extensions: [gfm()], mdastExtensions: [gfmFromMarkdown()] };
-const writer = { extensions: [gfmToMarkdown()], bullet: "-", fences: true };
+const parser = {
+	extensions: [gfm(), math()],
+	mdastExtensions: [gfmFromMarkdown(), mathFromMarkdown()],
+};
+const writer = {
+	extensions: [gfmToMarkdown(), mathToMarkdown()],
+	bullet: "-",
+	fences: true,
+};
+const atomicInline = new Set([
+	"image",
+	"imageReference",
+	"footnoteReference",
+	"html",
+	"inlineMath",
+]);
 const tags = {
 	paragraph: "p",
 	strong: "strong",
@@ -107,6 +124,39 @@ export function renderMarkdown(source, context = {}, editable = false) {
 		return img;
 	}
 
+	function editLiteral(node) {
+		const view = element("div");
+		view.className = "sc-literal-editor";
+		if (node.type === "code") {
+			const language = element("input");
+			language.type = "text";
+			language.value = [node.lang, node.meta].filter(Boolean).join(" ");
+			language.placeholder = "代码语言（可选）";
+			language.setAttribute("aria-label", "代码语言与说明");
+			language.addEventListener("input", () => {
+				const match = /^(\S+)(?:\s+(.*))?$/.exec(language.value.trim());
+				node.lang = match?.[1] || null;
+				node.meta = match?.[2] || null;
+				changed.add(language);
+			});
+			view.append(language);
+		}
+		const area = element("textarea");
+		area.rows = Math.min(10, Math.max(2, node.value.split("\n").length));
+		area.spellcheck = false;
+		area.value = node.value;
+		area.setAttribute(
+			"aria-label",
+			node.type === "math" ? "编辑公式" : "编辑代码",
+		);
+		area.addEventListener("input", () => {
+			node.value = area.value;
+			changed.add(area);
+		});
+		view.append(area);
+		return view;
+	}
+
 	function render(node, rowIndex) {
 		if (node.type === "text") return text(node.value);
 		let view;
@@ -148,9 +198,14 @@ export function renderMarkdown(source, context = {}, editable = false) {
 			case "html":
 				view = element("span", node.value);
 				break;
+			case "inlineMath":
+				view = renderFormula(node.value, false);
+				break;
+			case "math":
+				view = editable ? editLiteral(node) : renderFormula(node.value, true);
+				break;
 			case "code":
-				view = element("pre");
-				view.append(element("code", node.value));
+				view = editable ? editLiteral(node) : renderCode(node.value, node.lang);
 				break;
 			case "heading":
 				view = element(`h${node.depth}`);
@@ -166,13 +221,7 @@ export function renderMarkdown(source, context = {}, editable = false) {
 				view = element(tags[node.type] || "span", node.value);
 		}
 		original.set(view, node);
-		if (
-			editable &&
-			["image", "imageReference", "footnoteReference", "html"].includes(
-				node.type,
-			)
-		)
-			view.contentEditable = "false";
+		if (editable && atomicInline.has(node.type)) view.contentEditable = "false";
 		if (node.type === "listItem" && typeof node.checked === "boolean") {
 			const check = element("input");
 			check.type = "checkbox";
@@ -197,6 +246,48 @@ export function renderMarkdown(source, context = {}, editable = false) {
 				(i === 0 ? head : body).append(tr);
 			});
 			view.append(head, body);
+			if (editable) {
+				const wrapper = element("div");
+				wrapper.className = "sc-table-editor";
+				const actions = element("div");
+				const addRow = element("button", "添加一行");
+				const addColumn = element("button", "添加一列");
+				addRow.type = addColumn.type = "button";
+				const emptyCell = () => ({ type: "tableCell", children: [] });
+				const width = () =>
+					Math.max(...node.children.map((row) => row.children.length));
+				addRow.addEventListener("click", () => {
+					const row = {
+						type: "tableRow",
+						children: Array.from({ length: width() }, emptyCell),
+					};
+					node.children.push(row);
+					const tr = render(row, node.children.length - 1);
+					for (const [c, cell] of Array.from(tr.children).entries()) {
+						if (node.align?.[c]) cell.style.textAlign = node.align[c];
+					}
+					body.append(tr);
+					changed.add(view);
+					tr.firstElementChild.focus();
+				});
+				addColumn.addEventListener("click", () => {
+					const columns = width() + 1;
+					node.children.forEach((row, i) => {
+						const tr = i === 0 ? head.children[0] : body.children[i - 1];
+						while (row.children.length < columns) {
+							const cell = emptyCell();
+							row.children.push(cell);
+							tr.append(render(cell, i));
+						}
+					});
+					changed.add(view);
+					head.children[0].lastElementChild.focus();
+				});
+				actions.append(addRow, addColumn);
+				wrapper.append(view, actions);
+				original.set(wrapper, node);
+				return wrapper;
+			}
 		} else {
 			for (const child of node.children || [])
 				view.append(render(child, rowIndex));
@@ -218,42 +309,36 @@ export function renderMarkdown(source, context = {}, editable = false) {
 	}
 
 	for (const node of tree.children) root.append(render(node));
-	if (footnotes.size) {
-		const aside = element("aside");
-		aside.className = "sc-footnotes";
-		for (const [key, def] of footnotes) {
-			const label = def.label || key;
-			const note = element("div");
-			note.id = noteTargets.get(key);
-			note.tabIndex = -1;
-			note.append(element("strong", `[${label}]`));
-			for (const node of def.children) note.append(render(node));
-			const refs = references.get(key) || [];
-			for (const [i, id] of refs.entries())
-				note.append(
-					noteLink(
-						refs.length === 1 ? "↩" : `↩${i + 1}`,
-						id,
-						`返回脚注 ${label} 的第 ${i + 1} 处引用`,
-					),
-				);
-			aside.append(note);
-		}
-		root.append(aside);
+	const aside = element("aside");
+	aside.className = "sc-footnotes";
+	function appendNote(key, def) {
+		const label = def.label || key;
+		const note = element("div");
+		note.id = noteTargets.get(key);
+		note.tabIndex = -1;
+		note.append(element("strong", `[${label}]`));
+		for (const node of def.children) note.append(render(node));
+		const refs = references.get(key) || [];
+		for (const [i, id] of refs.entries())
+			note.append(
+				noteLink(
+					refs.length === 1 ? "↩" : `↩${i + 1}`,
+					id,
+					`返回脚注 ${label} 的第 ${i + 1} 处引用`,
+				),
+			);
+		aside.append(note);
+		return note;
 	}
+	for (const [key, def] of footnotes) appendNote(key, def);
+	if (footnotes.size) root.append(aside);
 
 	// Only editable phrasing is read back. Preserve original block structure, reference
 	// definitions, task lists and fenced-code metadata across visual edits.
 	function readInline(dom) {
 		if (dom.nodeType === 3) return [{ type: "text", value: dom.data }];
 		const previous = original.get(dom);
-		if (
-			previous &&
-			["image", "imageReference", "footnoteReference", "html"].includes(
-				previous.type,
-			)
-		)
-			return [previous];
+		if (previous && atomicInline.has(previous.type)) return [previous];
 		if (dom.localName === "br") return [{ type: "break" }];
 		if (dom.localName === "code")
 			return [{ type: "inlineCode", value: dom.textContent }];
@@ -275,18 +360,82 @@ export function renderMarkdown(source, context = {}, editable = false) {
 		return children;
 	}
 
-	function appendParagraph() {
-		const paragraph = { type: "paragraph", children: [] };
-		tree.children.push(paragraph);
-		const view = render(paragraph);
-		const foot = root.querySelector(".sc-footnotes");
-		root.insertBefore(view, foot);
-		view.focus();
+	let currentBlock;
+	function insertBlock(block) {
+		const i = tree.children.indexOf(original.get(currentBlock));
+		const next =
+			i >= 0 ? currentBlock.nextSibling : aside.parentNode ? aside : null;
+		tree.children.splice(i < 0 ? tree.children.length : i + 1, 0, block);
+		const view = render(block);
+		root.insertBefore(view, next);
+		const field = view.matches("[contenteditable=true]")
+			? view
+			: view.querySelector("[contenteditable=true], textarea");
+		field?.focus();
 		changed.add(view);
+		return view;
+	}
+	function appendParagraph() {
+		return insertBlock({ type: "paragraph", children: [] });
+	}
+	function insertFootnote() {
+		let number = 1;
+		while (footnotes.has(String(number))) number++;
+		const key = String(number);
+		const def = {
+			type: "footnoteDefinition",
+			identifier: key,
+			label: key,
+			children: [
+				{ type: "paragraph", children: [{ type: "text", value: "脚注内容" }] },
+			],
+		};
+		footnotes.set(key, def);
+		noteTargets.set(key, `sc-note-${crypto.randomUUID()}`);
+		const ref = render({
+			type: "footnoteReference",
+			identifier: key,
+			label: key,
+		});
+		const selection = document.getSelection();
+		const range = selection?.rangeCount
+			? selection.getRangeAt(0).cloneRange()
+			: null;
+		const end = range?.endContainer;
+		let field = (end?.nodeType === 1 ? end : end?.parentElement)?.closest(
+			"[contenteditable]",
+		);
+		if (
+			field?.contentEditable === "true" &&
+			root.contains(field) &&
+			!aside.contains(field)
+		) {
+			if (field.childNodes.length === 1 && field.firstChild.localName === "br")
+				field.replaceChildren(ref);
+			else {
+				range.collapse(false);
+				range.insertNode(ref);
+			}
+		} else {
+			field = appendParagraph();
+			field.replaceChildren(ref);
+		}
+		changed.add(field);
+		tree.children.push(def);
+		if (!aside.parentNode) root.append(aside);
+		const target = appendNote(key, def).querySelector("[contenteditable=true]");
+		target.focus();
+		selection?.selectAllChildren(target);
 	}
 
 	if (editable) {
+		root.addEventListener("focusin", (event) => {
+			let block = event.target;
+			while (block && block.parentNode !== root) block = block.parentNode;
+			currentBlock = block;
+		});
 		root.addEventListener("paste", (event) => {
+			if (event.target.matches("textarea, input")) return;
 			event.preventDefault();
 			document.execCommand(
 				"insertText",
@@ -307,6 +456,11 @@ export function renderMarkdown(source, context = {}, editable = false) {
 	return {
 		root,
 		appendParagraph,
+		insertBlock(source) {
+			const [block] = fromMarkdown(source, parser).children;
+			if (block) insertBlock(block);
+		},
+		insertFootnote,
 		read() {
 			if (!changed.size) return source;
 			for (const view of changed) {
