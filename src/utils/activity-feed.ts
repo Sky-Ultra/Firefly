@@ -105,6 +105,23 @@ export function buildActivityFeed(
 			publicationTimes.get(item.id) ?? new Date(item.date).getTime();
 		const chronology = timeOf(b) - timeOf(a);
 		if (chronology !== 0) return chronology;
+		// The Moments page keeps the order in the shared source for equal dates.
+		if (a.kind === "moment" && b.kind === "moment") return 0;
 		return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 	});
+}
+
+export function getActivityPreview(
+	items: readonly ActivityItem[],
+): ActivityItem[] {
+	const latest = items[0];
+	if (!latest) return [];
+	// Use the dates shown on the timeline so a batch spanning midnight stays together.
+	const previousDay = new Date(`${latest.date.slice(0, 10)}T00:00:00Z`);
+	if (!Number.isFinite(previousDay.getTime())) return items.slice(0, 6);
+	previousDay.setUTCDate(previousDay.getUTCDate() - 1);
+	const cutoff = previousDay.toISOString().slice(0, 10);
+	return items.filter(
+		(item, index) => index < 6 || item.date.slice(0, 10) >= cutoff,
+	);
 }

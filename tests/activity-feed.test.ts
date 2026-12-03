@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildActivityFeed } from "../src/utils/activity-feed";
+import {
+	buildActivityFeed,
+	getActivityPreview,
+} from "../src/utils/activity-feed";
 
 const links = {
 	post: (id: string) => `/base/posts/${id.replace(/\.(md|mdx)$/i, "")}/`,
@@ -86,6 +89,53 @@ test("ties use a deterministic source identity, regardless of input ordering", (
 		first.map((item) => item.id),
 		["moment:same-day", "post:a", "post:z"],
 	);
+});
+
+test("moments sharing a timestamp follow the order of the moments page", () => {
+	const date = "2026-12-02T21:00:00+08:00";
+	const feed = buildActivityFeed(
+		[post("same-time", date)],
+		[
+			{ id: "first-in-moments", date, content: "第一条" },
+			{ id: "a-second-in-moments", date, content: "第二条" },
+		],
+		links,
+	);
+	assert.deepEqual(
+		feed.map((item) => item.id),
+		["moment:first-in-moments", "moment:a-second-in-moments", "post:same-time"],
+	);
+});
+
+test("the homepage preview keeps both recent dates when more than six items land together", () => {
+	const moments = Array.from({ length: 14 }, (_, index) => ({
+		id: `moment-${index}`,
+		date:
+			index < 12 ? "2027-01-01T01:00:00+08:00" : "2026-12-31T23:00:00+08:00",
+		content: `第 ${index + 1} 条`,
+	}));
+	const feed = buildActivityFeed(
+		[post("in-range", "2026-12-31"), post("older", "2026-12-30")],
+		moments,
+		links,
+	);
+	assert.deepEqual(
+		getActivityPreview(feed),
+		feed.filter((item) => item.id !== "post:older"),
+	);
+});
+
+test("the homepage preview still shows up to six items when recent dates are quiet", () => {
+	const feed = buildActivityFeed(
+		Array.from({ length: 8 }, (_, index) =>
+			post(`post-${index}`, `2026-11-${20 - index}`),
+		),
+		[],
+		links,
+	);
+	assert.deepEqual(getActivityPreview(feed), feed.slice(0, 6));
+	assert.deepEqual(getActivityPreview(feed.slice(0, 3)), feed.slice(0, 3));
+	assert.deepEqual(getActivityPreview([]), []);
 });
 
 test("uses supplied canonical links, preserves translations and newlines, and emits day-only article dates", () => {
