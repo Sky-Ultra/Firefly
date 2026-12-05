@@ -17,6 +17,23 @@ export interface ToolItem {
 
 export const personalTools: ToolItem[] = [
 	{
+		name: "花迹乘风 · Petalwake",
+		description: {
+			zh: "骑扫帚穿行岛屿，寻找宝物，落在塔顶投递包裹。",
+			en: "Fly a broom across the island, find treasures and land on towers to deliver parcels.",
+		},
+		category: { zh: "本人项目", en: "My project" },
+		icon: "material-symbols:flight-rounded",
+		image: "/Petalwake/cover.webp",
+		href: "/Petalwake/",
+		accent: "#dca939",
+		tags: [
+			{ zh: "3D 飞行", en: "3D flight" },
+			{ zh: "桌面浏览器", en: "Desktop browser" },
+		],
+		spotlight: true,
+	},
+	{
 		name: "Rhine Genshin",
 		description: {
 			zh: "提瓦特旅途档案：以三维档案阵列，选编原神任务、人物、典籍与旅途摘句。",
@@ -188,24 +205,6 @@ export const personalTools: ToolItem[] = [
 ];
 
 export const thirdPartyTools: ToolItem[] = [
-	{
-		name: "花迹乘风 · Petalwake",
-		description: {
-			zh: "骑扫帚穿行岛屿，寻找宝物，落在塔顶投递包裹。",
-			en: "Fly a broom across the island, find treasures and land on towers to deliver parcels.",
-		},
-		category: { zh: "游戏", en: "Game" },
-		icon: "material-symbols:flight-rounded",
-		image: "/Petalwake/cover.webp",
-		href: "/Petalwake/",
-		accent: "#dca939",
-		tags: [
-			{ zh: "3D 飞行", en: "3D flight" },
-			{ zh: "桌面浏览器", en: "Desktop browser" },
-			{ zh: "Jacob Miller · MIT", en: "Jacob Miller · MIT" },
-		],
-		spotlight: true,
-	},
 	{
 		name: "Tabby",
 		description: {
