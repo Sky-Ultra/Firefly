@@ -42,3 +42,17 @@
 从神器库的“本人项目”或 [哲学倾向测试](https://xiaoxiaoboluo.cn/PhilosophyTest/) 打开。更新时从 `E:\Codex Project\Philosophy Test` 同步入口、样式、脚本和 `assets/`，保留入口的索引设置。
 
 ![哲学测试独立首页](images/philosophy-test.webp)
+
+## 花迹乘风 · Petalwake（2026-12-05）
+
+游戏位于 `/Petalwake/`。神器库的「非本人项目」入口保留 Jacob Miller 的 MIT 署名，并与 Rhine Genshin 共用金色高光和流星。游戏使用桌面键鼠或手柄，独立页面不参与站内搜索或搜索引擎索引。
+
+更新时，在 Firefly 根目录重新打包本地游戏项目。脚本只读取原目录，验证每个静态文件符合 Cloudflare 的 25 MiB 上限，再完整替换 `public/Petalwake/`。这里随游戏发布原作和 Three.js 的许可证，资源和浏览器侧模块由现有 `firefly` Worker 作为静态文件提供。
+
+```powershell
+node scripts/sync-petalwake.mjs 'E:\Codex Project\Petalwake-2\petalwake-2\petalwake-2'
+```
+
+地形高度与港镇数据在打包时用 gzip 无损压缩，浏览器加载后按原格式解压。每次更新都重新生成完整资源包，核对沙盒内起飞、城镇和投递入口，并重新运行主站检查后发布。
+
+![神器库中的花迹乘风卡片](images/petalwake-toolkit.png)

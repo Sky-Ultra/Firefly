@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-pagefind-ignore="all">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>花迹乘风</title>
+<link rel="stylesheet" href="./src/ui/style.css">
+<link rel="stylesheet" href="./src/ui/journal.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" hidden>
+  <div class="hud-tl">
+    <div class="seeds" title="已收集的风种"><span class="seeds-icon"></span><span id="seedCount">0</span><span class="seeds-of">/ <span id="seedTotal">0</span></span>
+      <span class="compass" id="compass" title="最近的风种"><svg viewBox="-12 -12 24 24" width="22" height="22"><path d="M0 -9 L5 6 L0 3 L-5 6 Z" fill="currentColor"/></svg><span id="seedDist"></span></span>
+    </div>
+    <div class="place" id="place"></div>
+  </div>
+  <div class="hud-bl">
+    <div class="gust"><div class="gust-fill" id="gustFill"></div></div>
+    <div class="gust-label">风力</div>
+    <div class="trick" id="trick" hidden><kbd>Q</kbd>扫帚翻转</div>
+  </div>
+  <div class="hud-br"><span id="speed">0</span><small>公里/小时</small></div>
+  <div class="hud-tr" id="job" hidden>
+    <div class="job-kicker"><span class="job-icon"></span>投递目的地</div>
+    <div class="job-name"><span id="jobName"></span><span class="job-spot" id="jobSpot"></span></div>
+    <div class="job-meta"><span class="compass" id="jobCompass" title="包裹投递方向"><svg viewBox="-12 -12 24 24" width="22" height="22"><path d="M0 -9 L5 6 L0 3 L-5 6 Z" fill="currentColor"/></svg><span id="jobDist"></span></span><span class="job-count">已送达 <span id="jobCount">0</span> 件</span></div>
+  </div>
+  <div class="prompt" id="prompt"></div>
+  <div class="card" id="card"><div class="card-kicker" id="cardKicker"></div><div class="card-name" id="cardName"></div><div class="card-sub" id="cardSub"></div></div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<div id="title">
+  <div class="title-inner">
+    <p class="kicker">一把扫帚，一座岛，恰好有风</p>
+    <h1>花迹乘风</h1>
+    <div class="bar"><div class="bar-fill" id="loadFill"></div></div>
+    <p class="status" id="loadStatus">正在聚拢风息……</p>
+    <button id="start" hidden>起飞</button>
+    <div class="keys" id="keys" hidden>
+      <div><kbd>W</kbd><kbd>S</kbd> 俯冲 · 爬升</div>
+      <div><kbd>A</kbd><kbd>D</kbd> 侧倾转向</div>
+      <div><kbd>Shift</kbd> 乘风加速</div>
+      <div><kbd>空格</kbd> 减速</div>
+      <div><kbd>鼠标</kbd> 转向 · <kbd>C</kbd> 切换视角 · <kbd>I</kbd> 反转俯仰</div>
+      <div><kbd>P</kbd> 隐藏界面 · <kbd>M</kbd> 静音 · <kbd>J</kbd> 手记</div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -78,15 +78,30 @@ test("personal tools link to their deployed folder paths and retain the featured
 });
 
 test("third-party tools remain separately attributed and use category labels", () => {
-	assert.equal(thirdPartyTools.length, 12);
-	assert.equal(new Set(thirdPartyTools.map((tool) => tool.href)).size, 12);
-	for (const tool of thirdPartyTools) {
+	assert.equal(thirdPartyTools.length, 13);
+	assert.equal(new Set(thirdPartyTools.map((tool) => tool.href)).size, 13);
+	for (const tool of thirdPartyTools.filter(
+		(item) => item.href !== "/Petalwake/",
+	)) {
 		assert.equal(new URL(tool.href).protocol, "https:");
 		assert.equal(tool.spotlight, undefined);
 		assert.doesNotMatch(tool.category.zh, /本人|免费|开源|付费/);
 		assert.ok(tool.category.en && tool.description.zh && tool.description.en);
 		assert.ok(tool.tags.every((tag) => tag.zh && tag.en));
 	}
+});
+
+test("Petalwake is an attributed third-party game and shares the gold spotlight", () => {
+	const game = thirdPartyTools.find((tool) => tool.href === "/Petalwake/");
+	assert.ok(game?.spotlight);
+	assert.equal(game.accent, personalTools[0].accent);
+	assert.ok(
+		game.tags.some(({ zh, en }) => zh === "Jacob Miller · MIT" && en === zh),
+	);
+	assert.equal(game.category.en, "Game");
+	assert.ok(
+		game.image && existsSync(resolve(root, "public", game.image.slice(1))),
+	);
 });
 
 test("the tools page has the approved heading, localized content and accessible decoration", () => {
