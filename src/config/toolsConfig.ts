@@ -189,6 +189,24 @@ export const personalTools: ToolItem[] = [
 
 export const thirdPartyTools: ToolItem[] = [
 	{
+		name: "花迹乘风 · Petalwake",
+		description: {
+			zh: "骑扫帚穿行岛屿，寻找宝物，落在塔顶投递包裹。",
+			en: "Fly a broom across the island, find treasures and land on towers to deliver parcels.",
+		},
+		category: { zh: "游戏", en: "Game" },
+		icon: "material-symbols:flight-rounded",
+		image: "/Petalwake/cover.webp",
+		href: "/Petalwake/",
+		accent: "#dca939",
+		tags: [
+			{ zh: "3D 飞行", en: "3D flight" },
+			{ zh: "桌面浏览器", en: "Desktop browser" },
+			{ zh: "Jacob Miller · MIT", en: "Jacob Miller · MIT" },
+		],
+		spotlight: true,
+	},
+	{
 		name: "Tabby",
 		description: {
 			zh: "把本地 Shell、SSH 连接和终端配置收进同一个工作窗口。",

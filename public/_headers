@@ -116,3 +116,8 @@
 
 /HouchaoHarbor/sw.js
   Cache-Control: no-store
+
+/Petalwake/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-cache, must-revalidate
