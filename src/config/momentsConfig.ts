@@ -4,6 +4,1130 @@ import { personalPagesConfig } from "./personalPagesConfig";
 export const momentsConfig: PersonalPagesConfig["moments"] = {
 	...personalPagesConfig.moments,
 	items: [
+		// Relative source times are approximate. Items from the same hour keep the feed order.
+		{
+			id: "bilibili-BV1y1kezZE4f",
+			date: "2026-12-05T16:00:00+08:00",
+			content: "",
+			contentEn: "",
+			contentParts: [
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-2dacb2fd47c53ee201539c79ee1e296ccc643d05.webp",
+						alt: "[鸣潮·致予新世界动态表情包_为你打call]",
+						altEn: "Cheering you on",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-2dacb2fd47c53ee201539c79ee1e296ccc643d05.webp",
+						alt: "[鸣潮·致予新世界动态表情包_为你打call]",
+						altEn: "Cheering you on",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1y1kezZE4f/",
+				title:
+					"“恋爱脑”被群嘲的时代，还要不要毫无保留地爱一个人 | 2026bilibili老友赛",
+				titleEn:
+					"Should we still love someone wholeheartedly when being a hopeless romantic gets mocked? | 2026 Bilibili Debate",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1y1kezZE4f.webp",
+					alt: "“恋爱脑”被群嘲的时代，还要不要毫无保留地爱一个人 | 2026bilibili老友赛：视频封面",
+					altEn:
+						"Video cover: Should we still love someone wholeheartedly when being a hopeless romantic gets mocked? | 2026 Bilibili Debate",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1fG1rz5Eqz",
+			date: "2026-12-05T15:00:00+08:00",
+			content: "完全天才来的…",
+			contentEn: "That’s pure genius…",
+			contentParts: [
+				{ text: "完全天才来的…", textEn: "That’s pure genius…" },
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-23b19246702e841f43fb28c307406bd3fbe54046.webp",
+						alt: "[鸣潮·致予新世界动态表情包_哇哦~]",
+						altEn: "Wow",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-23b19246702e841f43fb28c307406bd3fbe54046.webp",
+						alt: "[鸣潮·致予新世界动态表情包_哇哦~]",
+						altEn: "Wow",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1fG1rz5Eqz/",
+				title: "毕加索",
+				titleEn: "Picasso",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1fG1rz5Eqz.webp",
+					alt: "毕加索：视频封面",
+					altEn: "Video cover: Picasso",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV16Wk6zTEVk",
+			date: "2026-12-05T15:00:00+08:00",
+			content: "妙啊…",
+			contentEn: "Brilliant…",
+			contentParts: [
+				{ text: "妙啊…", textEn: "Brilliant…" },
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV16Wk6zTEVk/",
+				title: "创意原来这么简单的吗",
+				titleEn: "Is creativity really this simple?",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV16Wk6zTEVk.webp",
+					alt: "创意原来这么简单的吗：视频封面",
+					altEn: "Video cover: Is creativity really this simple?",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1BZkszZEYG",
+			date: "2026-12-05T12:00:00+08:00",
+			content: "哇…",
+			contentEn: "Wow…",
+			contentParts: [
+				{ text: "哇…", textEn: "Wow…" },
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-2dacb2fd47c53ee201539c79ee1e296ccc643d05.webp",
+						alt: "[鸣潮·致予新世界动态表情包_为你打call]",
+						altEn: "Cheering you on",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-2dacb2fd47c53ee201539c79ee1e296ccc643d05.webp",
+						alt: "[鸣潮·致予新世界动态表情包_为你打call]",
+						altEn: "Cheering you on",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-da70f8576272fcedaefb7e0cb3628b32327d6aa9.webp",
+						alt: "[鸣潮·致予新世界动态表情包_姐有的是钱]",
+						altEn: "I’ve got plenty of money",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-da70f8576272fcedaefb7e0cb3628b32327d6aa9.webp",
+						alt: "[鸣潮·致予新世界动态表情包_姐有的是钱]",
+						altEn: "I’ve got plenty of money",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1BZkszZEYG/",
+				title: "一首你一定没听过的古风歌，也是一首写尽遗憾和怅惘的歌",
+				titleEn:
+					"A traditional-style song you’ve probably never heard, full of regret and longing",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1BZkszZEYG.webp",
+					alt: "一首你一定没听过的古风歌，也是一首写尽遗憾和怅惘的歌：视频封面",
+					altEn:
+						"Video cover: A traditional-style song you’ve probably never heard, full of regret and longing",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1hjkxz1E4x",
+			date: "2026-12-05T11:00:00+08:00",
+			content: "∫f'(x)dx",
+			contentEn: "∫f'(x)dx",
+			contentParts: [
+				{ text: "∫f'(x)dx ", textEn: "∫f'(x)dx " },
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1hjkxz1E4x/",
+				title:
+					"全网首发《雨爱》活司凤版⚡现代最燃vs史上最燃⚡【新宿决战完整版】",
+				titleEn:
+					"Rainie Love remix | The strongest of today vs. the strongest in history | Full Shinjuku showdown",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1hjkxz1E4x.webp",
+					alt: "全网首发《雨爱》活司凤版⚡现代最燃vs史上最燃⚡【新宿决战完整版】：视频封面",
+					altEn:
+						"Video cover: Rainie Love remix | The strongest of today vs. the strongest in history | Full Shinjuku showdown",
+				},
+			},
+		},
+		{
+			id: "comfort-dec05",
+			date: "2026-12-05T01:00:00+08:00",
+			content: "呜呜呜…",
+			contentEn: "Sob…",
+			contentParts: [
+				{ text: "呜呜呜…", textEn: "Sob…" },
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+			],
+			images: [
+				{
+					src: "/assets/images/moments/comfort-dec05.png",
+					alt: "关于真心喜欢一个人时会害怕什么的讨论截图",
+					altEn:
+						"Screenshot of a discussion about what someone fears when they truly love you",
+					fit: "contain",
+				},
+			],
+		},
+		{
+			id: "bilibili-BV1jV8M6hEf2",
+			date: "2026-12-05T00:00:00+08:00",
+			content: "",
+			contentEn: "",
+			contentParts: [
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1jV8M6hEf2/",
+				title: "后来遇到的人都像你，但都不是你",
+				titleEn:
+					"Everyone I met after you reminded me of you, but none of them was you",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1jV8M6hEf2.webp",
+					alt: "后来遇到的人都像你，但都不是你：视频封面",
+					altEn:
+						"Video cover: Everyone I met after you reminded me of you, but none of them was you",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1ty1ezgEMc",
+			date: "2026-12-05T00:00:00+08:00",
+			content: "",
+			contentEn: "",
+			contentParts: [
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-7095c5c8ed5679986a8ee7200881e2b92b9a3a69.webp",
+						alt: "[鸣潮2周年同人绘画动态表情包_疑惑]",
+						altEn: "Confused",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-7095c5c8ed5679986a8ee7200881e2b92b9a3a69.webp",
+						alt: "[鸣潮2周年同人绘画动态表情包_疑惑]",
+						altEn: "Confused",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-7095c5c8ed5679986a8ee7200881e2b92b9a3a69.webp",
+						alt: "[鸣潮2周年同人绘画动态表情包_疑惑]",
+						altEn: "Confused",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1ty1ezgEMc/",
+				title: "打死都别绝交的两种朋友。",
+				titleEn: "Two kinds of friends you should never cut off",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1ty1ezgEMc.webp",
+					alt: "打死都别绝交的两种朋友。：视频封面",
+					altEn: "Video cover: Two kinds of friends you should never cut off",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1U9ypz6EVn",
+			date: "2026-12-04T23:00:00+08:00",
+			content: "怅然若失，恍若隔世…\n“人有悲欢离合，月有阴晴圆缺，此事古难全…”",
+			contentEn:
+				"It feels like I’ve lost something, like it all happened a lifetime ago…\n“People know joy and sorrow, meetings and partings. The moon waxes and wanes. Nothing has ever been perfect…”",
+			contentParts: [
+				{
+					text: "怅然若失，恍若隔世…",
+					textEn:
+						"It feels like I’ve lost something, like it all happened a lifetime ago…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					text: "\n“人有悲欢离合，月有阴晴圆缺，此事古难全…”",
+					textEn:
+						"\n“People know joy and sorrow, meetings and partings. The moon waxes and wanes. Nothing has ever been perfect…”",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending you a heart",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1U9ypz6EVn/",
+				title: "“与世长辞是我们最好的结局 销声匿迹是一场硬仗”",
+				titleEn:
+					"“Leaving this world is our best ending. Disappearing without a trace is the hard part.”",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1U9ypz6EVn.webp",
+					alt: "“与世长辞是我们最好的结局 销声匿迹是一场硬仗”：视频封面",
+					altEn:
+						"Video cover: “Leaving this world is our best ending. Disappearing without a trace is the hard part.”",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV11pyszzEPM",
+			date: "2026-12-04T23:00:00+08:00",
+			content: "大海捞针一样的，不是试卷，而是她呀",
+			contentEn:
+				"It was like looking for a needle in a haystack. I was looking for her, not an exam paper.",
+			contentParts: [
+				{
+					text: "大海捞针一样的，不是试卷，而是她呀",
+					textEn:
+						"It was like looking for a needle in a haystack. I was looking for her, not an exam paper.",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV11pyszzEPM/",
+				title: "少年人的暗恋不就是如此疯狂吗",
+				titleEn: "Isn’t that how wild a teenage crush can be?",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV11pyszzEPM.webp",
+					alt: "少年人的暗恋不就是如此疯狂吗：视频封面",
+					altEn: "Video cover: Isn’t that how wild a teenage crush can be?",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1C41kz9EYy",
+			date: "2026-12-04T23:00:00+08:00",
+			content:
+				"我们是挚友啊…\n以前说过：“放心，如果遇不见自己爱和喜欢的人，就单身一辈子了…毕竟...这么多年都已经过去了”",
+			contentEn:
+				"We’re close friends…\nI once said, “Don’t worry. If I never meet someone I truly love, I’ll stay single for life… After all… so many years have already passed.”",
+			contentParts: [
+				{ text: "我们是挚友啊…", textEn: "We’re close friends…" },
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					text: "\n以前说过：“放心，如果遇不见自己爱和喜欢的人，就单身一辈子了…毕竟...这么多年都已经过去了”",
+					textEn:
+						"\nI once said, “Don’t worry. If I never meet someone I truly love, I’ll stay single for life… After all… so many years have already passed.”",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending you a heart",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending you a heart",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1C41kz9EYy/",
+				title: "🐧咕哒子只能去相亲了",
+				titleEn: "🐧 Gudako has no choice but to go on a blind date",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1C41kz9EYy.webp",
+					alt: "🐧咕哒子只能去相亲了：视频封面",
+					altEn:
+						"Video cover: 🐧 Gudako has no choice but to go on a blind date",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1FB1vzPEtL",
+			date: "2026-12-04T22:00:00+08:00",
+			content: "我最爱的赤石科技娅！！\n我真的要笑死了",
+			contentEn: "My favorite redstone tech!!\nI’m actually dying laughing",
+			contentParts: [
+				{
+					text: "我最爱的赤石科技娅！！",
+					textEn: "My favorite redstone tech!!",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-78b0eef60921ff358c08c82c43f5004229aab7c4.webp",
+						alt: "[鸣潮·致予新世界动态表情包_这你都信]",
+						altEn: "You believed that?",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-78b0eef60921ff358c08c82c43f5004229aab7c4.webp",
+						alt: "[鸣潮·致予新世界动态表情包_这你都信]",
+						altEn: "You believed that?",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-78b0eef60921ff358c08c82c43f5004229aab7c4.webp",
+						alt: "[鸣潮·致予新世界动态表情包_这你都信]",
+						altEn: "You believed that?",
+					},
+				},
+				{ text: "\n我真的要笑死了", textEn: "\nI’m actually dying laughing" },
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-346deace16b660643b67da13d98202e2ed6d83a8.webp",
+						alt: "[鸣潮·致予新世界动态表情包_啊...我吗？]",
+						altEn: "Uh… me?",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-346deace16b660643b67da13d98202e2ed6d83a8.webp",
+						alt: "[鸣潮·致予新世界动态表情包_啊...我吗？]",
+						altEn: "Uh… me?",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1FB1vzPEtL/",
+				title: "【赤石科技大赛】太空救援行动！！",
+				titleEn: "Redstone Technology Contest: Space Rescue!!",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1FB1vzPEtL.webp",
+					alt: "【赤石科技大赛】太空救援行动！！：视频封面",
+					altEn: "Video cover: Redstone Technology Contest: Space Rescue!!",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV16yyhzUEvF",
+			date: "2026-12-04T14:21:00+08:00",
+			content: "只是你喜欢上「她」了…",
+			contentEn: "You’ve just fallen for her…",
+			contentParts: [
+				{
+					text: "只是你喜欢上「她」了…",
+					textEn: "You’ve just fallen for her…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending you a heart",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending you a heart",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending you a heart",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV16yyhzUEvF/",
+				title: "“心理学金句”",
+				titleEn: "“A psychology quote”",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV16yyhzUEvF.webp",
+					alt: "“心理学金句”：视频封面",
+					altEn: "Video cover: “A psychology quote”",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1QQkvzkEHg",
+			date: "2026-12-04T14:21:00+08:00",
+			content: "",
+			contentEn: "",
+			contentParts: [
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1QQkvzkEHg/",
+				title:
+					"他的拍照技术很差 第一次翻他相册 我甚至怀疑我俩谈的是不是同一段恋爱",
+				titleEn:
+					"He’s terrible at taking photos. The first time I saw his camera roll, I wondered if we were in the same relationship",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1QQkvzkEHg.webp",
+					alt: "他的拍照技术很差 第一次翻他相册 我甚至怀疑我俩谈的是不是同一段恋爱：视频封面",
+					altEn:
+						"Video cover: He’s terrible at taking photos. The first time I saw his camera roll, I wondered if we were in the same relationship",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1gwk6zpELT",
+			date: "2026-12-04T14:13:00+08:00",
+			content: "？？？",
+			contentEn: "???",
+			contentParts: [
+				{ text: "？？？", textEn: "???" },
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-0e1f8ed486b16ea917c27aa8b18e12552e74bc35.webp",
+						alt: "[鸣潮·致予新世界动态表情包_啊？]",
+						altEn: "Huh?",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-0e1f8ed486b16ea917c27aa8b18e12552e74bc35.webp",
+						alt: "[鸣潮·致予新世界动态表情包_啊？]",
+						altEn: "Huh?",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-4e9230d000172902485f8c20e5afde07bed12e66.webp",
+						alt: "[鸣潮·致予新世界动态表情包_说什么呢！]",
+						altEn: "What are you saying!",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-4e9230d000172902485f8c20e5afde07bed12e66.webp",
+						alt: "[鸣潮·致予新世界动态表情包_说什么呢！]",
+						altEn: "What are you saying!",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1gwk6zpELT/",
+				title: "AI攻克泛函分析百年未解难题：不变子空间问题",
+				titleEn:
+					"AI tackles the century-old invariant subspace problem in functional analysis",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1gwk6zpELT.webp",
+					alt: "AI攻克泛函分析百年未解难题：不变子空间问题：视频封面",
+					altEn:
+						"Video cover: AI tackles the century-old invariant subspace problem in functional analysis",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV11H1hztE5q",
+			date: "2026-12-04T12:25:00+08:00",
+			content: "你™也低垂果实…？？！",
+			contentEn: "You’re low-hanging fruit too, damn it…??!",
+			contentParts: [
+				{
+					text: "你™也低垂果实…？？！",
+					textEn: "You’re low-hanging fruit too, damn it…??!",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV11H1hztE5q/",
+				title: "Lumine2发布，AIforGaming的黎曼时刻？原神也成为低垂果实！",
+				titleEn:
+					"Lumine2 releases: a Riemann moment for AI gaming? Even Genshin is low-hanging fruit now",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV11H1hztE5q.webp",
+					alt: "Lumine2发布，AIforGaming的黎曼时刻？原神也成为低垂果实！：视频封面",
+					altEn:
+						"Video cover: Lumine2 releases: a Riemann moment for AI gaming? Even Genshin is low-hanging fruit now",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1WbkqzTEve",
+			date: "2026-12-04T12:24:00+08:00",
+			content: "老模师了…",
+			contentEn: "A veteran modder at work…",
+			contentParts: [
+				{ text: "老模师了…", textEn: "A veteran modder at work…" },
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-4e9230d000172902485f8c20e5afde07bed12e66.webp",
+						alt: "[鸣潮·致予新世界动态表情包_说什么呢！]",
+						altEn: "What are you saying!",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-4e9230d000172902485f8c20e5afde07bed12e66.webp",
+						alt: "[鸣潮·致予新世界动态表情包_说什么呢！]",
+						altEn: "What are you saying!",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-4e9230d000172902485f8c20e5afde07bed12e66.webp",
+						alt: "[鸣潮·致予新世界动态表情包_说什么呢！]",
+						altEn: "What are you saying!",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1WbkqzTEve/",
+				title: "你需要一个视频升级模板以观看此视频",
+				titleEn: "You need a video upgrade template to watch this video",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1WbkqzTEve.webp",
+					alt: "你需要一个视频升级模板以观看此视频：视频封面",
+					altEn:
+						"Video cover: You need a video upgrade template to watch this video",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1p21XzDEdA",
+			date: "2026-12-04T11:45:00+08:00",
+			content: "",
+			contentEn: "",
+			contentParts: [
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1p21XzDEdA/",
+				title:
+					"我以前特别不理解 为什么有些女生会因为男朋友记不住自己的喜好生气",
+				titleEn:
+					"I used to wonder why some girls got upset when their boyfriends forgot what they liked",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1p21XzDEdA.webp",
+					alt: "我以前特别不理解 为什么有些女生会因为男朋友记不住自己的喜好生气：视频封面",
+					altEn:
+						"Video cover: I used to wonder why some girls got upset when their boyfriends forgot what they liked",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1n81kzQErs",
+			date: "2026-12-04T11:40:00+08:00",
+			content:
+				"你说比7.ZIP更小，我不屑一顾……\n但你几千倍的反向压缩，那我真得看看了",
+			contentEn:
+				"Smaller than 7.ZIP? I’d shrug…\nBut reverse compression by several thousand times? Now I’ve got to see that.",
+			contentParts: [
+				{
+					text: "你说比7.ZIP更小，我不屑一顾……\n但你几千倍的反向压缩，那我真得看看了",
+					textEn:
+						"Smaller than 7.ZIP? I’d shrug…\nBut reverse compression by several thousand times? Now I’ve got to see that.",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1n81kzQErs/",
+				title: "【见证历史】我写出了远远大于7z压缩率的压缩算法！",
+				titleEn:
+					"Witness history: I wrote a compression algorithm with a ratio far greater than 7z!",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1n81kzQErs.webp",
+					alt: "【见证历史】我写出了远远大于7z压缩率的压缩算法！：视频封面",
+					altEn:
+						"Video cover: Witness history: I wrote a compression algorithm with a ratio far greater than 7z!",
+				},
+			},
+		},
+		{
+			id: "learning-from-need-dec03",
+			date: "2026-12-03",
+			content:
+				"显而易见…\n孩子们，私以为从真实的需求出发，才有动机去学习系统性思维，学一些计算机底层的东西……其实这一切也得益于我超高频使用AI Agent……加油吧国内的大学生朋友们…",
+			contentEn:
+				"It seems obvious…\nTo me, it’s a real need that gives you a reason to learn systems thinking and some of the fundamentals of computing… Using AI agents all the time has helped me get there, too…Hang in there, my friends at universities in China…",
+			contentParts: [
+				{
+					text: "显而易见…\n孩子们，私以为从真实的需求出发，才有动机去学习系统性思维，学一些计算机底层的东西……其实这一切也得益于我超高频使用AI Agent……",
+					textEn:
+						"It seems obvious…\nTo me, it’s a real need that gives you a reason to learn systems thinking and some of the fundamentals of computing… Using AI agents all the time has helped me get there, too…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					text: "加油吧国内的大学生朋友们…",
+					textEn: "Hang in there, my friends at universities in China…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+						alt: "[鸣潮·致予新世界动态表情包_委屈]",
+						altEn: "Feeling wronged",
+					},
+				},
+			],
+			images: [
+				{
+					src: "/assets/images/moments/learning-from-need-dec03-1.png",
+					alt: "大学生活与学习计算机的讨论截图",
+					altEn:
+						"Screenshot of a discussion about university life and learning computing",
+					fit: "contain",
+				},
+				{
+					src: "/assets/images/moments/learning-from-need-dec03-2.png",
+					alt: "关于找到自己真正想做的事的文字截图",
+					altEn: "Screenshot of advice on finding what you really want to do",
+					fit: "contain",
+				},
+			],
+		},
+		{
+			id: "bilibili-BV1qx1izcEGY",
+			date: "2026-12-03",
+			content: "AAA数学核弹批发🤣…\n这是真的瘫坐…",
+			contentEn:
+				"AAA Wholesale mathematical nukes 🤣…\nThis really has me slumped in my chair…",
+			contentParts: [
+				{
+					text: "AAA数学核弹批发🤣…",
+					textEn: "AAA Wholesale mathematical nukes 🤣…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					text: "\n这是真的瘫坐…",
+					textEn: "\nThis really has me slumped in my chair…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1qx1izcEGY/",
+				title: "18岁少年搭建AI数学平台，并攻克2600个问题",
+				titleEn:
+					"An 18-year-old builds an AI maths platform and solves 2,600 problems",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1qx1izcEGY.webp",
+					alt: "18岁少年搭建AI数学平台，并攻克2600个问题：视频封面",
+					altEn:
+						"Video cover: An 18-year-old builds an AI maths platform and solves 2,600 problems",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV13RMn6vEmE",
+			date: "2026-12-03",
+			content:
+				"纯爱是原则…不论如何变化，都会坚守娅…我也很想和她一起…我很传统，一生一世一双人罢了…Long live pure Love ！！！（纯爱万岁！）😘😘",
+			contentEn:
+				"Pure love is a principle…Whatever changes, I’ll stick to it… I really want to be with her, too…I’m pretty traditional. Just two people together for life…Long live pure Love!!! 😘😘",
+			contentParts: [
+				{ text: "纯爱是原则…", textEn: "Pure love is a principle…" },
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending you a heart",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending you a heart",
+					},
+				},
+				{
+					text: "不论如何变化，都会坚守娅…我也很想和她一起…",
+					textEn:
+						"Whatever changes, I’ll stick to it… I really want to be with her, too…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+				{
+					text: "我很传统，一生一世一双人罢了…",
+					textEn: "I’m pretty traditional. Just two people together for life…",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+						alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+						altEn: "Sending you a heart",
+					},
+				},
+				{
+					text: "Long live pure Love ！！！（纯爱万岁！）😘😘",
+					textEn: "Long live pure Love!!! 😘😘",
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV13RMn6vEmE/",
+				title: "纯爱已经变成了一种小众的性癖",
+				titleEn: "Pure love has become a niche kink",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV13RMn6vEmE.webp",
+					alt: "纯爱已经变成了一种小众的性癖：视频封面",
+					altEn: "Video cover: Pure love has become a niche kink",
+				},
+			},
+		},
+		{
+			id: "bilibili-BV1KJkvzvEfP",
+			date: "2026-12-02",
+			content:
+				"哇，这个开发很有意思呀！！这玩意只要不拿来看短剧（什么纯傻B玩意...），未来的空间还是很大的呀...很期待和Agent联动开发了",
+			contentEn:
+				"Wow, this is such an interesting thing to build!! As long as people don’t just use it to watch short dramas (what a load of crap…), there’s a lot of room for it to grow… I’m really looking forward to building with it and agents.",
+			contentParts: [
+				{
+					text: "哇，这个开发很有意思呀！！这玩意只要不拿来看短剧（什么纯傻B玩意...），未来的空间还是很大的呀...很期待和Agent联动开发了",
+					textEn:
+						"Wow, this is such an interesting thing to build!! As long as people don’t just use it to watch short dramas (what a load of crap…), there’s a lot of room for it to grow… I’m really looking forward to building with it and agents.",
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+						alt: "[鸣潮·致予新世界动态表情包_打call！]",
+						altEn: "Cheering",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+				{
+					emoji: {
+						src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+						alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+						altEn: "Sitting down",
+					},
+				},
+			],
+			media: {
+				type: "bilibili",
+				url: "https://www.bilibili.com/video/BV1KJkvzvEfP/",
+				title: "PICO Space Pro上手体验：VR头显的终极答案？",
+				titleEn: "PICO Space Pro hands-on: the ultimate VR headset?",
+				poster: {
+					src: "/assets/images/moments/bilibili-BV1KJkvzvEfP.webp",
+					alt: "PICO Space Pro上手体验：VR头显的终极答案？：视频封面",
+					altEn:
+						"Video cover: PICO Space Pro hands-on: the ultimate VR headset?",
+				},
+			},
+		},
 		{
 			id: "clear-sky-lighthouse-dec02",
 			date: "2026-12-02T22:58:00+08:00",
