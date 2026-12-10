@@ -1,3 +1,5 @@
+import { confirmStory } from "./story-dialog.js";
+
 export function renderAtmosphere(state, { el, ctrl, group, action, post }) {
 	const select = (parent, label) => {
 		const wrap = el("label", label),
@@ -163,7 +165,7 @@ export function renderAtmosphere(state, { el, ctrl, group, action, post }) {
 	});
 	const remove = action(members, "移除成员", async () => {
 		const m = current();
-		if (!m || !confirm("移除「" + m.name + "」及其待执行互动？"))
+		if (!m || !(await confirmStory("移除「" + m.name + "」及其待执行互动？")))
 			return "已取消。";
 		await post("remove-member", { id: m.id, revision: m.revision });
 		state.members = state.members.filter((v) => v.id !== m.id);

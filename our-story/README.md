@@ -18,6 +18,8 @@ Windows 工作目录为 `D:\Website\Firefly`，此文件位于 `our-story\README
 
 ## 发布和数据
 
+恋爱纪实的液态玻璃渲染使用 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass/tree/bd3f6213581817b8f376e4183882c1b5e5683b1c) 的 MIT 引擎。`public/our-story/vendor/liquid-glass/` 保存原始许可和上游两个 TypeScript 渲染模块的 ES2022 编译版本。`liquid-glass.js` 将引擎接入既有控件，仅采样页面的装饰背景。`liquid-glass.css` 从主站保存的色相和深浅模式派生本页配色。浏览器没有 WebGL2 或启用了减少动态效果时，页面使用同配色的 CSS 样式。
+
 采用仓库指定的 pnpm 9.14.4。由 `Sky-Ultra/Firefly` 的 master 分支发布到现有 `firefly` Worker。运行 `pnpm check`、`pnpm type-check`、`pnpm test:i18n`、`node --test our-story/*.test.mjs` 和 `pnpm build`。本地功能联调使用 Wrangler 的 local 模式和独立测试数据，线上资料存放在 Cloudflare。
 
 空间 API 使用 `/api/story/*`，绑定 `OUR_STORY`，固定对象名 `shared-story-v1`。修改表结构时，在 `backend.mjs` 中升级 schema 版本并迁移旧数据。继承现有命名空间、对象名与迁移历史，对现有数据做增量变更。主站加密文章使用独立的 `PRIVATE_ARTICLES` 存储及计数。

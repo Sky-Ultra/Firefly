@@ -2,6 +2,7 @@ import { photoAccept, photoHint } from "./photo-format.js";
 import { photoData } from "./photo-upload.js";
 import { createStoryEditor, markdownEngine } from "./story-editor.js";
 import { openLightbox } from "./lightbox.js";
+import { confirmStory } from "./story-dialog.js";
 const sectionNames = {
 	memories: "点点滴滴",
 	anniversaries: "纪念日",
@@ -252,6 +253,8 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 	}
 	function tools() {
 		const nav = el("div", null, "sc-actions sc-tabs");
+		nav.setAttribute("role", "group");
+		nav.ariaLabel = "内容分类";
 		for (const [key, name] of [
 			["memories", "回忆"],
 			["anniversaries", "纪念日"],
@@ -541,7 +544,7 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 			button(
 				"删除记录",
 				async () => {
-					if (!confirm("删除《" + item.title + "》以及它的全部照片和评论？"))
+					if (!(await confirmStory("删除《" + item.title + "》以及它的全部照片和评论？")))
 						return;
 					await api(route, { method: "DELETE" });
 					await list(1);
@@ -564,7 +567,7 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 				el("figcaption", p.caption),
 				button("插入正文", () => composer.insertPhoto(p.id, p.caption)),
 				button("移除照片", async () => {
-					if (!confirm("移除这张照片？")) return;
+					if (!(await confirmStory("移除这张照片？"))) return;
 					await api(route + "/photos/" + p.id, { method: "DELETE" });
 					item.photos = item.photos.filter((photo) => photo.id !== p.id);
 					drawPhotos(area, route, item, composer);
@@ -742,7 +745,7 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 			button(
 				"删除",
 				async () => {
-					if (!confirm("删除这条留言及其回复？")) return;
+					if (!(await confirmStory("删除这条留言及其回复？"))) return;
 					await api(route, { method: "DELETE" });
 					await list(1);
 				},

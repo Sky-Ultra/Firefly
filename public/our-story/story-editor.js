@@ -39,6 +39,8 @@ export function createStoryEditor(form, item, context, report, legacyProse) {
 	format.value = item.id ? item.bodyFormat || "legacy" : "markdown";
 	const modes = node("div");
 	modes.className = "sc-editor-modes";
+	modes.setAttribute("role", "group");
+	modes.ariaLabel = "编辑视图";
 	const toolbar = node("div");
 	toolbar.className = "sc-format";
 	toolbar.setAttribute("role", "group");
