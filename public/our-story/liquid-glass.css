@@ -141,6 +141,7 @@
 		.story-form-card,
 		.story-settings-block,
 		.sc-card,
+		.sc-note,
 		.ps-card,
 		.ps-wallet > div
 	) {
@@ -486,6 +487,189 @@
 }
 .story-site .story-heart-button[data-story-glass-ready] {
 	color: var(--accent);
+}
+
+.story-site select[data-story-select-source] {
+	display: none;
+}
+.story-site .story-field-glass {
+	display: block;
+	min-width: 0;
+}
+.story-site .story-glass-select {
+	display: grid;
+	min-width: 0;
+}
+.story-site .story-glass-select-label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.story-site button.story-glass-select-trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.65rem;
+	width: 100%;
+	min-height: 40px;
+	padding: 0.4rem 0.8rem;
+	border: 1px solid var(--story-glass-edge);
+	background: var(--story-glass-color);
+	color: var(--ink);
+	font: inherit;
+	text-align: start;
+}
+.story-site button.story-glass-select-trigger[data-glass-ready] {
+	background: transparent;
+	border-color: transparent;
+}
+.story-site .story-glass-select-trigger > svg {
+	width: 16px;
+	height: 16px;
+	flex: none;
+	opacity: 0.65;
+}
+.story-site .story-glass-options {
+	box-sizing: border-box;
+	max-width: calc(100vw - 24px);
+	padding: 6px;
+	border: 0;
+	border-radius: 24px;
+	color: var(--ink);
+	font:
+		500 0.92rem / 1.35 system-ui,
+		sans-serif;
+}
+.story-site .story-glass-options[data-glass-off] {
+	background: color-mix(in oklab, var(--story-glass-color) 94%, transparent);
+	border-color: var(--story-glass-edge);
+}
+.story-site .story-glass-select-list {
+	max-block-size: min(17rem, 55vh);
+	overflow: auto;
+	overscroll-behavior: contain;
+	border-radius: 18px;
+}
+.story-site .story-glass-select-option {
+	display: flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0.35rem 0.8rem;
+	border-radius: 16px;
+	cursor: pointer;
+	user-select: none;
+}
+.story-site .story-glass-select-option[data-highlighted] {
+	background: var(--story-glass-active);
+}
+.story-site .story-glass-select-option[data-selected] {
+	font-weight: 700;
+}
+.story-site .story-glass-select-option[data-disabled] {
+	cursor: default;
+}
+.story-site .story-glass-field {
+	display: grid;
+	min-width: 0;
+	border-radius: 14px;
+}
+.story-site .story-glass-field > :is(input, textarea) {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+}
+.story-site .story-glass-field[data-story-glass-ready] > :is(input, textarea) {
+	background: transparent;
+}
+.story-site .story-glass-upload {
+	position: relative;
+	border: 1px solid var(--story-glass-edge);
+	background: var(--story-glass-control);
+}
+.story-site .story-glass-upload > span {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	min-height: 44px;
+	min-width: 0;
+	padding: 0.35rem 0.6rem;
+	color: var(--muted);
+}
+.story-site .story-glass-upload > span > span:first-child {
+	flex: none;
+	padding: 0.35rem 0.7rem;
+	border-radius: 999px;
+	background: var(--story-glass-active);
+	color: var(--ink);
+	box-shadow: var(--story-glass-sheen);
+}
+.story-site .story-glass-upload > span > span:last-child {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.story-site .story-glass-upload > input[type="file"] {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+.story-site .story-glass-upload:has(input:focus-visible) {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+.story-site .story-glass-choice {
+	display: inline-grid;
+	place-items: center;
+	align-self: center;
+	width: 1.3rem;
+	height: 1.3rem;
+	flex: none;
+	border-radius: 6px;
+}
+.story-site .story-glass-choice:has([type="radio"]) {
+	border-radius: 50%;
+}
+.story-site .story-glass-choice[data-story-glass-ready] > input:not(:checked) {
+	background: transparent;
+}
+.story-site :is([data-story-panel], .story-ledger) details > summary,
+.story-site .story-footer > a:last-child {
+	border: 1px solid var(--story-glass-edge);
+	border-radius: 999px;
+	background: var(--story-glass-control);
+	box-shadow: var(--story-glass-sheen);
+}
+.story-site :is([data-story-panel], .story-ledger) details > summary {
+	padding: 0.4rem 0.75rem;
+}
+.story-site .story-footer > a:last-child {
+	padding: 0.35rem 0.75rem;
+}
+.story-site .ps-module .ps-calendar button {
+	border-color: var(--story-glass-edge);
+	background: var(--story-glass-control);
+	box-shadow: var(--story-glass-sheen);
+}
+.story-site .ps-module .ps-calendar button:hover,
+.story-site .ps-module .ps-calendar button[aria-current="date"] {
+	background: var(--story-glass-active);
+}
+@media (prefers-reduced-motion: no-preference) {
+	.story-site .story-glass-field > :is(input, textarea),
+	.story-site .ps-module .ps-calendar button {
+		transition:
+			background-color 0.2s,
+			border-color 0.2s,
+			scale 0.26s var(--story-glass-slide);
+	}
+	.story-site .ps-module .ps-calendar button:active {
+		scale: 0.94;
+	}
 }
 
 @keyframes story-glass-feedback {

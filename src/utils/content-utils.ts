@@ -6,6 +6,8 @@ import { getCategoryUrl } from "@utils/url-utils";
 const PINNED_POST_ORDER = [
 	"personal-website-introduction",
 	"personal-website-changelog",
+	"homepage-welcome-messages",
+	"thoughts-on-relationships",
 ];
 
 function getPinnedPostOrder(id: string) {
