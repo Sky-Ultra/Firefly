@@ -573,7 +573,7 @@ function renderAffinity(ctx) {
 	const kind = select(f, "题型", kinds);
 	const opts = area(f, "选择题选项（每行一项，2–8 项）", 808);
 	kind.onchange = () => {
-		opts.parentElement.hidden = kind.value === "text";
+		opts.closest("label").hidden = kind.value === "text";
 	};
 	submit(f, "加入题库", "question", () => ({
 		creator: creator.value,

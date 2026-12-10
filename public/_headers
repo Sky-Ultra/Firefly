@@ -121,3 +121,8 @@
   X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Cache-Control: no-cache, must-revalidate
+
+/DriveLicense/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-cache, must-revalidate

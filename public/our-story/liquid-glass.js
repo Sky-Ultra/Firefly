@@ -12,12 +12,15 @@ const ambience = document.querySelector(".story-ambience");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const forced = matchMedia("(forced-colors: active)");
 const compact = matchMedia("(max-width: 820px)");
-const action = `button:not(.sc-photo-open, .sc-editor-modes button, .sc-tabs button, .ps-calendar button, .sc-format button),
-	.admin-link, .story-back, .story-recent .story-section-head > a`;
+const action = `button:not(.sc-photo-open, .sc-editor-modes button, .sc-tabs button, .ps-calendar button, .story-glass-select button),
+	.admin-link, .story-back, .story-recent .story-section-head > a,
+	.story-footer > a:last-child, [data-story-panel] details > summary, .story-glass-choice`;
 const lens = ".nav-highlight, .story-segment-indicator";
 const surfaces = `${action}, ${lens}, .nav-glass, .story-letter, .story-feature,
 	.story-recent li > a, .story-admin-grid > a, .story-form-card, .story-settings-block,
-	.sc-card, .ps-card, .story-confirm`;
+	.sc-card, .sc-note, .ps-card, .ps-wallet > div, .story-confirm,
+	.story-glass-field, .sc-composer > div:has(> .sc-prose), .ps-calendar [aria-current='date']`;
+const fields = `:is([data-story-panel], .story-ledger) :is(input, textarea):not([type='hidden'], [type='range'])`;
 
 // Preserve the existing HTML controls. The upstream engine only draws their decorative layer.
 const views = new Map();
@@ -41,11 +44,16 @@ function mount(host) {
 	const controller = new AbortController();
 	const options = { signal: controller.signal };
 	const control = host.matches(action);
+	const choice = host.classList.contains("story-glass-choice");
 	const indicator = host.matches(lens);
 	const navigation = host.matches(".nav-glass");
 	const pane = host.matches(".story-confirm");
-	const tinted =
-		indicator || host.matches('[type="submit"], [data-story-glass-primary]');
+	const tinted = () =>
+		indicator ||
+		host.matches(
+			`[type="submit"], [data-story-glass-primary], .story-glass-choice:has(:checked),
+		.story-glass-field:focus-within, .ps-calendar [aria-current='date']`,
+		);
 	const photoToolbar = host.closest(".sc-lightbox") !== null;
 	const scale = { x: 1, v: 0 };
 	const growX = { x: 0, v: 0 };
@@ -57,7 +65,10 @@ function mount(host) {
 	let geometry;
 	let lastBackdrop;
 	const down = () => pointer !== null || keyDown || view.held === true;
-	const enabled = () => !host.matches(':disabled, [aria-disabled="true"]');
+	const enabled = () =>
+		!host.matches(
+			':disabled, [aria-disabled="true"], .story-glass-choice:has(:disabled)',
+		);
 
 	function measure() {
 		const width = host.offsetWidth;
@@ -81,7 +92,7 @@ function mount(host) {
 			height,
 			corners,
 			dark,
-			color: resolve(tinted ? "--story-glass-active" : "--story-glass-color"),
+			color: resolve(tinted() ? "--story-glass-active" : "--story-glass-color"),
 			surface: resolve("--hero-bg"),
 			border: resolve("--story-glass-rim"),
 			borderLeft: host.clientLeft,
@@ -131,7 +142,7 @@ function mount(host) {
 			const box = host.getBoundingClientRect();
 			const sx = view.pulled?.sx ?? 1;
 			const sy = view.pulled?.sy ?? 1;
-			const pad = control ? 30 : 10;
+			const pad = control && !choice ? 30 : 10;
 			const stretch = control ? (height * 0.08) / scale.x : 0;
 			const cx = width / 2 + pad;
 			const cy = height / 2 + pad;
@@ -205,7 +216,7 @@ function mount(host) {
 							? dark
 								? 0.62
 								: 0.85
-							: tinted
+							: tinted()
 								? 0.74
 								: 0.58,
 					blur: pane ? 10 : soft ? 3 : 0,
@@ -296,6 +307,14 @@ function mount(host) {
 			options,
 		);
 	}
+	if (choice || host.classList.contains("story-glass-field")) {
+		const refreshField = () => {
+			view.dirty = true;
+			engine.wake();
+		};
+		for (const event of ["change", "focusin", "focusout"])
+			host.addEventListener(event, refreshField, options);
+	}
 	canvas.className = "story-glass-canvas";
 	canvas.setAttribute("aria-hidden", "true");
 	host.dataset.storyGlass = "";
@@ -330,6 +349,45 @@ function repaint() {
 	engine?.wake();
 }
 
+function wrapFields(node) {
+	const controls = [...node.querySelectorAll(fields)];
+	if (node.matches(fields)) controls.push(node);
+	for (const field of controls) {
+		if (
+			field.closest(
+				".story-glass-field, .story-glass-choice, .story-field-glass, .sc-markdown, .sc-prose",
+			)
+		)
+			continue;
+		const wrap = document.createElement("span");
+		wrap.className = field.matches('[type="checkbox"], [type="radio"]')
+			? "story-glass-choice"
+			: "story-glass-field";
+		field.before(wrap);
+		wrap.append(field);
+		if (field.type === "file") {
+			wrap.classList.add("story-glass-upload");
+			const caption = document.createElement("span");
+			const trigger = document.createElement("span");
+			const name = document.createElement("span");
+			caption.setAttribute("aria-hidden", "true");
+			trigger.textContent = "选择文件";
+			caption.append(trigger, name);
+			wrap.prepend(caption);
+			const showFiles = () => {
+				const files = field.files;
+				name.textContent =
+					files.length > 1
+						? `已选择 ${files.length} 个文件`
+						: files[0]?.name || "未选择文件";
+			};
+			field.addEventListener("change", showFiles);
+			field.form?.addEventListener("reset", () => queueMicrotask(showFiles));
+			showFiles();
+		}
+	}
+}
+
 const inView =
 	typeof IntersectionObserver === "function"
 		? new IntersectionObserver(
@@ -357,6 +415,7 @@ function watch(node, added) {
 }
 
 function start() {
+	wrapFields(document.body);
 	watch(document.body, true);
 }
 function reset() {
@@ -433,8 +492,9 @@ if (
 				continue;
 			}
 			for (const node of record.addedNodes) {
-				if (useGlass()) watch(node, true);
 				if (!(node instanceof Element)) continue;
+				wrapFields(node);
+				if (useGlass()) watch(node, true);
 				if (node.matches(segments)) groups.observe(node);
 				for (const group of node.querySelectorAll(segments))
 					groups.observe(group);

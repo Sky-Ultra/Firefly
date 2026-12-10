@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:792d31154e594e4ed11379466af5e193d52c2d0b5454c7848f35deb739e20342
+sourceHash: sha256:b73ea92032822fcde6a2d92007d902189d80e42a96a031a58ae3f1f925d9f714
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -237,3 +237,9 @@ This article provides a brief record of updates to my personal website, beginnin
 ## November 28, 2026
 
 - Published [“A Few Words on ⌈My⌋ Not-So-Secret Crush....”](/posts/an-open-secret-crush/)
+
+## December 10, 2026
+
+- Extended the Liquid Glass effects to forms, dropdown menus, and upload controls in [Our Story](/our-story/).
+- Added [C2 Driving Theory Practice](/DriveLicense/) to the [Toolkit](/tools/).
+- Published [“A Few Thoughts on Relationships”](/posts/thoughts-on-relationships/) and placed it fourth among the pinned homepage articles.

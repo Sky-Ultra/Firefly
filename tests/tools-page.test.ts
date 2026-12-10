@@ -37,6 +37,7 @@ test("personal tools link to their deployed folder paths and retain the featured
 		[
 			["花迹乘风 · Petalwake", "/Petalwake/"],
 			["Rhine Genshin", "/RhineGenshin/"],
+			["驾照通 · C2 科目一", "/DriveLicense/"],
 			["Rhine Wuwa", "/RhineWuwa/"],
 			["Rhine ZZZ", "/RhineZZZ/"],
 			["Sticker website", "/Stickerwebsite/"],

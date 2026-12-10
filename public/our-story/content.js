@@ -507,7 +507,7 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 			pass.autocomplete = "new-password";
 			function sync() {
 				pass.disabled = vis.value !== "locked";
-				pass.parentElement.hidden = pass.disabled;
+				pass.closest("label").hidden = pass.disabled;
 				pass.required = !pass.disabled && item.visibility !== "locked";
 			}
 			sync();

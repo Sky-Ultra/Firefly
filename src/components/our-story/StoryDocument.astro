@@ -117,7 +117,7 @@ const links = [
 				</div>
 			</div>
 		</header>
-		<main id="story-main" tabindex="-1" data-pagefind-ignore>
+		<main id="story-main" tabindex="-1" data-pagefind-ignore data-glass-skip>
 			<slot />
 			<section class="story-workspace" data-story-workspace hidden aria-labelledby="story-section-title">
 				<a class="story-back" href={admin ? "/our-story/admin/" : home}><Icon name="mdi:arrow-left" />{admin ? "管理首页" : "故事首页"}</a>
@@ -136,6 +136,14 @@ const links = [
 		<script is:inline type="module" src="/our-story/liquid-glass.js"></script>
 		<script is:inline type="module" src="/our-story/app.js"></script>
 		<script>
+			const fields = new MutationObserver(() => loadFields());
+			function loadFields() {
+				if (!document.querySelector(".story-workspace select, .story-ledger select")) return;
+				fields.disconnect();
+				void import("./glass-fields.jsx").then(({ mountGlassFields }) => mountGlassFields());
+			}
+			fields.observe(document.body, { childList: true, subtree: true });
+			loadFields();
 			if (!customElements.get("story-markdown-engine")) {
 				customElements.define("story-markdown-engine", class extends HTMLElement {
 					static load() { return import("./markdown.js"); }

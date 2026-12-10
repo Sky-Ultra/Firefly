@@ -52,6 +52,22 @@ export const personalTools: ToolItem[] = [
 		spotlight: true,
 	},
 	{
+		name: "驾照通 · C2 科目一",
+		description: {
+			zh: "练习 C2 科目一公开题库和原创题，参加限时模考，复习错题和收藏。",
+			en: "Practice public and original C2 theory questions, take timed mock exams, and review mistakes and bookmarks.",
+		},
+		category: { zh: "本人项目", en: "My project" },
+		icon: "material-symbols:directions-car-rounded",
+		image: "/DriveLicense/hero.png",
+		href: "/DriveLicense/",
+		accent: "#6683f2",
+		tags: [
+			{ zh: "驾考练习", en: "Driving theory" },
+			{ zh: "模拟考试", en: "Mock exams" },
+		],
+	},
+	{
 		name: "Rhine Wuwa",
 		description: {
 			zh: "索拉里斯鸣潮档案终端：在三维档案阵列中，阅读潮汐、伴星任务与世界档案。",
