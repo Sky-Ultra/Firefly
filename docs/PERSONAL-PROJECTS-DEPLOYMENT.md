@@ -61,6 +61,6 @@ node scripts/sync-petalwake.mjs 'E:\Codex Project\Petalwake-2\petalwake-2\petalw
 
 从神器库的「本人项目」或 [驾照通](https://xiaoxiaoboluo.cn/DriveLicense/) 打开。发布内容来自 `E:\Codex Project\Drive License` 的 Vite 构建版本，部署到 `public/DriveLicense/`，由现有 Firefly Worker 提供。练习进度、错题和收藏由浏览器保存。
 
-更新时在工程副本内执行 `npm ci`、`npm test` 和 `npm run build`，发布 `dist/` 中的文件。发行页面保留 `noindex` 和题库、Liquid Glass UI 及依赖的许可证。右下角返回入口使用 `GlassButton asChild` 包装指向 `/` 的链接，和其他控件共用 `material="tinted"`，位置避开屏幕安全区。独立的离线 `app.html` 留在原项目。
+更新时在工程副本内执行 `npm ci`、`npm test` 和 `npm run build`，发布 `dist/` 中的文件。发行页面保留 `noindex` 和题库、Liquid Glass UI 及依赖的许可证。首页页脚的返回入口使用 `GlassButton asChild` 包装指向 `/` 的链接，沿用 `material="tinted"`。独立的离线 `app.html` 留在原项目。
 
 ![驾照通首页和返回 Firefly 按钮](images/drive-license-firefly.webp)

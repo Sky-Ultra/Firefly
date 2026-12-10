@@ -60,8 +60,10 @@ const {
 	randomCoverFallback = "",
 } = Astro.props;
 const className = Astro.props.class;
+const isRelationshipEssay = entry.id === "thoughts-on-relationships";
 const showNightSky =
-	entry.id === "long-night-love-letter" && isHomePage(Astro.url.pathname);
+	(entry.id === "long-night-love-letter" || isRelationshipEssay) &&
+	isHomePage(Astro.url.pathname);
 const cardDecor = getPostDecoration(entry.id, category, tags);
 
 const usesRandomCover = isRandomCoverImage(image);
@@ -124,6 +126,7 @@ const minutes = remarkPluginFrontmatter.minutes;
     hasCover ? "has-cover" : "no-cover",
     pinned ? "pinned" : "",
     showNightSky && "night-letter-card",
+    showNightSky && isRelationshipEssay && "relationship-essay-card",
     "card-base flex flex-col-reverse w-full rounded-(--radius-large) overflow-hidden relative",
     className,
   ]}
@@ -144,7 +147,7 @@ const minutes = remarkPluginFrontmatter.minutes;
     {showNightSky && <NightLetterSky />}
     <a
       href={url}
-      style={showNightSky ? "color: var(--btn-content);" : usesPrimaryTitleColor ? "color: var(--primary);" : undefined}
+      style={showNightSky ? "color: var(--letter-card-title, var(--btn-content));" : usesPrimaryTitleColor ? "color: var(--primary);" : undefined}
       class="post-card-title transition group w-full block font-bold mb-3 text-3xl text-90
         hover:text-(--primary) dark:hover:text-(--primary)
         active:text-(--title-active) dark:active:text-(--title-active)
@@ -296,6 +299,22 @@ const minutes = remarkPluginFrontmatter.minutes;
 </script>
 
 <style define:vars={{ coverWidth, descriptionClampLines }}>
+  .relationship-essay-card {
+    --letter-card-title: #9e285d;
+    --letter-card-accent: #cc528e;
+    --letter-card-glow: #df8ab2;
+  }
+
+  :global(html.dark) .relationship-essay-card {
+    --letter-card-title: #ff9ec8;
+    --letter-card-accent: #f39fc6;
+    --letter-card-glow: #92355f;
+  }
+
+  .relationship-essay-card .post-card-title::before {
+    background-color: var(--letter-card-accent);
+  }
+
   .description-clamped {
     display: -webkit-box;
     -webkit-box-orient: vertical;

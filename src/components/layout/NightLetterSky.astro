@@ -46,7 +46,8 @@ const stars = [
 
 <style>
 	:global(.night-letter-card) {
-		--letter-accent: var(--btn-content);
+		--letter-accent: var(--letter-card-accent, var(--btn-content));
+		--letter-glow: var(--letter-card-glow, var(--primary));
 	}
 	:global(.night-letter-card)::before {
 		position: absolute;
@@ -57,11 +58,11 @@ const stars = [
 		color: var(--letter-accent);
 		content: "";
 		background:
-			radial-gradient(ellipse at 100% 88%, color-mix(in srgb, var(--primary) 57%, transparent), transparent 73%),
-			linear-gradient(126deg, color-mix(in srgb, var(--primary) 23%, transparent), color-mix(in srgb, var(--primary) 8%, transparent) 52%, color-mix(in srgb, var(--letter-accent) 20%, transparent));
+			radial-gradient(ellipse at 100% 88%, color-mix(in srgb, var(--letter-glow) 57%, transparent), transparent 73%),
+			linear-gradient(126deg, color-mix(in srgb, var(--letter-glow) 23%, transparent), color-mix(in srgb, var(--letter-glow) 8%, transparent) 52%, color-mix(in srgb, var(--letter-accent) 20%, transparent));
 		box-shadow:
 			inset 0 0 0 1px color-mix(in srgb, currentColor 46%, transparent),
-			inset 0 0 1.35rem color-mix(in srgb, var(--primary) 19%, transparent);
+			inset 0 0 1.35rem color-mix(in srgb, var(--letter-glow) 19%, transparent);
 	}
 	.letter-sky {
 		--watermark-size: 8rem;
@@ -119,7 +120,7 @@ const stars = [
 		width: clamp(1.2rem, 13%, 3.65rem);
 		height: 2px;
 		border-radius: 999px;
-		background: linear-gradient(90deg, transparent, var(--meteor-tail, var(--primary)) 65%, currentColor);
+		background: linear-gradient(90deg, transparent, var(--meteor-tail, var(--letter-glow, var(--primary))) 65%, currentColor);
 		opacity: 0;
 		animation: letter-meteor-drift var(--meteor-cycle) linear var(--meteor-delay) infinite paused;
 	}
