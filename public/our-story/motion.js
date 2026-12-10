@@ -170,51 +170,6 @@
 		updateAmbience();
 	}
 
-	const touchTargets =
-		'button, input[type="submit"], .btn, .site-nav a, .story-feature, .story-recent a, .sc-card, .story-admin-grid a';
-	const keyAnimations = new WeakMap();
-
-	document.addEventListener("click", (event) => {
-		if (
-			reduced.matches ||
-			event.defaultPrevented ||
-			!(event.target instanceof Element)
-		)
-			return;
-		const control = event.target.closest(touchTargets);
-		if (
-			!control ||
-			control.matches(':disabled, [aria-disabled="true"], .story-heart-button')
-		)
-			return;
-
-		if (event.detail === 0) {
-			if (typeof control.animate !== "function") return;
-			keyAnimations.get(control)?.cancel();
-			const pressed =
-				getComputedStyle(control).getPropertyValue("--press-scale").trim() ||
-				".96";
-			const animation = control.animate([{ scale: pressed }, { scale: "1" }], {
-				duration: 190,
-				easing: "cubic-bezier(.22, 1, .36, 1)",
-			});
-			keyAnimations.set(control, animation);
-			return;
-		}
-
-		if (document.querySelectorAll(".action-spark").length >= 6) return;
-		const spark = document.createElement("span");
-		spark.className = "action-spark";
-		spark.setAttribute("aria-hidden", "true");
-		spark.style.setProperty("--spark-x", `${event.clientX}px`);
-		spark.style.setProperty("--spark-y", `${event.clientY}px`);
-		spark.addEventListener("animationend", () => spark.remove(), {
-			once: true,
-		});
-		document.body.append(spark);
-		window.setTimeout(() => spark.remove(), 450);
-	});
-
 	if (!("IntersectionObserver" in window)) return;
 	const revealSelector =
 		".story-section-head, .story-feature, .story-recent li, .sc-card, .ps-card, .story-admin-grid a";

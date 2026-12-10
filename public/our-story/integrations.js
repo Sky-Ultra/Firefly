@@ -1,4 +1,5 @@
 import { renderAtmosphere } from "./atmosphere.js";
+import { confirmStory } from "./story-dialog.js";
 
 const el = (tag, text) => {
 	const node = document.createElement(tag);
@@ -134,7 +135,7 @@ export async function renderIntegrations(panel, section, { api, admin }) {
 		code.placeholder = "留空沿用已保存的授权码";
 	});
 	action(mail, "移除邮箱配置", async () => {
-		if (!confirm("移除已保存的邮箱和授权码？")) return "已取消。";
+		if (!(await confirmStory("移除已保存的邮箱和授权码？"))) return "已取消。";
 		await post("mail", { remove: true });
 		from.value = to.value = code.value = "";
 		code.placeholder = "";

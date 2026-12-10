@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import glassCss from "../../../public/our-story/liquid-glass.css?raw";
 import motionCss from "../../../public/our-story/motion.css?raw";
 import storyCss from "../../../public/our-story/story.css?raw";
 import { siteConfig } from "../../config/siteConfig";
@@ -61,6 +62,7 @@ const links = [
 		<style is:inline set:html={motionCss}></style>
 		<link rel="stylesheet" href="/our-story/content.css" />
 		<link rel="stylesheet" href="/our-story/personal.css" />
+		<style is:inline set:html={glassCss}></style>
 	</head>
 	<body data-no-swup data-story-page={admin ? "admin" : "home"}>
 		<a class="story-skip" href="#story-main">跳到主要内容</a>
@@ -131,6 +133,7 @@ const links = [
 		</footer>
 		<button class="to-top" type="button" aria-label="回到顶部" title="回到顶部" hidden><Icon name="mdi:arrow-up" /></button>
 		<script is:inline type="module" src="/our-story/motion.js"></script>
+		<script is:inline type="module" src="/our-story/liquid-glass.js"></script>
 		<script is:inline type="module" src="/our-story/app.js"></script>
 		<script>
 			if (!customElements.get("story-markdown-engine")) {

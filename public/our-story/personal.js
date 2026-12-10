@@ -1,4 +1,5 @@
 import { photoAccept, photoHint } from "./photo-format.js";
+import { confirmStory } from "./story-dialog.js";
 
 const people = { self: "本人", partner: "对方" };
 const opposite = (value) => (value === "self" ? "partner" : "self");
@@ -142,11 +143,11 @@ function editCover(parent, wish, { api, render }) {
 		void change(false);
 	});
 	async function change(removing) {
-		if (save.disabled || (removing && !window.confirm("移除这张心愿封面？")))
-			return;
+		if (save.disabled) return;
 		save.disabled = true;
 		if (remove) remove.disabled = true;
 		try {
+			if (removing && !(await confirmStory("移除这张心愿封面？"))) return;
 			if (removing) await api(path, { method: "DELETE" });
 			else
 				await api(path, {
@@ -241,9 +242,12 @@ export async function renderPersonal(panel, section, { api, admin, wishId }) {
 		let previous;
 		node.addEventListener("submit", async (event) => {
 			event.preventDefault();
-			if (go.disabled || (confirmMessage && !window.confirm(confirmMessage)))
-				return;
+			if (go.disabled) return;
 			go.disabled = true;
+			if (confirmMessage && !(await confirmStory(confirmMessage))) {
+				go.disabled = false;
+				return;
+			}
 			message.textContent = "正在保存…";
 			try {
 				const body = await read();

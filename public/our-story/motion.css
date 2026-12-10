@@ -490,26 +490,12 @@ body.story-background { isolation: isolate }
         transition: scale var(--motion-quick) var(--motion-ease);
     }
 
-    :is(button, input[type="submit"], .btn, .site-nav a, .story-feature, .story-recent a, .sc-card, .story-admin-grid a):not(:disabled, [aria-disabled="true"], .story-heart-button):active {
+    :is(button, input[type="submit"], .btn, .site-nav a, .story-feature, .story-recent a, .sc-card, .story-admin-grid a):not(:disabled, [aria-disabled="true"], .story-heart-button, [data-story-glass-ready]):active {
         scale: var(--press-scale, .96);
         transition-duration: 75ms;
     }
 
     :is(.story-feature, .story-recent a, .sc-card) { --press-scale: .985 }
-
-    .action-spark {
-        position: fixed;
-        top: var(--spark-y);
-        left: var(--spark-x);
-        z-index: 110;
-        width: 25px;
-        height: 25px;
-        border: 1.5px solid var(--pink);
-        border-radius: 50%;
-        translate: -50% -50%;
-        pointer-events: none;
-        animation: story-spark 390ms var(--motion-ease) both;
-    }
 
     :is(.story-kicker, .story-hero h1, .story-subtitle, .story-couple, .story-letter, .story-workspace h1, .story-admin-home h1) {
         animation: story-rise 480ms var(--motion-ease) var(--entry-delay, 0ms) backwards;
@@ -626,12 +612,10 @@ body.story-background { isolation: isolate }
     9%, 14% { transform: scaleX(1) }
     22%, 100% { transform: scaleX(.24) }
 }
-@keyframes story-spark { from { opacity: .8; scale: .52 } to { opacity: 0; scale: 1.75 } }
 
 @media (prefers-reduced-motion: reduce) {
     .site-nav, .site-nav *, .nav-glass::before, .nav-menu-toggle span::after { transition: none }
     .nav-brand::after { display: none }
-    .action-spark { display: none }
 }
 
 }
