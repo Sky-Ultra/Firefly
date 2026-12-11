@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:b73ea92032822fcde6a2d92007d902189d80e42a96a031a58ae3f1f925d9f714
+sourceHash: sha256:ec7215b5882ba9a69789b62ffaa95cd9247f4d03b61a4a9c9101917bb7fcf66d
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -243,3 +243,7 @@ This article provides a brief record of updates to my personal website, beginnin
 - Extended the Liquid Glass effects to forms, dropdown menus, and upload controls in [Our Story](/our-story/).
 - Added [C2 Driving Theory Practice](/DriveLicense/) to the [Toolkit](/tools/).
 - Published [“A Few Thoughts on Relationships”](/posts/thoughts-on-relationships/) and placed it fourth among the pinned homepage articles.
+
+## December 11, 2026
+
+- Published [“BewlyCat’s Homepage and Player”](/posts/bewlycat-homepage-and-player/).

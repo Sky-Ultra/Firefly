@@ -1,7 +1,9 @@
 ---
 translationOf: life-as-a-soulslike-game.md
-sourceHash: sha256:c7804967622bb769a112aecc58401cbd84b1eafbd2cd5601996890f4eb63a765
+sourceHash: sha256:86126218605e11de1e3759dfabcb756efb758ff3e1935fccd28b6c4a5c3e9338
 ---
+
+Script by [@叶小十同学](https://space.bilibili.com/12906551)
 
 The college entrance exam is actually a Soulslike game: you have to grind questions and memorize the patterns.
 

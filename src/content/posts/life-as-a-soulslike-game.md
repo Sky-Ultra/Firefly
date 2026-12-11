@@ -3,9 +3,11 @@ title: 人生就是一个巨大的类魂游戏...
 titleEn: Life Is One Enormous Soulslike Game...
 published: 2026-11-15
 description: |-
+  文案出自@叶小十同学
   地球Online的虚假任务是结婚，而真实任务是学会爱.
   虚假任务是成功，而真实任务是获得属于⌈我⌋幸福...
 descriptionEn: |-
+  Script by @叶小十同学
   Earth Online's false quest is marriage; its real quest is learning to love.
   The false quest is success; the real quest is finding happiness that belongs to ⌈me⌋...
 image: random
@@ -17,6 +19,8 @@ author: Sky
 comment: true
 draft: false
 ---
+
+文案出自[@叶小十同学](https://space.bilibili.com/12906551)
 
 高考其实是个类魂游戏，要反复刷题、背板。
 
