@@ -1,9 +1,11 @@
 import type { PersonalPagesConfig } from "@/types/personalPagesConfig";
+import { december11Moments } from "./december11MomentsConfig";
 import { personalPagesConfig } from "./personalPagesConfig";
 
 export const momentsConfig: PersonalPagesConfig["moments"] = {
 	...personalPagesConfig.moments,
 	items: [
+		...december11Moments,
 		{
 			id: "chasing-shadows-dec08",
 			date: "2026-12-08T19:56:00+08:00",
