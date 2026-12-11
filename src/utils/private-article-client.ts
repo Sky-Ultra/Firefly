@@ -52,8 +52,8 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 	const form = formNode;
 	const firstInput = inputNode;
 	const firstInputName = firstInput.name;
-	let input = firstInput;
-	let chineseInput: HTMLInputElement | undefined;
+	let input: HTMLInputElement | HTMLTextAreaElement = firstInput;
+	let chineseInput: HTMLTextAreaElement | undefined;
 	let composing = false;
 	let imeConfirming = false;
 	const chineseSecondStep = () =>
@@ -81,20 +81,21 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 	}
 	const expectedLength = () =>
 		state?.step === 2 ? Number(state.passwordLength || 0) : firstLength;
-	function createChineseInput(): HTMLInputElement {
-		const answer = firstInput.cloneNode(false) as HTMLInputElement;
-		answer.type = "text";
-		answer.name = "article-verification-answer";
-		answer.removeAttribute("value");
-		answer.value = "";
-		answer.removeAttribute("data-private-password");
+	function createChineseInput(): HTMLTextAreaElement {
+		const answer = document.createElement("textarea");
+		answer.className = firstInput.className;
+		answer.rows = 1;
 		answer.setAttribute("data-private-answer", "");
 		answer.setAttribute("inputmode", "text");
+		answer.setAttribute("enterkeyhint", "done");
 		answer.setAttribute("lang", "zh-CN");
 		answer.setAttribute("autocomplete", "off");
 		answer.setAttribute("spellcheck", "false");
 		answer.setAttribute("autocapitalize", "off");
 		answer.setAttribute("autocorrect", "off");
+		answer.setAttribute("data-i18n-attr", "placeholder");
+		const describedBy = firstInput.getAttribute("aria-describedby");
+		if (describedBy) answer.setAttribute("aria-describedby", describedBy);
 		answer.dataset.i18nZh = "请输入中文答案";
 		answer.dataset.i18nEn = "Enter the answer in Chinese";
 		answer.placeholder = text(answer.dataset.i18nZh, answer.dataset.i18nEn);
@@ -117,10 +118,13 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 			"keydown",
 			(event) => {
 				imeConfirming =
-					(event.isComposing || composing || event.key === "Process") &&
-					(event.key === "Enter" ||
-						event.code === "Enter" ||
-						event.key === "Process");
+					event.key === "Process" ||
+					((event.isComposing || composing) &&
+						(event.key === "Enter" || event.code === "Enter"));
+				if (event.key === "Enter" && !imeConfirming) {
+					event.preventDefault();
+					form.requestSubmit(submit);
+				}
 			},
 			{ signal },
 		);
@@ -133,11 +137,13 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		);
 		return answer;
 	}
-	function replaceInput(next: HTMLInputElement) {
+	function replaceInput(next: HTMLInputElement | HTMLTextAreaElement) {
 		if (next === input) return;
 		input.blur();
 		input.value = "";
-		input.replaceWith(next);
+		input.remove();
+		if (next === firstInput) form.prepend(next);
+		else form.before(next);
 		input = next;
 		composing = false;
 		imeConfirming = false;
@@ -148,8 +154,7 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		const weekly = state?.resetSchedule === "weekly";
 		const limit = state?.maxFailures ?? 5;
 		const nativeChinese = chineseSecondStep();
-		// A fresh text control keeps the mobile keyboard from inheriting the
-		// secure-entry session associated with the original password control.
+		// A standalone textarea requests the normal text keyboard, outside the password form.
 		if (nativeChinese) {
 			chineseInput ??= createChineseInput();
 			replaceInput(chineseInput);
@@ -371,9 +376,13 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		async (event) => {
 			event.preventDefault();
 			if (chineseSecondStep() && (composing || imeConfirming)) return;
-			if (busy || !ready || state?.locked || unlocked || !input.value) return;
+			if (busy || !ready || state?.locked || unlocked) return;
 			const submittedInput = input;
-			const password = input.value;
+			const nativeChinese = chineseSecondStep();
+			const password = nativeChinese
+				? input.value.replace(/[\r\n]/g, "")
+				: input.value;
+			if (!password) return;
 			// Content passphrases are not the visitor's saved site-account password.
 			// Reject impossible lengths locally; the backend still counts all real guesses.
 			if (
@@ -382,10 +391,15 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 				password.length !== expectedLength()
 			) {
 				delete error.dataset.kind;
-				error.textContent = text(
-					`请输入本篇文章的 ${expectedLength()} 位密码；若浏览器自动填入了账户密码，请手动替换。`,
-					`Enter this article's ${expectedLength()}-character password. Replace any site-account password filled by your browser.`,
-				);
+				error.textContent = nativeChinese
+					? text(
+							`请输入 ${expectedLength()} 个中文字。`,
+							`Enter ${expectedLength()} Chinese characters.`,
+						)
+					: text(
+							`请输入本篇文章的 ${expectedLength()} 位密码；若浏览器自动填入了账户密码，请手动替换。`,
+							`Enter this article's ${expectedLength()}-character password. Replace any site-account password filled by your browser.`,
+						);
 				error.hidden = false;
 				if (example) example.hidden = true;
 				input.focus();
@@ -420,8 +434,8 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 									"Verification step changed. Continue with the current hint.",
 								)
 							: text(
-									"第一重验证通过，请继续输入第二个密码。",
-									"First verification passed. Enter the second password.",
+									"第一重验证通过，请点按输入框填写中文答案。",
+									"First verification passed. Tap the text box and enter the answer in Chinese.",
 								);
 					error.hidden = false;
 					return;

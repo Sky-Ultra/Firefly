@@ -4,7 +4,7 @@
 
 ## 当前结构
 
-- 受保护文章：`liking`、`love-tree-guide`、`long-night-love-letter`。公开 Markdown 和英文翻译只保留元数据、实际阅读统计及占位文字，不含正文、密码校验值或旧密文。
+- 受保护文章：`liking`、`love-tree-guide`、`long-night-love-letter`、`an-open-secret-crush`。公开 Markdown 和英文翻译只保留元数据、实际阅读统计及占位文字，不含正文、密码校验值或旧密文。
 - `ServerProtectedContent.astro` 与 `private-article-client.ts` 只调用同源后端。前端不解密，不保存密码，不使用本地计数控制权限。
 - Cloudflare `PrivateArticleBackend` 使用 SQLite-backed Durable Objects。私有 HTML、PBKDF2 校验值及会话签名密钥只存在私有存储，不放进静态资产或公开 Git 文件。
 - 私密 API 另有每 IP 每分钟 60 次的请求节流，防止反复清除浏览器标识刷无效请求；它不代替每天五次错误的硬限制。
@@ -40,7 +40,7 @@ node scripts/private-article-owner.mjs --home <外部私有资料目录> --actio
 - 正常 Worker 先处理 `/api/private/*`，其他公开静态资产直接沿用原有路径，保留原站布局/主题/轮播。
 - 必须保留 `PRIVATE_ARTICLES` 绑定、`PrivateArticleBackend` 导出及 `private-article-v1` 迁移历史。不要通过改命名空间、类名或清库来重置计数。
 - 历史预览 URL 持续关闭，不恢复旧的纯前端保护部署。`docs/TEMPORARY-OFFLINE.md` 的原版本记录仅用于历史追溯。
-- 新增私密文章需要先在私有环境渲染、导入，再提交公开占位元数据与注册 ID。发布检查会拒绝把新的私密全文/密文直接放回公开文章。
+- 新增私密文章时，先在私有环境渲染正文并准备导入记录，再发布公开占位元数据与注册 ID。新 ID 出现在 Worker 后即可签名导入；导入前正文接口返回 503。发布检查会拒绝将私密中文正文、英文正文或旧密文加入公开文章。
 
 ## 已知边界
 

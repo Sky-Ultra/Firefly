@@ -41,5 +41,19 @@ for (const name of readdirSync(directory)) {
 		)
 	)
 		throw Error(`Wrong public password-length metadata: ${slug}`);
+	const translation = readFileSync(
+		resolve("src/content/translations", `${slug}.en.md`),
+		"utf8",
+	).replaceAll("\r\n", "\n");
+	const translatedBody = translation.match(
+		/^---\n[\s\S]*?\n---\n([\s\S]*)$/,
+	)?.[1];
+	if (
+		translatedBody?.trim() !==
+		"The article is provided by the server after verification."
+	)
+		throw Error(
+			`Protected article ${slug} must also keep its translation server-only.`,
+		);
 }
 console.log("Protected article publishing guard passed.");

@@ -14,9 +14,12 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 	view.document.body.innerHTML =
 		'<div data-article="long-night-love-letter" data-password-length="8" data-first-hint="First fixture hint"><div data-private-ui><p data-private-step hidden></p><p data-private-hint-text></p><p data-private-hint-details>Example</p><form data-private-form><input data-private-password type="password" disabled><button data-private-submit disabled></button></form><p data-private-status></p><p data-private-error hidden></p><button data-private-retry hidden></button></div><div data-private-content hidden></div></div>';
 	const root = view.document.body.firstElementChild!;
-	const currentInput = () => root.querySelector<HTMLInputElement>("input")!;
-	const firstInput = currentInput();
-	let input = firstInput;
+	const currentInput = () =>
+		root.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+			"input, textarea",
+		)!;
+	const firstInput = root.querySelector<HTMLInputElement>("input")!;
+	let input = currentInput();
 	const requests: { password: string; step: number }[] = [];
 	let phase = 1;
 	let expire = false;
@@ -109,11 +112,13 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 		assert.notEqual(view.document.activeElement, input);
 		assert.equal(input.value, "");
 		assert.match(input.placeholder, /3/);
-		assert.equal(input.type, "text");
+		assert.equal(input.tagName, "TEXTAREA");
+		assert.equal(input.closest("form"), null);
 		assert.equal(input.getAttribute("inputmode"), "text");
 		assert.equal(input.lang, "zh-CN");
-		assert.equal(input.name, "article-verification-answer");
+		assert.equal(input.name, "");
 		assert.equal(input.getAttribute("autocomplete"), "off");
+		assert.equal(input.getAttribute("spellcheck"), "false");
 		assert.equal(input.hasAttribute("maxlength"), false);
 		input.dispatchEvent(
 			new view.CompositionEvent("compositionstart", { data: "mingzi" }),
@@ -193,7 +198,11 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 			/1 \/ 2/,
 		);
 		await submit("11111111");
-		await submit("名字甲");
+		input.value = "名字甲";
+		input.dispatchEvent(
+			new view.KeyboardEvent("keydown", { key: "Enter", cancelable: true }),
+		);
+		await flush();
 		assert.equal(
 			root.querySelector<HTMLElement>("[data-private-content]")!.hidden,
 			false,
@@ -220,6 +229,7 @@ test("native text keyboard is confined to this article's second step", async () 
 		"long-night-love-letter",
 		"liking",
 		"love-tree-guide",
+		"an-open-secret-crush",
 	]) {
 		const view = new Window({ url: "https://example.test/" });
 		view.document.body.innerHTML =
@@ -255,11 +265,16 @@ test("native text keyboard is confined to this article's second step", async () 
 		const dispose = mountPrivateArticleReader(root as unknown as HTMLElement);
 		try {
 			await flush();
-			const input = root.querySelector<HTMLInputElement>("input")!;
-			assert.equal(
-				input.type,
-				article === "long-night-love-letter" ? "text" : "password",
-			);
+			const input = root.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+				"input, textarea",
+			)!;
+			if (article === "long-night-love-letter") {
+				assert.equal(input.tagName, "TEXTAREA");
+				assert.equal(input.closest("form"), null);
+			} else {
+				assert.equal(input.type, "password");
+				assert.ok(input.closest("form"));
+			}
 			assert.equal(
 				input.getAttribute("inputmode"),
 				article === "long-night-love-letter" ? "text" : "numeric",
@@ -310,11 +325,11 @@ test("leaving the Chinese second step restores the secure input before a cached 
 	let dispose = mountPrivateArticleReader(root as unknown as HTMLElement);
 	try {
 		await flush();
-		const answer = root.querySelector<HTMLInputElement>(
+		const answer = root.querySelector<HTMLTextAreaElement>(
 			"[data-private-answer]",
 		)!;
 		assert.notEqual(answer, input);
-		assert.equal(answer.type, "text");
+		assert.equal(answer.tagName, "TEXTAREA");
 		answer.value = "测试中";
 		dispose();
 		assert.equal(answer.value, "");
