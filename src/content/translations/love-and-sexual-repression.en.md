@@ -1,7 +1,9 @@
 ---
 translationOf: love-and-sexual-repression.md
-sourceHash: sha256:e9cc682679a2e64851da8bb01d4d9572df5e6af714c041f02b31a2ff3fba1903
+sourceHash: sha256:e79f499bacba35f482c9fc36d249ecf5686d2a12ee300cdf086e755aa8c38e9c
 ---
+
+Script by [@叶小十同学](https://space.bilibili.com/12906551)
 
 This article offers only some preliminary thoughts on a social phenomenon. It does not refer to any particular person, nor does it represent my own circumstances in real life.
 

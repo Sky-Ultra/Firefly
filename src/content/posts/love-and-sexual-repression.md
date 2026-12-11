@@ -3,9 +3,11 @@ title: 你真的“性压抑”吗？为什么有些人爱乱喊“妈妈”？
 titleEn: Are You Really “Sexually Repressed”? Why Do Some People Keep Calling Strangers “Mom”?
 published: 2026-11-09
 description: |-
+  文案出自@叶小十同学
   也许是爱压抑。仅此而已。
   对社会现象的简单思考...
 descriptionEn: |-
+  Script by @叶小十同学
   Perhaps it is a repression of love. Nothing more.
   Some simple reflections on a social phenomenon...
 image: random
@@ -17,6 +19,8 @@ author: Sky
 comment: true
 draft: false
 ---
+
+文案出自[@叶小十同学](https://space.bilibili.com/12906551)
 
 文章只是对社会现象的浅薄思考，并不代指任何人，也不代表我自己的现实情况。
 

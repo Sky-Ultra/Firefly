@@ -2,7 +2,7 @@
 title: 个人网站更新日志
 titleEn: Personal Website Changelog
 published: 2026-09-12T18:00:00+10:00
-updated: 2026-12-10
+updated: 2026-12-11
 description: 记录个人网站的功能更新与优化
 descriptionEn: A record of feature updates and improvements to my personal website.
 image: random
@@ -254,3 +254,7 @@ draft: false
 - 补齐[恋爱纪实](/our-story/)表单、下拉菜单和上传控件的液态玻璃效果。
 - 在[神器库](/tools/)上架[驾照通 · C2 科目一](/DriveLicense/)。
 - 发布[《浅谈我对感情的看法》](/posts/thoughts-on-relationships/)，并放在首页第四个置顶位置。
+
+## 2026.12.11
+
+- 发布[《BewlyCat 的首页和播放器》](/posts/bewlycat-homepage-and-player/)。
