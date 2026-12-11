@@ -14,6 +14,19 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 	view.document.body.innerHTML =
 		'<div data-article="long-night-love-letter" data-password-length="8" data-first-hint="First fixture hint"><div data-private-ui><p data-private-step hidden></p><p data-private-hint-text></p><p data-private-hint-details>Example</p><form data-private-form><input data-private-password type="password" disabled><button data-private-submit disabled></button></form><p data-private-status></p><p data-private-error hidden></p><button data-private-retry hidden></button></div><div data-private-content hidden></div></div>';
 	const root = view.document.body.firstElementChild!;
+	root
+		.querySelector("form")!
+		.insertAdjacentHTML(
+			"beforebegin",
+			'<div data-private-paste-controls hidden><button data-private-paste type="button" disabled></button><p data-private-paste-status hidden></p></div>',
+		);
+	const pasteControls = root.querySelector<HTMLElement>(
+		"[data-private-paste-controls]",
+	)!;
+	const pasteButton = root.querySelector<HTMLButtonElement>(
+		"[data-private-paste]",
+	)!;
+	const pasteStatus = root.querySelector("[data-private-paste-status]")!;
 	const currentInput = () =>
 		root.querySelector<HTMLInputElement | HTMLTextAreaElement>(
 			"input, textarea",
@@ -96,6 +109,7 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 			/1 \/ 2/,
 		);
 		assert.equal(input.type, "password");
+		assert.equal(pasteControls.hidden, true);
 		assert.equal(input.getAttribute("inputmode"), null);
 		assert.match(
 			root.querySelector("[data-private-status]")!.textContent!,
@@ -120,6 +134,8 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 		assert.equal(input.getAttribute("autocomplete"), "off");
 		assert.equal(input.getAttribute("spellcheck"), "false");
 		assert.equal(input.hasAttribute("maxlength"), false);
+		assert.equal(pasteControls.hidden, false);
+		assert.equal(pasteButton.disabled, false);
 		input.dispatchEvent(
 			new view.CompositionEvent("compositionstart", { data: "mingzi" }),
 		);
@@ -188,6 +204,7 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 		assert.equal(input, firstInput);
 		assert.match(input.placeholder, /8/);
 		assert.equal(input.type, "password");
+		assert.equal(pasteControls.hidden, true);
 		assert.equal(input.getAttribute("inputmode"), null);
 		assert.match(
 			root.querySelector("[data-private-hint-text]")!.textContent!,
@@ -198,11 +215,35 @@ test("sequential reader updates the hint and length, clears secrets, shares rema
 			/1 \/ 2/,
 		);
 		await submit("11111111");
-		input.value = "名字甲";
-		input.dispatchEvent(
-			new view.KeyboardEvent("keydown", { key: "Enter", cancelable: true }),
-		);
+		let clipboardText: string | undefined;
+		Object.defineProperty(view.navigator, "clipboard", {
+			value: {
+				readText: async () => {
+					if (clipboardText === undefined) throw new Error("NotAllowedError");
+					return clipboardText;
+				},
+			},
+		});
+		const previousRequestCount = requests.length;
+		input.value = "名字乙";
+		pasteButton.click();
 		await flush();
+		assert.match(pasteStatus.textContent!, /长按上方输入框/);
+		assert.equal(input.value, "名字乙");
+		clipboardText = "\n";
+		pasteButton.click();
+		await flush();
+		assert.match(pasteStatus.textContent!, /剪贴板里没有文字/);
+		assert.equal(input.value, "名字乙");
+		clipboardText = " 名字甲\n";
+		pasteButton.click();
+		await flush();
+		assert.equal(input.value, "名字甲");
+		assert.match(pasteStatus.textContent!, /已粘贴/);
+		assert.notEqual(view.document.activeElement, input);
+		assert.equal(requests.length, previousRequestCount);
+		await submit(input.value);
+		assert.deepEqual(requests.at(-1), { step: 2, password: "名字甲" });
 		assert.equal(
 			root.querySelector<HTMLElement>("[data-private-content]")!.hidden,
 			false,

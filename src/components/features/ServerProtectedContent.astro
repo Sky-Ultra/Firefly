@@ -26,6 +26,12 @@ const example =
    <h2 class="text-lg font-bold text-black/80 dark:text-white/80 m-0" data-i18n-zh="密码保护" data-i18n-en="Password protected">密码保护</h2>
    <p data-private-step hidden class="text-xs font-medium text-(--primary) m-0" aria-live="polite"></p>
    {hint && <div class="flex flex-col items-center gap-1 text-center"><p data-private-hint-text class="text-sm leading-relaxed text-black dark:text-white m-0">密码提示：{hintText}</p>{hintDetails.length>0&&<p data-private-hint-details class="text-xs text-black/30 dark:text-white/30 whitespace-pre-line m-0">{hintDetails.join("\n")}</p>}</div>}
+   {id === "long-night-love-letter" && (
+    <div data-private-paste-controls class="w-full flex flex-col items-end gap-1" hidden>
+     <button data-private-paste type="button" class="btn-regular min-h-11 rounded-lg px-3 text-xs font-medium focus-visible:outline-2 focus-visible:outline-(--primary) disabled:opacity-50" data-i18n-zh="粘贴中文答案" data-i18n-en="Paste Chinese answer" disabled>粘贴中文答案</button>
+     <p data-private-paste-status role="status" class="text-xs leading-relaxed text-black/65 dark:text-white/65 text-right m-0" hidden></p>
+    </div>
+   )}
    <form data-private-form autocomplete="off" class="w-full mt-2 space-y-2">
     <input data-private-password type="password" name={`article-passphrase-${id}`} placeholder={`请输入密码：${passwordLength}位数`} data-i18n-zh={`请输入密码：${passwordLength}位数`} data-i18n-en={`Enter password: ${passwordLength} characters`} data-i18n-attr="placeholder" autocomplete="off" aria-label={`请输入密码：${passwordLength}位数`} aria-describedby={`private-status-${id}`} class="w-full px-3 py-2 rounded-lg text-sm bg-black/5 dark:bg-white/10 border border-black/8 dark:border-white/8 text-black/80 dark:text-white/80 placeholder-black/25 dark:placeholder-white/25 outline-none focus:border-(--primary) transition disabled:opacity-50" disabled />
     <button data-private-submit type="submit" class="w-full py-2 rounded-lg text-sm font-medium bg-(--primary) text-white dark:text-black/70 hover:opacity-85 transition disabled:opacity-50" disabled>连接中…</button>

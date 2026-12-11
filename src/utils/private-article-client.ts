@@ -36,6 +36,15 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		"[data-private-retry]",
 	);
 	const example = root.querySelector<HTMLElement>("[data-private-example]");
+	const pasteControls = root.querySelector<HTMLElement>(
+		"[data-private-paste-controls]",
+	);
+	const pasteButton = pasteControls?.querySelector<HTMLButtonElement>(
+		"[data-private-paste]",
+	);
+	const pasteStatus = pasteControls?.querySelector<HTMLElement>(
+		"[data-private-paste-status]",
+	);
 	if (
 		!uiNode ||
 		!article ||
@@ -56,6 +65,7 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 	let chineseInput: HTMLTextAreaElement | undefined;
 	let composing = false;
 	let imeConfirming = false;
+	let readingClipboard = false;
 	const chineseSecondStep = () =>
 		article === "long-night-love-letter" && state?.step === 2;
 	const submit = submitNode;
@@ -100,6 +110,7 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		answer.dataset.i18nEn = "Enter the answer in Chinese";
 		answer.placeholder = text(answer.dataset.i18nZh, answer.dataset.i18nEn);
 		answer.setAttribute("aria-label", answer.placeholder);
+		answer.addEventListener("input", () => showPasteStatus(), { signal });
 		answer.addEventListener(
 			"compositionstart",
 			() => {
@@ -143,10 +154,73 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		input.value = "";
 		input.remove();
 		if (next === firstInput) form.prepend(next);
-		else form.before(next);
+		else (pasteControls ?? form).before(next);
 		input = next;
 		composing = false;
 		imeConfirming = false;
+	}
+	function showPasteStatus(message = "") {
+		if (!pasteStatus) return;
+		pasteStatus.textContent = message;
+		pasteStatus.hidden = !message;
+	}
+	async function pasteChineseAnswer() {
+		const answer = chineseInput;
+		if (
+			!pasteButton ||
+			!answer ||
+			!chineseSecondStep() ||
+			answer.disabled ||
+			composing ||
+			readingClipboard ||
+			unlocked
+		)
+			return;
+		const initialValue = answer.value;
+		const initialState = state;
+		const canFill = () =>
+			!signal.aborted &&
+			!unlocked &&
+			answer.isConnected &&
+			!answer.disabled &&
+			!composing &&
+			state === initialState &&
+			answer.value === initialValue;
+		readingClipboard = true;
+		pasteButton.disabled = true;
+		showPasteStatus();
+		try {
+			const clipboard = root.ownerDocument.defaultView?.navigator.clipboard;
+			if (!clipboard?.readText) throw new Error("Clipboard read unavailable");
+			const value = (await clipboard.readText()).replace(/[\r\n]/g, "").trim();
+			if (!canFill()) return;
+			if (!value) {
+				showPasteStatus(
+					text(
+						"剪贴板里没有文字，请先复制答案。",
+						"The clipboard is empty. Copy your answer first.",
+					),
+				);
+				return;
+			}
+			answer.value = value;
+			imeConfirming = false;
+			showPasteStatus(
+				text("已粘贴，点「解锁」继续。", "Pasted. Select Unlock to continue."),
+			);
+		} catch {
+			if (canFill())
+				showPasteStatus(
+					text(
+						"请长按上方输入框，选择「粘贴」。",
+						"Press and hold the answer field and choose Paste.",
+					),
+				);
+		} finally {
+			readingClipboard = false;
+			if (!signal.aborted)
+				pasteButton.disabled = !chineseSecondStep() || input.disabled;
+		}
 	}
 	function paint() {
 		if (signal.aborted || unlocked) return;
@@ -192,6 +266,12 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		}
 		input.disabled = busy || !ready || !!state?.locked;
 		submit.disabled = input.disabled;
+		if (pasteControls && pasteButton) {
+			pasteControls.hidden = !nativeChinese;
+			pasteButton.disabled =
+				!nativeChinese || input.disabled || readingClipboard;
+			if (!nativeChinese) showPasteStatus();
+		}
 		submit.textContent = busy
 			? text("验证中…", "Verifying…")
 			: state?.locked
@@ -363,6 +443,7 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		}
 	}
 	if (article === "long-night-love-letter") {
+		pasteButton?.addEventListener("click", pasteChineseAnswer, { signal });
 		submit.addEventListener(
 			"pointerdown",
 			() => {
@@ -383,6 +464,7 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 				? input.value.replace(/[\r\n]/g, "")
 				: input.value;
 			if (!password) return;
+			showPasteStatus();
 			// Content passphrases are not the visitor's saved site-account password.
 			// Reject impossible lengths locally; the backend still counts all real guesses.
 			if (
@@ -518,5 +600,7 @@ export function mountPrivateArticleReader(root: HTMLElement): () => void {
 		clearInterval(interval);
 		input.value = "";
 		replaceInput(firstInput);
+		if (pasteControls) pasteControls.hidden = true;
+		showPasteStatus();
 	};
 }
