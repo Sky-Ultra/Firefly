@@ -19,11 +19,17 @@ export function trafficCounter(previous, now) {
 	times.push(now);
 	return { state: { times }, result: { ok: true } };
 }
-export const ARTICLES = ["liking", "love-tree-guide", "long-night-love-letter"];
+export const ARTICLES = [
+	"liking",
+	"love-tree-guide",
+	"long-night-love-letter",
+	"an-open-secret-crush",
+];
 export const passwordLengths = {
 	liking: 4,
 	"love-tree-guide": 4,
 	"long-night-love-letter": 8,
+	"an-open-secret-crush": 8,
 };
 const encoder = new TextEncoder();
 export async function verifyPassword(password, verifier) {

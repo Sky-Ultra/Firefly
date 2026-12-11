@@ -15,6 +15,7 @@ const example =
 			liking: "0427",
 			"love-tree-guide": "0427",
 			"long-night-love-letter": "20070427",
+			"an-open-secret-crush": "20070427",
 		} as Record<string, string>
 	)[id] || "";
 ---
@@ -50,6 +51,7 @@ const example =
 <style>
 .private-article-reader { display:block; }
 :global(.private-article-reader [hidden]) { display:none!important; }
+:global(.private-article-reader [data-private-answer]) { display:block; resize:none; white-space:nowrap; }
 :global(.private-article-reader [data-private-error][data-kind="info"]) { color:var(--primary); }
 .private-example { border:1px solid color-mix(in srgb,var(--primary) 25%,transparent); padding:.55rem .8rem; border-radius:.7rem; background:var(--btn-regular-bg); color:var(--primary); font-size:.85rem; }
 :global(.private-article-reader .private-toc) { margin-bottom:1.5rem; padding:1rem; border-radius:.75rem; background:var(--btn-regular-bg); color:var(--btn-content); }

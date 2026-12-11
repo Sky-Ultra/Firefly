@@ -83,7 +83,10 @@ async function admin(request, env, publicKey) {
 			return json({ error: "replayed_request" }, 409);
 		const input = JSON.parse(raw);
 		if (input.action === "import") {
-			if (!Array.isArray(input.records) || input.records.length > 3)
+			if (
+				!Array.isArray(input.records) ||
+				input.records.length > ARTICLES.length
+			)
 				return json({ error: "invalid_import" }, 400);
 			const results = [];
 			for (const item of input.records) {
