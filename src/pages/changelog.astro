@@ -1,0 +1,206 @@
+---
+import { Icon } from "astro-icon/components";
+import LocalizedText from "@/components/common/LocalizedText.astro";
+import SidebarDecoration from "@/components/common/SidebarDecoration.astro";
+import ChangelogSky from "@/components/pages/personal/ChangelogSky.astro";
+import { siteConfig } from "@/config";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { buildBoardEntries, changeKinds } from "@/utils/changelog-board";
+import { getSortedPostsList } from "@/utils/content-utils";
+import { getSiteTimeline } from "@/utils/site-timeline";
+import { getPostUrlBySlug, url } from "@/utils/url-utils";
+import "@/styles/changelog-board.css";
+
+// Only the already-public changelog and introductions of public posts belong here.
+const days = (await getSiteTimeline()).filter(
+	(item) => item.kind === "changelog",
+);
+const introductions = new Map(
+	(await getSortedPostsList())
+		.filter(
+			({ data }) =>
+				!data.password &&
+				!data.draft &&
+				!data.serverProtected &&
+				data.description,
+		)
+		.map(({ id, data }) => [
+			getPostUrlBySlug(id),
+			{ zh: data.description, en: data.descriptionEn },
+		]),
+);
+const entries = buildBoardEntries(days, introductions);
+const title = "更新日志";
+const description = "从 2026 年 9 月 12 日起，记录这个网站一点一点的变化。";
+const original = url("/posts/personal-website-changelog/");
+const views = [
+	{
+		id: "timeline",
+		zh: "时间线",
+		en: "Timeline",
+		icon: "material-symbols:format-list-bulleted-rounded",
+	},
+	{
+		id: "graph",
+		zh: "关系图",
+		en: "Graph",
+		icon: "material-symbols:share-outline",
+	},
+];
+---
+
+<MainGridLayout {title} {description}>
+	<changelog-board class="logbook" data-view="graph" data-i18n-skip
+		data-document-title-zh={`${title} - ${siteConfig.title}`}
+		data-document-title-en={`Changelog - ${siteConfig.title}`}>
+		<header class="log-hero card-base sidebar-decorated-card">
+			<SidebarDecoration motif="constellation" />
+			<ChangelogSky />
+			<div class="log-heading">
+				<Icon is:inline name="material-symbols:history-rounded" aria-hidden="true" />
+				<h1><LocalizedText zh={title} en="Changelog" /></h1>
+				<a href={original}><LocalizedText zh="阅读原文" en="Original post" /><Icon is:inline name="material-symbols:arrow-outward-rounded" aria-hidden="true" /></a>
+			</div>
+			<p class="log-intro">
+				<LocalizedText zh="还记得第一天，我们更新了什么吗...？" en="Remember what we added on day one...?" />
+				<br />
+				<button type="button" aria-haspopup="dialog" data-open="2026-09-12-1">
+					<LocalizedText zh="「新增个人网站更新日志」" en="“Added the personal website changelog.”" />
+				</button>
+			</p>
+			<p class="log-dates">
+				<LocalizedText zh="自 2026.09.12 起" en="Since Sep 12, 2026" />
+				<span>·</span>
+				<LocalizedText zh={`有 ${days.length} 天写了日志`} en={`${days.length} days of updates`} />
+				<span>·</span>
+				<LocalizedText zh={`共 ${entries.length} 条`} en={`${entries.length} entries`} />
+			</p>
+		</header>
+		<section class="log-panel card-base sidebar-decorated-card" aria-label="更新记录" data-i18n-zh="更新记录" data-i18n-en="Updates" data-i18n-attr="aria-label">
+			<div class="log-tools" hidden>
+				<div class="log-filters" role="group" aria-label="按类型筛选" data-i18n-zh="按类型筛选" data-i18n-en="Filter by type" data-i18n-attr="aria-label">
+					<button type="button" data-filter="all" aria-pressed="true"><LocalizedText zh="全部" en="All" /></button>
+					{Object.entries(changeKinds).map(([key, copy]) => (
+						<button type="button" data-filter={key} data-kind={key} aria-pressed="false">
+							<span class="log-dot" aria-hidden="true"></span>
+							{key === "major" ? <mark class="theme-highlight"><LocalizedText {...copy} /></mark> : <LocalizedText {...copy} />}
+						</button>
+					))}
+				</div>
+				<div class="log-options">
+					<button type="button" class="log-icon" aria-label="搜索更新" data-i18n-zh="搜索更新" data-i18n-en="Search updates" data-i18n-attr="aria-label" aria-controls="log-query" aria-expanded="false" data-search>
+						<Icon is:inline name="material-symbols:search-rounded" aria-hidden="true" />
+						<LocalizedText zh="搜索更新" en="Search" />
+					</button>
+					<div class="log-switch" role="group" aria-label="切换视图" data-i18n-zh="切换视图" data-i18n-en="Change view" data-i18n-attr="aria-label">
+						{views.map((view) => (
+							<button type="button" data-mode={view.id} aria-pressed={view.id === "graph"}>
+								<Icon is:inline name={view.icon} aria-hidden="true" />
+								<LocalizedText zh={view.zh} en={view.en} />
+							</button>
+						))}
+					</div>
+				</div>
+			</div>
+			<div id="log-query" hidden>
+				<label>
+					<Icon is:inline name="material-symbols:search-rounded" aria-hidden="true" />
+					<span class="sr-only"><LocalizedText zh="搜索更新日志" en="Search the changelog" /></span>
+					<input type="search" autocomplete="off" placeholder="搜索日期、标题或正文…" data-i18n-attr="placeholder" data-i18n-zh="搜索日期、标题或正文…" data-i18n-en="Search dates, titles and text…" />
+				</label>
+				<button type="button" class="log-icon" data-clear aria-label="关闭搜索" data-i18n-zh="关闭搜索" data-i18n-en="Close search" data-i18n-attr="aria-label"><Icon is:inline name="material-symbols:close-rounded" aria-hidden="true" /></button>
+			</div>
+			<div class="log-status" hidden>
+				<span role="status" aria-atomic="true"><b data-count>{entries.length}</b> <LocalizedText zh="条记录" en="results" /></span>
+				<button type="button" data-reset><LocalizedText zh="显示全部" en="Show all" /></button>
+			</div>
+			<div class="log-field">
+				<div class="log-wires" aria-hidden="true">
+					<svg focusable="false">
+						<defs>
+							<marker id="log-flight-head" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto">
+								<path d="M1 2 11 7 1 12 3 7Z" fill="currentColor" />
+							</marker>
+							<marker id="log-flight-end" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto">
+								<path d="M4 2 11 7 4 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+							</marker>
+						</defs>
+						<g class="log-routes"></g>
+					</svg>
+					<div class="log-labels"></div>
+				</div>
+				<ol class="log-list" role="list">
+					{entries.map((entry) => (
+						<li class="log-item" data-id={entry.id} data-kind={entry.kind} id={`update-${entry.id}`}>
+							<time class="log-day" datetime={entry.date}>{entry.date.replaceAll("-", ".")}</time>
+							<span class="log-pin" aria-hidden="true"></span>
+							<button type="button" class="log-card sidebar-decorated-card" data-open={entry.id} aria-haspopup="dialog">
+								<SidebarDecoration motif={entry.motif} />
+								<span class="log-meta">
+									<span class="log-kind"><span aria-hidden="true" class="log-dot"></span>
+										{entry.kind === "major" ? <mark class="theme-highlight"><LocalizedText {...changeKinds.major} /></mark> : <LocalizedText {...changeKinds[entry.kind]} />}
+									</span>
+									<time datetime={entry.date}><span>{entry.date.slice(0,5).replace("-", ".")}</span>{entry.date.slice(5).replace("-", ".")}</time>
+								</span>
+								<strong class="log-title"><LocalizedText {...entry.title} /></strong>
+								{entry.summary && <span class="log-summary"><LocalizedText {...entry.summary} /></span>}
+								<span class="log-foot">
+									<span class="log-topic">
+										<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+											<path d="M4 5v6m0-2c0-3 8 1 8-4" /><circle cx="4" cy="3.5" r="1.6"/><circle cx="4" cy="12.5" r="1.6"/><circle cx="12" cy="3.5" r="1.6"/>
+										</svg>
+										<LocalizedText {...entry.topics[0]} />
+									</span>
+									<span aria-hidden="true" class="log-number"><small>#</small>{String(entry.number).padStart(2, "0")}</span>
+								</span>
+							</button>
+							<template>
+								<div class="log-copy" data-language-only="zh-CN" lang="zh-CN">
+									<div set:html={entry.body.zh} />
+									{entry.note && <p>{entry.note.zh}</p>}
+								</div>
+								<div class="log-copy" data-language-only="en" lang="en" hidden>
+									<div set:html={entry.body.en} />
+									{entry.note && <p>{entry.note.en}</p>}
+								</div>
+								<div class="log-detail-footer">
+									<div class="log-tags">{entry.topics.map((topic) => <LocalizedText {...topic} />)}</div>
+									<a href={entry.original.zh} data-i18n-attr="href" data-i18n-zh={entry.original.zh} data-i18n-en={entry.original.en}>
+										<LocalizedText zh="查看当天日志" en="Read that day’s log" /><span aria-hidden="true">↗</span>
+									</a>
+								</div>
+							</template>
+						</li>
+					))}
+				</ol>
+				<p class="log-empty" hidden><LocalizedText zh="这次没找到，换个词试试...？" en="Nothing here yet. Try a different word?" /></p>
+			</div>
+			<footer class="log-end"><Icon is:inline name="material-symbols:history-rounded" aria-hidden="true" /><a href={original}><LocalizedText zh="个人网站更新日志" en="Personal Website Changelog" /></a></footer>
+		</section>
+		<dialog class="log-dialog" aria-labelledby="log-detail-title">
+			<div class="log-frame">
+				<div class="log-bar">
+					<button type="button" class="log-icon" data-back hidden aria-label="返回上条记录" data-i18n-zh="返回上条记录" data-i18n-en="Back to previous entry" data-i18n-attr="aria-label"><Icon is:inline name="material-symbols:arrow-back-rounded" aria-hidden="true" /></button>
+					<LocalizedText zh="更新详情" en="Update details" />
+					<button type="button" data-locate><Icon is:inline name="material-symbols:my-location-rounded" aria-hidden="true" /><LocalizedText zh="定位到此条" en="Locate entry" /></button>
+					<button type="button" class="log-icon" data-close autofocus aria-label="关闭详情" data-i18n-zh="关闭详情" data-i18n-en="Close details" data-i18n-attr="aria-label"><Icon is:inline name="material-symbols:close-rounded" aria-hidden="true" /></button>
+				</div>
+				<div class="log-scroll">
+					<article class="log-detail">
+						<div class="log-detail-meta"></div>
+						<h2 id="log-detail-title" tabindex="-1"></h2>
+						<div class="log-text"></div>
+					</article>
+					<section class="log-related">
+						<h3><Icon is:inline name="material-symbols:share-outline" aria-hidden="true" /><LocalizedText zh="相关更新" en="Related updates" /></h3>
+						<div class="log-choices"></div>
+					</section>
+				</div>
+			</div>
+		</dialog>
+	</changelog-board>
+	{/* Swup replaces only the layout slot on the first visit from another page. */}
+	<script>
+		import "@/scripts/changelog-board";
+	</script>
+</MainGridLayout>

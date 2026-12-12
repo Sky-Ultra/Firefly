@@ -1,0 +1,265 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { navBarConfig } from "../src/config/navBarConfig";
+import {
+	buildChangelogActivities,
+	parseChangelogSections,
+} from "../src/utils/changelog-activity";
+import { buildBoardEntries } from "../src/utils/changelog-board";
+import {
+	flightCurve,
+	flightOrigins,
+	flightPath,
+	labelPosition,
+	relatedUpdates,
+	sharedTopics,
+} from "../src/utils/changelog-graph";
+
+const source = (file: string) =>
+	readFileSync(new URL(`../src/content/${file}`, import.meta.url), "utf8");
+const chinese = source("posts/personal-website-changelog.md");
+const english = source("translations/personal-website-changelog.en.md");
+const days = await buildChangelogActivities(
+	chinese,
+	english,
+	"/posts/personal-website-changelog/",
+);
+const entries = buildBoardEntries(days);
+const nodes = entries.map((entry) => ({
+	...entry,
+	topics: entry.topics.map((topic) => topic.zh),
+}));
+
+test("the Activity menu adds a single standalone changelog without moving Moments", () => {
+	const feed = navBarConfig.links.find((link) => link.name === "动态");
+	assert.ok(navBarConfig.links.some((link) => link.url === "/moments/"));
+	const links = feed?.children?.filter((link) => link.url === "/changelog/");
+	assert.equal(links?.length, 1);
+	assert.equal(links?.[0].nameEn, "Changelog");
+	assert.equal(links?.[0].name, "更新日志");
+});
+
+test("every public bullet appears in its original order within each day in both languages", () => {
+	assert.deepEqual(
+		parseChangelogSections(english).map(({ date }) => date),
+		parseChangelogSections(chinese).map(({ date }) => date),
+	);
+	assert.equal(entries.length, chinese.match(/^- /gm)?.length);
+	assert.equal(entries.length, english.match(/^- /gm)?.length);
+	assert.equal(new Set(entries.map(({ id }) => id)).size, entries.length);
+	assert.equal(entries[0].date, days.at(-1)?.date);
+	assert.equal(entries.at(-1)?.date, days[0].date);
+	for (const day of days) {
+		const rows = entries.filter((entry) => entry.date === day.date);
+		assert.equal(
+			rows.map(({ body }) => `<li>${body.zh}</li>`).join("\n"),
+			day.html.slice(5, -6),
+		);
+		assert.equal(
+			rows.map(({ body }) => `<li>${body.en}</li>`).join("\n"),
+			day.htmlEn.slice(5, -6),
+		);
+	}
+	const major = entries.filter((entry) => entry.kind === "major");
+	assert.equal(
+		major.length,
+		chinese.match(/<mark class="theme-highlight">重要更新<\/mark>/g)?.length,
+	);
+	for (const item of major)
+		assert.match(
+			item.body.en,
+			/<mark class="theme-highlight">Major update<\/mark>/,
+		);
+	const day = entries.find((entry) => entry.id === "2026-12-12-1");
+	assert.ok(day);
+	assert.match(day.body.zh, /那两只猫/);
+	assert.match(day.body.en, /those two cats/);
+	assert.match(day.original.zh, /#20261212$/);
+	assert.match(day.original.en, /#december-12-2026$/);
+});
+
+test("the interactive changelog links its launch to the first log and back to both originals", () => {
+	const launch = nodes.find(
+		(entry) =>
+			entry.date === "2026-12-12" &&
+			entry.body.zh.includes('href="/changelog/"'),
+	);
+	assert.ok(launch);
+	assert.equal(launch.kind, "major");
+	assert.match(launch.body.en, /href="\/changelog\/"/);
+	assert.equal(
+		launch.original.zh,
+		"/posts/personal-website-changelog/#20261212",
+	);
+	assert.equal(
+		launch.original.en,
+		"/posts/personal-website-changelog/#december-12-2026",
+	);
+	assert.equal(launch.topics[0], "更新日志");
+	assert.equal(relatedUpdates(launch, nodes)[0]?.id, "2026-09-12-1");
+	assert.equal(
+		relatedUpdates(launch, nodes, () => true, "graph")[0]?.id,
+		"2026-09-12-1",
+	);
+});
+
+test("connections share a topic, have no loops or duplicates, and reach earlier milestones", () => {
+	const links = new Map<string, string[]>();
+	for (const entry of nodes) {
+		const related = relatedUpdates(entry, nodes);
+		links.set(
+			entry.id,
+			related.map(({ id }) => id),
+		);
+		assert.ok(related.length <= 5);
+		assert.equal(new Set(related).size, related.length);
+		for (const other of related) {
+			assert.notEqual(entry, other);
+			assert.ok(entry.topics.some((topic) => other.topics.includes(topic)));
+		}
+	}
+	assert.ok(links.get("2026-12-12-1")?.includes("2026-12-01-1"));
+	assert.ok(links.get("2026-11-20-1")?.includes("2026-10-29-3"));
+	const byId = new Map(entries.map((entry) => [entry.id, entry]));
+	assert.ok(byId.get("2026-11-28-1")?.note?.en);
+	assert.ok(byId.get("2026-12-01-5")?.note?.zh);
+});
+
+test("filtering to major Fairytale updates connects both October entries even with five closer matches", () => {
+	const source = nodes.find((node) => node.id === "2026-11-20-1");
+	assert.ok(source);
+	const related = relatedUpdates(
+		source,
+		nodes,
+		(node) =>
+			node.kind === "major" &&
+			node.date <= source.date &&
+			node.topics.includes("童话"),
+	);
+	assert.deepEqual(
+		related.map(({ id }) => id),
+		["2026-10-29-3", "2026-10-29-5"],
+	);
+});
+
+test("future headings are independent of historical titles, nested notes stay together, and unpaired bullets fail clearly", async () => {
+	const [day] = await buildChangelogActivities(
+		"## 2027.1.1\n- 优化了风向标\n  - [站内](/)\n- 新增[链接](javascript:evil)",
+		"## January 1, 2027\n- Improved the windsock\n  - [Home](/)\n- Added a link",
+		"/log/",
+	);
+	const rows = buildBoardEntries([day]);
+	assert.equal(rows.length, 2);
+	assert.match(rows[0].title.zh, /^优化了风向标/);
+	assert.match(rows[0].body.en, /href="\/"/);
+	assert.doesNotMatch(rows[1].body.zh, /javascript:/);
+	assert.throws(
+		() => buildBoardEntries([{ ...day, htmlEn: "<ul><li>Single</li></ul>" }]),
+		/2027-01-01/,
+	);
+});
+
+test("wire labels use only topics shared by both releases, including secondary topics", () => {
+	const message = nodes.find((n) => n.id === "2026-12-12-3");
+	const story = nodes.find((n) => n.id === "2026-12-01-1");
+	const timer = nodes.find((n) => n.id === "2026-12-01-2");
+	assert.ok(message && story && timer);
+	assert.deepEqual(sharedTopics(message, story), [
+		"恋爱纪实",
+		"留言信箱",
+		"评论与留言",
+	]);
+	assert.deepEqual(sharedTopics(timer, story), ["恋爱纪实", "恋爱计时"]);
+	assert.deepEqual(sharedTopics(message, timer), ["恋爱纪实"]);
+	assert.equal(relatedUpdates(story, nodes, () => true, "graph").length, 6);
+	const cover = nodes.find((n) => n.id === "2026-12-12-1");
+	const driving = nodes.find((n) => n.id === "2026-12-12-4");
+	const post = nodes.find((n) => n.id === "2026-12-11-2");
+	assert.ok(cover && driving && post);
+	assert.deepEqual(sharedTopics(cover, driving), ["日夜场景"]);
+	assert.ok(
+		relatedUpdates(cover, nodes, () => true, "graph").includes(driving),
+	);
+	assert.deepEqual(post.topics, ["文章发布"]);
+});
+
+test("parallel flights fan out and do not stack arrowheads on top of one another", () => {
+	const ports = flightOrigins(
+		{ x: 150, y: 150 },
+		Array.from({ length: 6 }, (_, i) => ({ x: 150, y: 350 + i * 200 })),
+	);
+	for (const [i, { origin, side }] of ports.entries()) {
+		assert.equal(side, i % 2 ? -1 : 1);
+		for (const { origin: other } of ports.slice(i + 1))
+			assert.ok(Math.hypot(origin.x - other.x, origin.y - other.y) > 11);
+	}
+});
+
+test("flights travel from older to newer regardless of hover direction and follow a quadratic as they grow", () => {
+	const older = { x: 0, y: 0 };
+	const newer = { x: 200, y: 0 };
+	const outbound = flightCurve(older, newer, false);
+	const inbound = flightCurve(newer, older, true);
+	assert.deepEqual(outbound.from, inbound.from);
+	assert.deepEqual(outbound.to, inbound.to);
+	assert.equal(flightPath(outbound, 0.5), "M0,0 Q50,12 100,12");
+	assert.equal(flightPath(outbound, 1), "M0,0 Q100,24 200,0");
+	assert.equal(flightPath(inbound, 1), "M0,0 Q100,-24 200,0");
+	assert.equal(outbound.duration, 350);
+	const long = flightCurve(older, { x: 0, y: 1050 }, false);
+	assert.equal(long.duration, 750);
+	assert.equal(long.control.x, -56);
+});
+
+test("labels sit on the arc, avoid collisions and remain inside narrow boards", () => {
+	const curve = flightCurve({ x: 60, y: 80 }, { x: 460, y: 80 }, false);
+	const size = { width: 62, height: 24 };
+	const first = labelPosition(curve, size, 520, []);
+	assert.equal(first.x, 260);
+	assert.equal(first.y, 104);
+	const next = labelPosition(curve, size, 520, [first]);
+	assert.ok(Math.abs(first.x - next.x) >= size.width);
+	assert.ok(next.y < first.y && next.y > 80);
+	const vertical = flightCurve({ x: 75, y: 50 }, { x: 75, y: 700 }, false);
+	assert.ok(labelPosition(vertical, { ...size, width: 174 }, 320, []).x >= 87);
+});
+
+test("a long connection keeps its topic on the visible length in either direction", () => {
+	const viewport = { top: 900, bottom: 1500 };
+	for (const newer of [true, false]) {
+		const curve = flightCurve({ x: 100, y: 1000 }, { x: 500, y: 7200 }, newer);
+		const label = labelPosition(
+			curve,
+			{ width: 70, height: 26 },
+			600,
+			[],
+			viewport,
+		);
+		assert.ok(label.y > 1100 && label.y < 1450);
+	}
+});
+
+test("two flights leaving the bottom of the viewport do not pile labels on the same visible sliver", () => {
+	const viewport = { top: 90, bottom: 700 };
+	const a = flightCurve({ x: 120, y: 652 }, { x: 125, y: 805 }, true);
+	const b = flightCurve({ x: 135, y: 652 }, { x: 125, y: 1190 }, true, -1);
+	const heading = { x: 125, y: 654, width: 150, height: 50 };
+	const first = labelPosition(
+		a,
+		{ width: 102, height: 26 },
+		520,
+		[heading],
+		viewport,
+	);
+	const next = labelPosition(
+		b,
+		{ width: 68, height: 26 },
+		520,
+		[heading, { ...first, label: true }],
+		viewport,
+	);
+	assert.ok(
+		Math.abs(first.y - next.y) >= 30 || Math.abs(first.x - next.x) >= 90,
+	);
+});

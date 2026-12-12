@@ -1,0 +1,112 @@
+---
+const trees = [
+	[175, 192, 0.36],
+	[205, 194, 0.55],
+	[221, 193, 0.38],
+	[239, 190, 0.72],
+	[261, 188, 0.52],
+	[279, 187, 0.87],
+	[306, 185, 0.52],
+	[322, 187, 0.43],
+	[365, 188, 0.65],
+	[393, 182, 0.6],
+	[416, 174, 1.04],
+	[439, 175, 0.93],
+	[455, 163, 0.51],
+	[479, 167, 1.3],
+	[502, 165, 0.94],
+	[518, 157, 1.65],
+];
+const stars = [
+	[109, 85, 3],
+	[212, 35, 6],
+	[271, 126, 4],
+	[308, 50, 3],
+	[343, 86, 6],
+	[442, 34, 4],
+	[464, 72, 6],
+];
+---
+<svg class="log-sky" viewBox="0 0 530 200" preserveAspectRatio="xMaxYMax meet" fill="none" aria-hidden="true" focusable="false">
+	<defs>
+		<linearGradient id="log-twilight" x1="0" y1=".8" x2=".7" y2=".1">
+			<stop stop-color="var(--primary)" stop-opacity="0"/>
+			<stop offset=".6" stop-color="var(--primary)" stop-opacity=".14"/>
+			<stop offset="1" stop-color="var(--log-sky)" stop-opacity=".26"/>
+		</linearGradient>
+		<linearGradient id="log-fold" x2=".6" y2="1">
+			<stop stop-color="white" /><stop offset="1" stop-color="var(--primary)" stop-opacity=".76" />
+		</linearGradient>
+		<path id="log-pine" d="M0 0v-13h-15l9-12h-6l8-13h-5l7-12h-4l6-16 6 16H2l7 12H4l8 13H6l9 12H1V0Z" />
+		<path id="log-glint" d="M0-1 Q.1-.1 .86 0 Q.1 .1 0 1 Q-.1 .1-.86 0 Q-.1-.1 0-1Z"/>
+	</defs>
+	<path class="log-wash" fill="url(#log-twilight)" d="M0 0h530v200H0z"/>
+	<g fill="var(--log-sun)">
+		<circle cx="418" cy="118" r="67" opacity=".1" />
+		<circle cx="418" cy="118" r="51" opacity=".17" />
+		<circle cx="418" cy="118" r="37" />
+	</g>
+	<g stroke="white" stroke-width="2" stroke-linecap="round" opacity=".72">
+		<path d="M282 92h48m-60 0h5m25 6h15m144-8h39m-29 6h14m-105 22h60m-17 6h27M164 63h26m-18 5h9"/>
+	</g>
+	<path fill="var(--log-hill)" opacity=".24" d="M75 200q47-20 108-26c58-6 103-46 149-38s75 14 119-15 51-39 79-39v118Z"/>
+	<path fill="var(--primary)" opacity=".22" d="M130 200c79-17 89-48 156-51 66-3 65 20 122 1s89-43 122-47v97Z"/>
+	<path fill="var(--log-hill)" opacity=".38" d="M89 200q91-13 184-38c62-16 62 26 136-4 60-24 82-41 121-40v82Z"/>
+	<g fill="var(--log-forest)" opacity=".62">
+		<path d="M101 200q89-5 144-25c42-15 84 6 138-8s86-30 147-32v65Z"/>
+		{trees.map(([x, y, s]) => <use href="#log-pine" transform={`translate(${x} ${y}) scale(${s})`} />)}
+	</g>
+	<path id="log-flight" d="M42 134C111 132 146 88 195 100s14 54-7 30 23-55 77-47q58 8 111-24" pathLength="1" />
+	<use href="#log-flight" stroke="var(--btn-content)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray=".007 .018" opacity=".62"/>
+	<use class="log-comet" href="#log-flight" stroke="var(--primary)" stroke-width="4" stroke-dasharray=".052 1" stroke-linecap="round" opacity="0" />
+	<g class="log-plane" stroke="var(--btn-content)" stroke-width="1.45" stroke-linejoin="round">
+		<path d="m349 44 72-22-31 57-14-23Z" fill="white"/>
+		<path d="m376 56 45-34-31 57Z" fill="url(#log-fold)"/>
+		<path d="m376 56-1 18 9-6-4-7 41-39Z" fill="var(--primary)"/>
+	</g>
+	{stars.map(([x, y, r], i) => <use class="log-star" href="#log-glint" transform={`translate(${x} ${y}) scale(${r})`} fill={i % 2 ? "var(--log-sun)" : "white"} style={`animation-delay:${275 + i * 82}ms`} />)}
+</svg>
+
+<style>
+	.log-sky {
+		--log-sky: #a49de7;
+		--log-hill: #9695da;
+		--log-forest: #7376b4;
+		--log-sun: #ffe5a7;
+		position: absolute;
+		z-index: -1;
+		inset: 0 0 0 auto;
+		width: min(72%, 34rem);
+		height: 100%;
+		mask-image: linear-gradient(to right, transparent, #000 40%);
+		pointer-events: none;
+	}
+	:global(html.dark) .log-sky {
+		--log-sky: #5454ad;
+		--log-hill: #635788;
+		--log-forest: #353357;
+		--log-sun: #ffde9c;
+	}
+	.log-plane { transition: transform 240ms cubic-bezier(.23, 1, .32, 1); }
+	.log-wash { mask-image: linear-gradient(transparent, #000 22%); }
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		:global(.log-hero:hover) .log-plane { transform: translate(6px,-4px); }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.log-hero.is-visible) .log-star { animation: log-twinkle 600ms cubic-bezier(.23,1,.32,1) both; }
+		:global(.log-hero.is-visible) .log-comet { animation: log-flight 950ms cubic-bezier(.3,.05,.35,1); }
+		@keyframes log-flight {
+			from { stroke-dashoffset: .05; opacity: 0; }
+			40%, 80% { opacity: .92; }
+			to { stroke-dashoffset: -1; opacity: 0; }
+		}
+		@keyframes log-twinkle {
+			from { opacity: .2; }
+			55% { opacity: 1; }
+			to { opacity: .8; }
+		}
+	}
+	@container (max-width: 32rem) {
+		.log-sky { width: 15rem; height: auto; inset: auto 0 0 auto; mask-image: linear-gradient(90deg,transparent 14%,#000 82%); }
+	}
+</style>
