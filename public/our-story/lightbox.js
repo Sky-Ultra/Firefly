@@ -5,7 +5,14 @@ const element = (tag, name) => {
 	return node;
 };
 
-export function openLightbox(host, slides, index, trigger) {
+export function openLightbox(
+	host,
+	slides,
+	initialIndex,
+	trigger,
+	fromPointer = false,
+) {
+	let index = initialIndex;
 	if (!slides[index]) return;
 	const dialog = document.createElement("dialog");
 	dialog.className = "sc-lightbox";
@@ -19,9 +26,84 @@ export function openLightbox(host, slides, index, trigger) {
 	const caption = element("p", "caption");
 	const message = element("span", "message");
 	message.setAttribute("role", "status");
-	let zoom = 1,
-		x = 0,
-		y = 0;
+	let zoom = 1;
+	let x = 0;
+	let y = 0;
+	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+	let slideMotion;
+	let opening;
+	let closing = false;
+	let first = fromPointer;
+	let enteringFrom = 0;
+	const canAnimate = () => !reduced.matches && Boolean(image.animate);
+	const ease = "cubic-bezier(.22, 1, .36, 1)";
+	function thumbnailTransform() {
+		const source = trigger.getBoundingClientRect();
+		const target = image.getBoundingClientRect();
+		if (
+			!source.width ||
+			!target.width ||
+			!target.height ||
+			source.bottom < 0 ||
+			source.top > innerHeight
+		)
+			return;
+		const dx =
+			source.left + source.width / 2 - (target.left + target.width / 2);
+		const dy =
+			source.top + source.height / 2 - (target.top + target.height / 2);
+		const size = Math.min(
+			source.width / target.width,
+			source.height / target.height,
+			1,
+		);
+		return `translate(${dx}px, ${dy}px) scale(${size})`;
+	}
+	function dismiss(pull = false) {
+		if (closing) return;
+		if (!canAnimate()) return dialog.close();
+		closing = true;
+		const target = pull
+			? "translateY(20vh)"
+			: index === initialIndex && zoom === 1
+				? thumbnailTransform()
+				: undefined;
+		if (target) {
+			image.animate(
+				[
+					{ transform: getComputedStyle(image).transform },
+					{ transform: target },
+				],
+				{
+					duration: 180,
+					easing: "cubic-bezier(.36,0,.56,1)",
+					fill: "forwards",
+				},
+			);
+		}
+		const fade = dialog.animate([{ opacity: 1 }, { opacity: 0 }], {
+			duration: 180,
+			easing: "ease-out",
+			fill: "forwards",
+		});
+		fade.onfinish = () => dialog.close();
+	}
+	function resetShade() {
+		dialog.classList.remove("is-pulling");
+		dialog.style.removeProperty("--photo-shade");
+	}
+	function settle(from = getComputedStyle(image).translate, opacity = 1) {
+		slideMotion?.cancel();
+		image.style.translate = "";
+		if (!canAnimate() || from === "none") return;
+		slideMotion = image.animate(
+			[
+				{ translate: from, opacity },
+				{ translate: "0px 0px", opacity: 1 },
+			],
+			{ duration: 240, easing: ease },
+		);
+	}
 	function action(parent, label, glyph, name, run) {
 		const button = element("button", name);
 		button.type = "button";
@@ -34,7 +116,9 @@ export function openLightbox(host, slides, index, trigger) {
 	bar.append(count);
 	const smaller = action(bar, "缩小", "−", "tool", () => magnify(zoom / 1.5));
 	const larger = action(bar, "放大", "＋", "tool", () => magnify(zoom * 1.5));
-	const close = action(bar, "关闭查看器", "×", "tool", () => dialog.close());
+	const close = action(bar, "关闭查看器", "×", "tool", (event) =>
+		event.detail ? dismiss() : dialog.close(),
+	);
 	close.autofocus = true;
 	const prev = action(dialog, "上一张", "‹", "prev", () => show(index - 1));
 	const next = action(dialog, "下一张", "›", "next", () => show(index + 1));
@@ -43,8 +127,8 @@ export function openLightbox(host, slides, index, trigger) {
 	dialog.append(stage, caption);
 	host.append(dialog);
 	const contacts = new Map();
-	let origin,
-		lastTap = 0;
+	let origin;
+	let lastTap = 0;
 	function paint() {
 		const maxX = Math.max(
 			0,
@@ -63,6 +147,7 @@ export function openLightbox(host, slides, index, trigger) {
 		larger.disabled = zoom === 5;
 	}
 	function magnify(value, clientX, clientY) {
+		opening?.cancel();
 		const bounds = stage.getBoundingClientRect();
 		const px = clientX == null ? 0 : clientX - bounds.left - bounds.width / 2;
 		const py = clientY == null ? 0 : clientY - bounds.top - bounds.height / 2;
@@ -72,8 +157,19 @@ export function openLightbox(host, slides, index, trigger) {
 		zoom = target;
 		paint();
 	}
-	function show(wanted) {
-		if (wanted < 0 || wanted >= slides.length) return;
+	function show(wanted, animate = true) {
+		if (closing) return;
+		resetShade();
+		if (wanted < 0 || wanted >= slides.length) {
+			settle();
+			return;
+		}
+		enteringFrom = animate ? Math.sign(wanted - index) * 32 : 0;
+		if (wanted !== index) first = false;
+		lastTap = 0;
+		opening?.cancel();
+		slideMotion?.cancel();
+		image.style.translate = "";
 		index = wanted;
 		const slide = slides[index];
 		zoom = 1;
@@ -89,8 +185,23 @@ export function openLightbox(host, slides, index, trigger) {
 		image.src = slide.src;
 	}
 	image.addEventListener("load", () => {
+		if (!dialog.open || closing) return;
 		message.textContent = "";
 		paint();
+		if (first && canAnimate() && !contacts.size) {
+			const origin = thumbnailTransform();
+			if (origin)
+				opening = image.animate(
+					[
+						{ transform: origin, opacity: 0.4 },
+						{ transform: image.style.transform, opacity: 1 },
+					],
+					{ duration: 280, easing: ease },
+				);
+		}
+		first = false;
+		if (enteringFrom) settle(enteringFrom + "px 0px", 0.35);
+		enteringFrom = 0;
 	});
 	image.addEventListener("error", () => {
 		message.textContent = "未能载入这张照片。";
@@ -113,8 +224,18 @@ export function openLightbox(host, slides, index, trigger) {
 	}
 	function anchor(multi) {
 		const [p] = contacts.values();
+		const shift = getComputedStyle(image).translate.split(" ");
+		slideMotion?.cancel();
+		const offsetX = multi ? 0 : Number.parseFloat(shift[0]) || 0;
+		const offsetY = multi ? 0 : Number.parseFloat(shift[1]) || 0;
+		image.style.translate = offsetX + "px " + offsetY + "px";
 		origin = {
 			...p,
+			offsetX,
+			offsetY,
+			sampleX: p.x,
+			sampleTime: performance.now(),
+			speed: 0,
 			panX: x,
 			panY: y,
 			zoom,
@@ -123,7 +244,9 @@ export function openLightbox(host, slides, index, trigger) {
 		};
 	}
 	stage.addEventListener("pointerdown", (event) => {
-		if (event.button !== 0 || contacts.size === 2) return;
+		if (closing || event.button !== 0 || contacts.size === 2) return;
+		opening?.cancel();
+		resetShade();
 		stage.setPointerCapture(event.pointerId);
 		contacts.set(event.pointerId, { x: event.clientX, y: event.clientY });
 		anchor(contacts.size > 1);
@@ -143,6 +266,28 @@ export function openLightbox(host, slides, index, trigger) {
 			x = origin.panX + event.clientX - origin.x;
 			y = origin.panY + event.clientY - origin.y;
 			paint();
+		} else if (!origin.multi) {
+			const dx = event.clientX - origin.x;
+			const dy = event.clientY - origin.y;
+			const now = performance.now();
+			if (now - origin.sampleTime >= 12) {
+				origin.speed =
+					(event.clientX - origin.sampleX) / (now - origin.sampleTime);
+				origin.sampleTime = now;
+				origin.sampleX = event.clientX;
+			}
+			if (reduced.matches) return;
+			const horizontal = Math.abs(dx) > Math.abs(dy);
+			const edge = dx > 0 ? index === 0 : index === slides.length - 1;
+			const offset = horizontal ? dx / (edge ? 4 : 1) : 0;
+			const pull = horizontal ? 0 : dy > 0 ? dy : dy / 4;
+			dialog.classList.toggle("is-pulling", pull > 0);
+			dialog.style.setProperty(
+				"--photo-shade",
+				String(1 - clamp(pull / 310, 0, 0.68)),
+			);
+			image.style.translate =
+				offset + origin.offsetX + "px " + (pull + origin.offsetY) + "px";
 		}
 	});
 	function finish(event) {
@@ -151,16 +296,29 @@ export function openLightbox(host, slides, index, trigger) {
 			anchor(true);
 			return;
 		}
-		if (event.type === "pointercancel" || origin.multi) return;
-		const dx = event.clientX - origin.x,
-			dy = event.clientY - origin.y;
-		if (zoom === 1 && Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+		if (event.type === "pointercancel" || origin.multi) {
+			resetShade();
+			settle();
+			return;
+		}
+		const dx = event.clientX - origin.x;
+		const dy = event.clientY - origin.y;
+		const speed = performance.now() - origin.sampleTime < 90 ? origin.speed : 0;
+		const flick = Math.abs(dx) > 16 && speed * Math.sign(dx) > 0.5;
+		if (
+			zoom === 1 &&
+			(Math.abs(dx) > 42 || flick) &&
+			Math.abs(dx) > Math.abs(dy) * 1.3
+		) {
 			show(index + (dx < 0 ? 1 : -1));
 		} else if (zoom === 1 && dy > 100 && dy > Math.abs(dx) * 1.3) {
-			dialog.close();
-		} else if (Math.hypot(dx, dy) < 8) {
+			dismiss(true);
+		} else {
+			resetShade();
+			settle();
+			if (Math.hypot(dx, dy) >= 8) return;
 			if (origin.background) {
-				dialog.close();
+				dismiss();
 				return;
 			}
 			const now = performance.now();
@@ -175,10 +333,10 @@ export function openLightbox(host, slides, index, trigger) {
 	dialog.addEventListener("keydown", (event) => {
 		switch (event.key) {
 			case "ArrowLeft":
-				show(index - 1);
+				show(index - 1, false);
 				break;
 			case "ArrowRight":
-				show(index + 1);
+				show(index + 1, false);
 				break;
 			case "+":
 			case "=":

@@ -5,14 +5,13 @@
     --pink-dark: var(--accent);
     --pink-soft: var(--wash);
     --line: var(--edge);
-    --nav-bg: var(--glass);
-    --hero-bg: #fbf7fb;
+    --nav-bg: var(--surface);
     --shadow-sm: var(--shadow);
 }
-:scope[data-theme="dark"] { --hero-bg: #1c1921 }
+
 .site-nav button { background: transparent; border: 0 }
 .site-nav { font-family: inherit }
-:scope.has-js body { padding-top: calc(64px + env(safe-area-inset-top, 0px)) }
+:scope.has-js body { padding-top: var(--nav-height) }
 body .story-skip { z-index: 24 }
 
 .site-nav {
@@ -22,17 +21,17 @@ body .story-skip { z-index: 24 }
     pointer-events: none;
 }
 
-/* Separate glass surfaces and staggered entrance as on www.jerrynis.com. */
+
 .nav-inner {
     position: relative;
     display: grid;
     grid-template: "brand links actions" / 1fr auto 1fr;
     align-items: center;
     gap: 12px;
-    width: min(1140px, calc(100% - 32px));
-    min-height: 50px;
+    width: min(1220px, calc(100% - 52px));
+    min-height: 48px;
     margin: 0 auto;
-    translate: 0 12px;
+    translate: 0 18px;
     transition: translate .32s var(--motion-ease);
 }
 
@@ -89,29 +88,18 @@ body .story-skip { z-index: 24 }
 }
 
 .nav-brand { grid-area: brand; justify-self: start }
-.site-nav .logo { padding: 3px 13px 3px 3px; border-radius: 999px; white-space: nowrap }
-
-.logo {
+.site-nav .logo {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-family: Georgia, serif;
-    font-weight: 700;
-    font-style: italic;
+    height: 40px;
+    gap: 8px;
+    padding: 4px 14px 0 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font: 28px/1 "Story Script", var(--serif);
+    -webkit-text-stroke: .45px;
 }
-
-.logo > span {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #ef9cac, #cf718c);
-    color: #fff;
-    font: 700 12px Arial;
-    letter-spacing: -1px;
-    box-shadow: 0 8px 20px rgba(187, 82, 110, .22);
-}
+.site-nav .logo svg { margin-top: -4px; color: var(--accent); width: 31px; height: 28px }
 
 .site-nav nav {
     grid-area: links;
@@ -126,13 +114,13 @@ body .story-skip { z-index: 24 }
     display: flex;
     align-items: center;
     gap: 6px;
-    min-height: 42px;
-    padding: 0 12px;
+    min-height: 40px;
+    padding: 0 11px;
     border-radius: 999px;
     white-space: nowrap;
     font-size: 13px;
     color: var(--ink);
-    transition: color .16s, background-color .16s, padding-inline .36s var(--motion-ease), scale .22s var(--motion-ease);
+    transition: color .16s, background-color .16s, scale .22s var(--motion-ease);
 }
 
 .site-nav nav a svg { font-size: 15px; color: var(--muted); transition: transform .24s var(--motion-ease), color .16s }
@@ -158,7 +146,7 @@ body .story-skip { z-index: 24 }
     transition: translate .32s var(--motion-ease), width .26s var(--motion-ease), opacity .16s;
 }
 
-.nav-actions { grid-area: actions; justify-self: end; display: flex; align-items: center; gap: 4px }
+.nav-actions { grid-area: actions; justify-self: end; display: flex; align-items: center; gap: 8px }
 
 .theme-toggle,
 .admin-link,
@@ -167,7 +155,7 @@ body .story-skip { z-index: 24 }
     align-items: center;
     justify-content: center;
     gap: 7px;
-    min-height: 42px;
+    min-height: 40px;
     padding: 0 11px;
     border-radius: 999px;
     color: var(--ink);
@@ -176,7 +164,7 @@ body .story-skip { z-index: 24 }
     transition: color .16s, background-color .16s, scale .22s var(--motion-ease);
 }
 
-.theme-toggle { position: relative; width: 42px; padding: 0 }
+.theme-toggle { position: relative; width: 40px; padding: 0 }
 .theme-toggle svg, .admin-link svg { font-size: 17px }
 .nav-menu-toggle { display: none; width: 44px; padding: 0 }
 
@@ -215,42 +203,25 @@ body .story-skip { z-index: 24 }
     .nav-actions > :hover, .nav-menu-toggle:hover { background: var(--pink-soft); color: var(--pink-dark) }
 }
 @media (min-width: 991px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .site-nav nav a:is(:hover, :focus-visible) { padding-inline: 17px }
+
     .site-nav nav a:is(:hover, :focus-visible) svg { transform: translateY(-1px) rotate(-5deg) }
 }
 
-@media (min-width: 821px) and (prefers-reduced-motion: no-preference) {
-    :scope.nav-arrival #story-navigation { --arrival-delay: 120ms }
-    :scope.nav-arrival .nav-actions { --arrival-delay: 240ms }
-    :scope.nav-arrival .nav-glass::before {
-        animation: nav-unfold 680ms var(--arrival-delay, 0ms) cubic-bezier(.3,.85,.3,1) backwards;
-    }
-    :scope.nav-arrival .nav-glass > :not(.nav-highlight) {
-        animation: nav-content-in 260ms calc(var(--arrival-delay, 0ms) + 360ms) ease-out backwards;
-    }
-    :scope.nav-arrival .has-highlight .nav-highlight { animation: nav-tint-in 220ms 480ms backwards }
-    :scope.nav-arrival .nav-glass:focus-within::before, :scope.nav-arrival .nav-glass:focus-within > * { animation: none }
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+    :scope.nav-arrival .nav-inner { animation: nav-content-in 310ms var(--motion-ease) backwards }
 }
-@keyframes nav-unfold {
-    from { inset: 36% calc(50% - 7px); translate: 0 -40px; opacity: 0 }
-    24% { opacity: 1 }
-    48% { inset: 6% 28%; translate: 0 1px }
-    to { inset: 0; translate: 0; opacity: 1 }
-}
-@keyframes nav-content-in {
-    from { opacity: 0; transform: translateY(-3px) }
-    to { opacity: 1; transform: translateY(0) }
-}
-@keyframes nav-tint-in { from { opacity: 0 } }
+@keyframes nav-content-in { from { opacity: 0; transform: translateY(-6px) } }
 
-@media (max-width: 990px) {
+@media (max-width: 1110px) {
     .site-nav nav a { padding-inline: 9px }
+    .site-nav nav a svg { display: none }
+    .nav-inner { width: calc(100% - 32px) }
 }
 
-@media (max-width: 820px) {
-    .nav-inner { grid-template: "brand actions" / 1fr auto; gap: 4px; width: calc(100% - 24px) }
+@media (max-width: 960px) {
+    .nav-inner { grid-template: "brand actions" / 1fr auto; gap: 4px; width: calc(100% - 24px); translate:0 12px }
     :scope.has-js .nav-menu-toggle { display: flex }
-    .admin-link { width: 42px; padding: 0 }
+    .admin-link { width: 40px; padding: 0 }
     .admin-link span, .nav-highlight { display: none }
     .site-nav nav {
         position: absolute;
@@ -265,6 +236,8 @@ body .story-skip { z-index: 24 }
         padding: 8px;
         border-radius: 24px;
     }
+    .site-nav nav a svg { display:block }
+    .site-nav nav a:first-of-type { grid-column:1 / -1 }
     .site-nav #story-navigation::before { background-color: color-mix(in srgb, var(--surface) 72%, transparent) }
     .site-nav nav a { min-height: 44px; padding-inline: 10px }
     :scope.has-js .site-nav nav {
@@ -282,9 +255,9 @@ body .story-skip { z-index: 24 }
     :scope:not(.has-js) .site-nav nav { position: static; width: 100% }
 }
 
-@media (max-width: 340px) {
-    .site-nav .logo { gap: 6px; font-size: 14px }
-    .site-nav .logo > span { width: 32px; height: 32px }
+@media (max-width: 370px) {
+    .site-nav .logo { gap: 4px; padding-inline:5px; font-size:22px }
+    .site-nav .logo svg { width:22px; height:22px }
     .nav-actions { gap: 0 }
 }
 
@@ -317,204 +290,33 @@ body .story-skip { z-index: 24 }
     --motion-quick: 180ms;
 }
 
-body.story-background { isolation: isolate }
-
-.story-ambience {
-    --ambient-rose: rgba(238, 151, 174, .40);
-    --ambient-mauve: rgba(202, 161, 191, .28);
-    --ambient-peach: rgba(248, 197, 179, .28);
-    --ambient-spark: #b3809d;
-    --ambient-star: #bd7696;
-    --ambient-orbit: rgba(190, 125, 149, .24);
-    --ambient-trail: #ce738f;
-    --ambient-glint: #fff7e8;
-    --comet-cycle: 8.8s;
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    background: var(--hero-bg);
-}
-
-:scope[data-theme="dark"] .story-ambience {
-    --ambient-rose: rgba(171, 82, 121, .31);
-    --ambient-mauve: rgba(143, 95, 153, .30);
-    --ambient-peach: rgba(152, 85, 100, .25);
-    --ambient-spark: #bd9bde;
-    --ambient-star: #e3afce;
-    --ambient-orbit: rgba(218, 158, 213, .26);
-    --ambient-trail: #f3b8d8;
-}
-
-.story-ambience > div { position: absolute; inset: 0 }
-.admin .story-ambience > div { opacity: .58 }
-
-.story-ambience-track::before,
-.story-ambience-track::after {
-    position: absolute;
-    inset: -12%;
-    content: "";
-}
-
-.story-ambience-track::before {
-    --glow-x: 9%;
-    --glow-y: -4%;
-    background:
-        radial-gradient(ellipse at 21% 56%, var(--ambient-rose), transparent 42%),
-        radial-gradient(ellipse at 82% 22%, var(--ambient-mauve), transparent 39%);
-}
-
-.story-ambience-track::after {
-    --glow-x: -7%;
-    --glow-y: 6%;
-    background: radial-gradient(ellipse at 75% 78%, var(--ambient-peach), transparent 44%);
-}
-
-.story-ambience-orbits::before,
-.story-ambience-orbits::after {
-    position: absolute;
-    width: clamp(310px, 60vw, 880px);
-    aspect-ratio: 2.2;
-    border: 1px solid transparent;
-    border-block-color: var(--ambient-orbit) transparent;
-    border-radius: 50%;
-    rotate: var(--orbit-angle);
-    content: "";
-}
-
-.story-ambience-orbits::before { top: 61%; left: -21%; --orbit-angle: -28deg; --orbit-drift: 10px }
-.story-ambience-orbits::after { top: 16%; right: -24%; --orbit-angle: 24deg; --orbit-drift: -18px }
-
-.story-ambience .ambience-mark {
-    position: absolute;
-    z-index: 1;
-    top: var(--mark-top);
-    left: var(--mark-left);
-    color: var(--pink);
-    font-size: var(--mark-size);
-    opacity: var(--mark-opacity, .42);
-    stroke-width: 1.2;
-    rotate: var(--mark-angle, 0deg);
-}
-
-.ambience-heart-left { --mark-top: 29%; --mark-left: 8%; --mark-size: clamp(24px, 3.4vw, 48px); --mark-angle: -19deg; --mark-delay: -3s }
-.ambience-heart-right { --mark-top: 67%; --mark-left: 88%; --mark-size: clamp(22px, 2.8vw, 37px); --mark-angle: 22deg; --mark-delay: -12s }
-.ambience-heart-low { --mark-top: 86%; --mark-left: 24%; --mark-size: 18px; --mark-angle: -12deg; --mark-delay: -6s }
-.ambience-spark-high { --mark-top: 19%; --mark-left: 84%; --mark-size: clamp(17px, 2.1vw, 29px); --mark-delay: -9s }
-.ambience-spark-low { --mark-top: 74%; --mark-left: 12%; --mark-size: 19px; --mark-delay: -15s }
-.story-ambience :is(.ambience-spark-high, .ambience-spark-low) { color: var(--ambient-spark) }
-
-.story-ambience .ambience-heart-petal { fill: currentColor; --mark-size: 10px; --mark-opacity: .52 }
-.ambience-petal-left { --mark-top: 53%; --mark-left: 7%; --mark-angle: -26deg; --mark-delay: -3s; --petal-wind: 18px; --petal-time: 7.8s }
-.ambience-petal-top { --mark-top: 25%; --mark-left: 30%; --mark-angle: 19deg; --mark-delay: -7s; --petal-wind: -24px; --petal-time: 9.3s }
-.ambience-petal-right { --mark-top: 83%; --mark-left: 88%; --mark-angle: -14deg; --mark-delay: -1.2s; --petal-wind: -16px; --petal-time: 6.9s }
-
-.ambience-star {
-    position: absolute;
-    top: var(--star-y);
-    left: var(--star-x);
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--ambient-star);
-    box-shadow: 0 0 7px color-mix(in srgb, var(--ambient-star) 50%, transparent);
-    opacity: .44;
-}
-
-.ambience-star-cross { width: 11px; height: 11px; background: none; box-shadow: none }
-.ambience-star-cross::before,
-.ambience-star-cross::after {
-    content: "";
-    position: absolute;
-    inset: 45% 0;
-    border-radius: 50%;
-    background: var(--ambient-star);
-}
-.ambience-star-cross::after { rotate: 90deg }
-
-.ambience-comet {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--ambient-glint);
-    box-shadow: 0 0 0 1px var(--ambient-trail), 0 0 7px 1px var(--ambient-glint);
-    opacity: 0;
-}
-.ambience-comet::before {
-    content: "";
-    position: absolute;
-    right: 50%;
-    top: 1px;
-    width: var(--comet-tail);
-    height: 2px;
-    border-radius: 100% 0 0 100%;
-    background: linear-gradient(90deg, transparent, var(--ambient-trail) 76%, var(--ambient-glint));
-    transform-origin: right center;
-}
-.ambience-comet-high { top: 18%; left: 91%; --comet-angle: 150deg; --comet-distance: clamp(96px, 17vw, 245px); --comet-tail: clamp(36px, 5vw, 76px); --comet-delay: -.5s }
-.ambience-comet-west { top: 24%; left: 23%; --comet-angle: 141deg; --comet-distance: clamp(76px, 12vw, 160px); --comet-tail: clamp(25px, 3vw, 46px); --comet-delay: -6.4s }
-.ambience-comet-east { top: 58%; left: 96%; --comet-angle: 146deg; --comet-distance: clamp(84px, 14vw, 202px); --comet-tail: clamp(30px, 4vw, 61px); --comet-delay: -4.5s }
-.ambience-comet-low { top: 78%; left: 26%; --comet-angle: 157deg; --comet-distance: clamp(80px, 15vw, 218px); --comet-tail: clamp(28px, 4.5vw, 64px); --comet-delay: -2.2s }
-
-@media (max-width: 600px) {
-    .story-ambience .ambience-mark { --mark-opacity: .30 }
-    .ambience-heart-left { --mark-left: 4% }
-    .ambience-heart-right { --mark-left: 86% }
-    .story-ambience-orbits::before { left: -46% }
-    .story-ambience-orbits::after { right: -44% }
-    .ambience-comet-high { left: 95% }
-    .ambience-comet-west { top: 32% }
-    .ambience-heart-low, .ambience-spark-low, .ambience-petal-top, .ambience-star-extra { display: none }
-}
 
 @media (prefers-reduced-motion: no-preference) {
-    .story-ambience { --ambience-offset: calc(-1 * clamp(28px, 8vh, 64px) * var(--ambience-scroll, 0)) }
-    .story-ambience-track { translate: 0 var(--ambience-offset) }
-    .story-ambience-orbits { translate: 0 calc(var(--ambience-offset) * .55) }
-    .story-ambience-sky { translate: 0 calc(var(--ambience-offset) * 1.4) }
-
-    .story-ambience-track::before { animation: story-glow 16s ease-in-out -6s infinite alternate }
-    .story-ambience-track::after { animation: story-glow 21s ease-in-out -13s infinite alternate }
-    .story-ambience-orbits::before { animation: story-orbit-drift 25s ease-in-out infinite alternate }
-    .story-ambience-orbits::after { animation: story-orbit-drift 29s ease-in-out -13s infinite alternate }
-    .story-ambience .ambience-mark { animation: story-heart-drift 9.5s ease-in-out var(--mark-delay, 0s) infinite }
-    .story-ambience .ambience-heart-petal { animation: story-petal-rise var(--petal-time) linear var(--mark-delay) infinite }
-    .ambience-star { animation: story-star-twinkle 5.3s ease-in-out var(--star-delay, 0s) infinite }
-    .ambience-star-cross { animation-duration: 6.7s }
-    .ambience-comet { animation: story-comet var(--comet-cycle) linear var(--comet-delay) infinite }
-    .ambience-comet::before { animation: story-comet-tail var(--comet-cycle) ease-out var(--comet-delay) infinite }
-
-    :where(button, input[type="submit"], .btn, .site-nav a, .story-feature, .story-recent a, .sc-card, .story-admin-grid a) {
-        transition: scale var(--motion-quick) var(--motion-ease);
+    .story-ripples path { animation: sea-glint 6.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center }
+    :scope[data-theme=dark] .story-beacon { animation: lighthouse 8.6s ease-in-out infinite }
+    :is(.story-ambience.is-still, body:not([data-view=home],[data-view=login])) .story-light :is(path,.story-beacon) { animation-play-state:paused }
+    .story-sky-heart.is-drawing { animation: sky-heart 1.68s ease-out both }
+    .story-sky-heart.is-drawing path { stroke-dasharray:1; animation: story-ink .46s .08s var(--motion-ease) backwards }
+    .story-sky-heart.is-drawing path+path { animation-duration:.21s; animation-delay:.37s }
+    .story-hero h1 path { stroke-dasharray: 1; animation: story-ink 780ms .12s var(--motion-ease) backwards }
+    .story-heart-button svg { animation: story-beat 3.8s 1.5s ease-out infinite }
+    .story-heart-button:active svg { animation:none; transform:scale(.9) }
+    .story-cover > :is(h1, .story-subtitle, .story-couple), .story-letter, .story-chapter,
+    .story-admin-heading, .story-form-card, .sc-detail, .sc-editor, .ps-wish-detail {
+        animation: story-rise 280ms var(--motion-ease) var(--entry-delay,0ms) backwards;
     }
-
-    :is(button, input[type="submit"], .btn, .site-nav a, .story-feature, .story-recent a, .sc-card, .story-admin-grid a):not(:disabled, [aria-disabled="true"], .story-heart-button, [data-story-glass-ready]):active {
-        scale: var(--press-scale, .96);
-        transition-duration: 75ms;
-    }
-
-    :is(.story-feature, .story-recent a, .sc-card) { --press-scale: .985 }
-
-    :is(.story-kicker, .story-hero h1, .story-subtitle, .story-couple, .story-letter, .story-workspace h1, .story-admin-home h1) {
-        animation: story-rise 480ms var(--motion-ease) var(--entry-delay, 0ms) backwards;
-    }
-    .story-hero h1 { --entry-delay: 45ms }
-    .story-subtitle { --entry-delay: 75ms }
-    .story-couple { --entry-delay: 110ms }
-    .story-letter { --entry-delay: 150ms }
-    .motion-in-view:not(:focus-within) {
-        animation: story-rise 420ms var(--motion-ease) var(--reveal-stagger, 0ms) backwards;
-    }
-
+    .story-subtitle { --entry-delay: 35ms }
+    .story-couple { --entry-delay: 70ms }
+    .story-letter { --entry-delay: 105ms }
+    .motion-in-view:not(:focus-within) { animation: story-rise 260ms var(--motion-ease) var(--reveal-stagger, 0ms) backwards }
     .to-top:not([hidden]) { animation: story-rise 200ms var(--motion-ease) backwards }
-
-
-.story-heart-wrap [data-story-combo] {
-	position:absolute;left:50%;bottom:100%;translate:-50% -5px;
-	color:var(--accent);font-size:10px;white-space:nowrap;pointer-events:none;
-}
+    :is(.story-feature, .story-recent a, .story-admin-grid a, .sc-photo-open img, .story-avatar) {
+        transition: transform .28s var(--motion-ease), box-shadow .28s, border-color .28s;
+    }
+    :is(.story-illustration, .story-card-arrow, .story-admin-icon) { transition: transform .44s var(--story-glass-slide), color .2s }
+    :is(.story-feature,.story-recent li>a,.story-admin-grid a):active { transform:scale(.986); transition-duration:80ms }
+    :is(button, .site-nav a):not(:disabled, [aria-disabled="true"], [data-story-glass-ready]):active { scale:.96; transition-duration:75ms }
+    :is(.story-glass-choice, details > summary) { transition: color .17s, background-color .17s }
 .heart-celebration { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none }
 .celebration-particle {
     position: absolute;
@@ -565,57 +367,36 @@ body.story-background { isolation: isolate }
 
 }
 
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-    .story-feature-icon { transition: translate 230ms var(--motion-ease), rotate 230ms var(--motion-ease) }
-    .story-feature:hover .story-feature-icon { translate: 0 -2px; rotate: -6deg }
-    :scope.has-js :is(.story-recent a, .sc-card, .ps-card) [data-cover] img { transition: scale 400ms var(--motion-ease), opacity .32s ease }
-    :is(.story-recent a, .sc-card, .ps-card):hover [data-cover] img { scale: 1.035 }
-}
 
-@keyframes story-page-out { to { opacity: 0 } }
-@keyframes story-page-in { from { opacity: .4; translate: 0 5px } }
-@keyframes story-rise { from { opacity: .3; translate: 0 13px } to { opacity: 1; translate: 0 } }
-@keyframes story-glow {
-    from { transform: translate3d(0, 0, 0) scale(.97); opacity: .82 }
-    to { transform: translate3d(var(--glow-x), var(--glow-y), 0) scale(1.09); opacity: 1 }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+    :is(.story-feature,.story-recent li > a,.story-admin-grid a):is(:hover,:focus-visible) {
+        transform:translateY(-3px);
+        box-shadow:var(--story-glass-sheen), 0 12px 24px color-mix(in srgb,var(--accent) 10%,transparent);
+    }
+    .story-feature:is(:hover,:focus-visible) .story-illustration { transform:translateY(-3px) rotate(-5deg) scale(1.05) }
+    .story-feature:nth-child(even):is(:hover,:focus-visible) .story-illustration { transform:translateY(-3px) rotate(4deg) scale(1.05) }
+    .story-feature:is(:hover,:focus-visible) .story-card-arrow { transform:translateX(3px); color:var(--accent) }
+    .story-admin-grid a:hover .story-admin-icon { transform:rotate(-6deg) scale(1.05) }
+    .story-person:hover .story-avatar { transform:translateY(-3px) }
+    .sc-photo-open:hover img { transform:scale(1.025) }
 }
-
-@keyframes story-heart-drift {
-    50% { translate: 12px -30px; rotate: calc(var(--mark-angle, 0deg) + 12deg); opacity: calc(var(--mark-opacity, .42) + .14) }
+@keyframes story-rise { from { opacity:.3; transform:translateY(9px) } }
+@keyframes story-ink { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@keyframes story-beat { 0%,18%,100% { transform:scale(1) } 6% { transform:scale(1.12) } 10% { transform:scale(1) } 13% { transform:scale(1.065) } }
+@keyframes sea-glint {
+    0%,42%,72%,100% { opacity:0; transform:translateX(-2px) scaleX(.6) }
+    56% { opacity:.92; transform:translateX(1px) scaleX(1.4) }
+    71% { opacity:0; transform:translateX(4px) scaleX(.8) }
 }
-
-@keyframes story-petal-rise {
-    0% { translate: 0 12px; opacity: 0 }
-    18% { opacity: var(--mark-opacity) }
-    43% { translate: var(--petal-wind) -27px; rotate: calc(var(--mark-angle) + 22deg) }
-    72% { opacity: var(--mark-opacity) }
-    100% { translate: 3px -82px; rotate: calc(var(--mark-angle) - 8deg); opacity: 0 }
+@keyframes lighthouse { 0%,42%,65%,100% { opacity:0 } 52% { opacity:1 } 57% { opacity:.68 } }
+@keyframes sky-heart {
+    0% { opacity:0; transform:translateY(6px) }
+    16%,66% { opacity:1 }
+    48% { transform:translateY(0) }
+    100% { opacity:0; transform:translateY(-10px) }
 }
-
-@keyframes story-orbit-drift {
-    to { translate: var(--orbit-drift) -21px; rotate: calc(var(--orbit-angle) + 5deg); opacity: .55 }
+@media (prefers-reduced-motion:reduce) {
+    .site-nav, .site-nav *, .nav-glass::before, .nav-menu-toggle span::after { transition:none }
+    .nav-brand::after,.story-light { display:none }
 }
-
-@keyframes story-star-twinkle {
-    0%, 35%, 100% { opacity: .35; scale: .85 }
-    53% { opacity: .92; scale: 1.25 }
-    72% { opacity: .43; scale: 1 }
-}
-
-@keyframes story-comet {
-    0% { opacity: 0; transform: rotate(var(--comet-angle)) translateX(0) }
-    4%, 14% { opacity: .92 }
-    22%, 100% { opacity: 0; transform: rotate(var(--comet-angle)) translateX(var(--comet-distance)) }
-}
-@keyframes story-comet-tail {
-    0% { transform: scaleX(.1) }
-    9%, 14% { transform: scaleX(1) }
-    22%, 100% { transform: scaleX(.24) }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .site-nav, .site-nav *, .nav-glass::before, .nav-menu-toggle span::after { transition: none }
-    .nav-brand::after { display: none }
-}
-
 }

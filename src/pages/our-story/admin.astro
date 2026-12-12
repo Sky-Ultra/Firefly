@@ -6,10 +6,9 @@ import { adminSections } from "../../components/our-story/sections";
 <StoryDocument admin>
 	<section class="story-admin-home" data-admin-home hidden aria-labelledby="story-admin-title">
 		<a class="story-back" href="/our-story/"><Icon name="mdi:arrow-left" />故事首页</a>
-		<p class="story-label">OUR STORY ADMIN</p>
-		<div class="story-admin-heading"><h1 id="story-admin-title" tabindex="-1">管理小宇宙</h1><button type="button" data-logout>退出登录</button></div>
+		<div class="story-admin-heading"><h1 id="story-admin-title" tabindex="-1">故事管理</h1><button type="button" data-logout>退出登录</button></div>
 		<p data-identity></p>
-		<nav class="story-admin-grid" aria-label="管理模块">{adminSections.map(s => <a href={"#" + s.id}><Icon name={s.icon} /><span>{s.title}</span><Icon name="mdi:arrow-right" /></a>)}</nav>
+		<nav class="story-admin-grid" aria-label="管理模块">{adminSections.map(s => <a href={"#" + s.id}><span class="story-admin-icon"><Icon name={s.icon} /></span><span>{s.title}</span><Icon name="mdi:arrow-right" /></a>)}</nav>
 	</section>
 	<p class="story-loading" role="status" data-session-loading>正在读取登录状态…</p>
 </StoryDocument>

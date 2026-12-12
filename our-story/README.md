@@ -20,6 +20,10 @@ Windows 工作目录为 `D:\Website\Firefly`，此文件位于 `our-story\README
 
 恋爱纪实的液态玻璃渲染使用 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass/tree/bd3f6213581817b8f376e4183882c1b5e5683b1c) 的 MIT 引擎。`public/our-story/vendor/liquid-glass/` 保存原始许可和上游两个 TypeScript 渲染模块的 ES2022 编译版本。`liquid-glass.js` 将引擎接入既有控件，仅采样页面的装饰背景。`liquid-glass.css` 从主站保存的色相和深浅模式派生本页配色。浏览器没有 WebGL2 或启用了减少动态效果时，页面使用同配色的 CSS 样式。
 
+首次打开时沿用主站配色，之后的明暗选择单独保存在 `our-story:theme`。主站侧栏和此页共用 `heart.js`，仅此页使用的祝福动效写在 `heart-motion.js`。封面画作和六幅栏目插画在 `public/our-story/art/`，日夜画面共用约 2.35∶1 的构图。更换封面时请在手机和平板上检查海面、灯塔和爱心的位置。标题使用设备楷体，缺失时使用附有 OFL 许可的马善政字体子集。修改固定标题或诗句后需要重新生成子集。
+
+[桌面日景](../docs/images/our-story-seaside-day.webp) · [手机夜景](../docs/images/our-story-seaside-night.webp)（截图使用演示数据）
+
 采用仓库指定的 pnpm 9.14.4。由 `Sky-Ultra/Firefly` 的 master 分支发布到现有 `firefly` Worker。运行 `pnpm check`、`pnpm type-check`、`pnpm test:i18n`、`node --test our-story/*.test.mjs` 和 `pnpm build`。本地功能联调使用 Wrangler 的 local 模式和独立测试数据，线上资料存放在 Cloudflare。
 
 空间 API 使用 `/api/story/*`，绑定 `OUR_STORY`，固定对象名 `shared-story-v1`。修改表结构时，在 `backend.mjs` 中升级 schema 版本并迁移旧数据。继承现有命名空间、对象名与迁移历史，对现有数据做增量变更。主站加密文章使用独立的 `PRIVATE_ARTICLES` 存储及计数。
