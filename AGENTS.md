@@ -27,7 +27,13 @@ Use exactly `pnpm@9.14.4` (the `packageManager` and `engines.pnpm` fields); Clou
 
 ## Coding Style & Naming Conventions
 
-### Changelog links
+### Ongoing bilingual changelog
+
+For each site update, consider whether visitors would benefit from knowing what changed. Include worthwhile features, new projects, visible design or interaction changes, and meaningful fixes in the same update without waiting for a separate request. Use judgment. Routine Moments posts, internal maintenance, and private details generally stay out. Continue recording public article releases and respect explicit requests to skip, remove, or revise entries.
+
+Read the nearby entries in `src/content/posts/personal-website-changelog.md` before writing. Use the November 18–December 12, 2026 entries as a voice reference. Keep small fixes brief. For major changes, explain what prompted them, where to find the feature, or what to try. Use “我们” for site changes and “我” for personal asides where natural. Keep the occasional playful aside or callback grounded in the actual change. Avoid invented experiences and forced jokes.
+
+Use the release date in Asia/Shanghai for site changes and the article's publication date for article releases. Merge into a single chronological heading per day, retaining existing wording, dates, and article records without duplication. Mirror new entries in `src/content/translations/personal-website-changelog.en.md` with the same dates, order, links, and emphasis in natural English. Keep `updated` at the latest entry date and refresh `sourceHash` with `computeSourceHash` from `scripts/lib/post-translation-validator.ts`. Verify both languages in the changelog and activity timeline.
 
 When publishing changelog entries, link mentioned articles, site pages, and features with an existing public destination to their actual site URL. This includes the About Me page (`/about/`), Tools (`/tools/`), Places (`/places/`), and Games (`/games/`). Preserve the author's wording and dates, keep the paired English changelog synchronized, and do not invent destinations for features without a public page.
 
