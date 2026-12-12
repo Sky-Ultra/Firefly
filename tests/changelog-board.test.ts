@@ -104,6 +104,28 @@ test("the interactive changelog links its launch to the first log and back to bo
 	);
 });
 
+test("a nearby fix keeps the launch flight to the day it cites, from either end", () => {
+	const first = nodes.find((node) => node.id === "2026-09-12-1");
+	const launch = nodes.find((node) => node.id === "2026-12-12-7");
+	const fix = nodes.find((node) => node.id === "2026-12-12-8");
+	assert.ok(first && launch && fix);
+	assert.equal(relatedUpdates(first, nodes, undefined, "graph")[0], launch);
+	assert.equal(relatedUpdates(fix, nodes, undefined, "graph")[0], launch);
+	assert.ok(relatedUpdates(launch, nodes, undefined, "graph").includes(fix));
+	assert.equal(
+		relatedUpdates(launch, nodes, (n) => n !== first, "graph")[0],
+		fix,
+	);
+});
+
+test("the paragraph fix links to the essay it formats", () => {
+	const fix = nodes.find((node) => node.id === "2026-12-12-9");
+	const post = nodes.find((node) => node.id === "2026-12-10-3");
+	assert.ok(fix && post);
+	assert.ok(relatedUpdates(fix, nodes, undefined, "graph").includes(post));
+	assert.ok(relatedUpdates(post, nodes).includes(fix));
+});
+
 test("connections share a topic, have no loops or duplicates, and reach earlier milestones", () => {
 	const links = new Map<string, string[]>();
 	for (const entry of nodes) {

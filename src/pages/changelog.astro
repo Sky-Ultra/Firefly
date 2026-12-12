@@ -131,7 +131,7 @@ const views = [
 				</div>
 				<ol class="log-list" role="list">
 					{entries.map((entry) => (
-						<li class="log-item" data-id={entry.id} data-kind={entry.kind} id={`update-${entry.id}`}>
+						<li class="log-item" data-id={entry.id} data-kind={entry.kind} data-linked-dates={entry.linkedDates.join(" ") || undefined} id={`update-${entry.id}`}>
 							<time class="log-day" datetime={entry.date}>{entry.date.replaceAll("-", ".")}</time>
 							<span class="log-pin" aria-hidden="true"></span>
 							<button type="button" class="log-card sidebar-decorated-card" data-open={entry.id} aria-haspopup="dialog">

@@ -30,6 +30,7 @@ export interface BoardEntry {
 	body: Copy;
 	note?: Copy;
 	original: Copy;
+	linkedDates: string[];
 	topics: Copy[];
 	motif: SidebarDecoration;
 }
@@ -146,11 +147,27 @@ const topics: Topic[] = [
 		en: "Changelog",
 		motif: "clock",
 	},
+	{
+		matches: /浅谈我对感情的看法/,
+		zh: "感情随笔",
+		en: "Relationship essay",
+		motif: "quote",
+	},
 ];
 
 // Only short headings live here. Dates, order, full text, links and the major
 // flag belong to the published bilingual log. New rows work without a heading.
 const headings: [string, string, string][] = [
+	[
+		"让你动的是那条线",
+		"让你动的是那条线啊...",
+		"Only the line was supposed to move...",
+	],
+	[
+		"弄丢的 14 个回车",
+		"找回了 14 个回车",
+		"Found those 14 missing paragraph breaks",
+	],
 	[
 		"三个月前的今天",
 		"更新日志也有更新日志了...？",
@@ -358,6 +375,7 @@ export function buildBoardEntries(
 	introductions: ReadonlyMap<string, Copy> = new Map(),
 ): BoardEntry[] {
 	const entries: BoardEntry[] = [];
+	const datesByUrl = new Map(days.map((day) => [day.href, day.date]));
 	for (const day of [...days].sort((a, b) => b.date.localeCompare(a.date))) {
 		const zh = rows(day.html);
 		const en = rows(day.htmlEn);
@@ -369,6 +387,9 @@ export function buildBoardEntries(
 				number: 0,
 				date: day.date,
 				original: { zh: day.href, en: day.hrefEn },
+				linkedDates: Array.from(html.matchAll(/href="([^"]+)"/g)).flatMap(
+					([, href]) => datesByUrl.get(href) ?? [],
+				),
 				...describe({ zh: html, en: en[i] }, introductions, day.date),
 			});
 		});
