@@ -2,7 +2,7 @@
 title: 个人网站更新日志
 titleEn: Personal Website Changelog
 published: 2026-09-12T18:00:00+10:00
-updated: 2026-12-11
+updated: 2026-12-12
 description: 记录个人网站的功能更新与优化
 descriptionEn: A record of feature updates and improvements to my personal website.
 image: random
@@ -258,3 +258,8 @@ draft: false
 ## 2026.12.11
 
 - 发布[《BewlyCat 的首页和播放器》](/posts/bewlycat-homepage-and-player/)。
+
+## 2026.12.12
+
+- 更新[驾照通 · C2 科目一](/DriveLicense/)，新增日夜海岸首页、随手练 10 题和模考交卷后续练，支持重播结算动画。
+- 发布[《UU 远程增强的模块》](/posts/uu-remote-enhancement-module/)。
