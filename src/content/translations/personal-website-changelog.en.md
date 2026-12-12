@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:ec7215b5882ba9a69789b62ffaa95cd9247f4d03b61a4a9c9101917bb7fcf66d
+sourceHash: sha256:2f3f378b9a591a833ebaf550bb9233e8434c46b110e497f0180a7c86576326b8
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -247,3 +247,8 @@ This article provides a brief record of updates to my personal website, beginnin
 ## December 11, 2026
 
 - Published [“BewlyCat’s Homepage and Player”](/posts/bewlycat-homepage-and-player/).
+
+## December 12, 2026
+
+- Updated [C2 Driving Theory Practice](/DriveLicense/) with day and night coastal scenes, 10-question practice sessions, the option to finish missed questions after a mock exam, and replayable results.
+- Published [“The UU Remote Enhancement Module”](/posts/uu-remote-enhancement-module/).

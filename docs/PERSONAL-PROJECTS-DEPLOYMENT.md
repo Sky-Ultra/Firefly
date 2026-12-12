@@ -57,10 +57,14 @@ node scripts/sync-petalwake.mjs 'E:\Codex Project\Petalwake-2\petalwake-2\petalw
 
 ![神器库中的花迹乘风卡片](images/petalwake-toolkit.png)
 
-## 驾照通 · C2 科目一（2026-12-10）
+## 驾照通 · C2 科目一（2026-12-12）
 
 从神器库的「本人项目」或 [驾照通](https://xiaoxiaoboluo.cn/DriveLicense/) 打开。发布内容来自 `E:\Codex Project\Drive License` 的 Vite 构建版本，部署到 `public/DriveLicense/`，由现有 Firefly Worker 提供。练习进度、错题和收藏由浏览器保存。
 
-更新时在工程副本内执行 `npm ci`、`npm test` 和 `npm run build`，发布 `dist/` 中的文件。发行页面保留 `noindex` 和题库、Liquid Glass UI 及依赖的许可证。首页页脚的返回入口使用 `GlassButton asChild` 包装指向 `/` 的链接，沿用 `material="tinted"`。独立的离线 `app.html` 留在原项目。
+更新时在工程副本内执行 `npm ci` 和 `npm test`。网页版在 `src/ui.jsx` 中去掉三张 WebP 导入路径的 `?inline`，执行 `npm exec -- vite build`，发布 `dist/` 中的文件。三张插画由浏览器单独加载，独立的离线 `app.html` 留在原项目。
+
+发行页面保留 `noindex`、`data-pagefind-ignore="all"` 和题库、Liquid Glass UI 及依赖的许可证。页脚保留「考试标准」，去掉 Liquid Glass UI 外链。仅在 `page === 'home'` 时用现有 `Button asChild`（内层为 `GlassButton`，沿用 `material="tinted"`）显示指向 `/` 的小号「返回 Firefly」。沿用 `jia-zhao-tong-c2-v1` 存储键，升级后检查旧进度、错题与收藏。
 
 ![驾照通首页和返回 Firefly 按钮](images/drive-license-firefly.webp)
+
+![驾照通夜间模式](images/drive-license-night.webp)
