@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:2f3f378b9a591a833ebaf550bb9233e8434c46b110e497f0180a7c86576326b8
+sourceHash: sha256:5e0726c33c0b2f1b639ac162c362cc83bfbb66850a4846b9f206cb175676f549
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -223,7 +223,18 @@ This article provides a brief record of updates to my personal website, beginnin
 
 ## November 18, 2026
 
+- On the [homepage](/), we added [Recent activity](/activity/) just above the daily quote. Now you can scroll through it right there to see what I’ve been up to... Click any entry to go straight to it.
+- You can now read the introduction after you open an [article](/archive/), too. It’s just below the tags and above the cover.
+- Fixed an issue that cut off part of the [Relationship Timer](/) at certain desktop screen resolutions.
 - Published [How Floral Notepaper Implements Desktop Notes](/posts/floral-notepaper/)
+
+## November 20, 2026
+
+- <mark class="theme-highlight">Major update</mark>: Back on October 29, we said we’d make [Fairytale](/) the default theme “in the near future.” Well... the near future is here. As of today, the site opens in fullscreen Fairytale by default. Of course, if you liked the old theme better, you can still switch back using the palette in the top right.
+
+## November 23, 2026
+
+- Under [My - Tools](/tools/), you’ll now find [Between Thoughts · A Philosophy Quiz](/PhilosophyTest/). Ever wondered which philosopher would agree with you about freedom, justice and the self...? Give it a try. You can even take a personal reading list with you when you’re done.
 
 ## November 24, 2026
 
@@ -231,24 +242,65 @@ This article provides a brief record of updates to my personal website, beginnin
 
 ## November 26, 2026
 
+- Videos I share in [Moments](/moments/) now have thumbnails in [Recent activity](/#recent-activity) on the homepage, too.
 - Published [“A Boundless Journey”](/posts/boundless-journey/)
 - Published [“Do You Know About the Secret Crush ⌈I⌋ Had in My Youth?”](/posts/my-youthful-crush/)
 
 ## November 28, 2026
 
+- <mark class="theme-highlight">Major update</mark>: We added a new section called [My - Skills](/skills/). It gives you a rough idea of some of the things I know how to do. There are four levels, from Beginner through Familiar and Proficient to Expert. And who decided how good I am at all this...? I did...
+- We moved [Moments](/moments/) out of the Activity menu and gave it a spot of its own in the top navigation so it’s easier to find.
+- On the [homepage](/), shooting stars now streak across the pinned card for [A Love Letter from ⌈Long Night⌋](/posts/long-night-love-letter/).
 - Published [“A Few Words on ⌈My⌋ Not-So-Secret Crush....”](/posts/an-open-secret-crush/)
+
+## November 29, 2026
+
+- <mark class="theme-highlight">Major update</mark>: We officially renamed “My - Tools” to [My - Toolkit](/tools/) and added a section for [My saved GitHub projects](/tools/#github-projects). There are 126 projects so far, and you can search by keyword.
+- We gave the [Relationship Timer](/) shooting stars, too. They change color with the site theme. Well, every now and then one of them has a mind of its own... Has anyone spotted a gold shooting star yet...?
+
+## December 1, 2026
+
+- <mark class="theme-highlight">Major update</mark>: We added a whole new page to the [Relationship Timer](/) and called it [Our Story](/our-story/). It’s a place to keep [little memories of our time together](/our-story/#memories), [anniversaries](/our-story/#anniversaries) and [things we’d like to do together](/our-story/#shop). And of course, you’re welcome to leave us a note in the [mailbox](/our-story/#messages). You’ll find the link at the bottom of the Relationship Timer on the homepage.
+- Remember the heart in the middle of the [Relationship Timer](/)? You’d tap it, a whole bunch of hearts would float up, and then... well, that was it. Now we count those taps, and the homepage and [Our Story](/our-story/) share the same heart count.
+- We added a fullscreen photo viewer and a daily heart history to [Our Story](/our-story/). Each [memory](/our-story/#memories) now has a link of its own that you can share.
+- I added three projects to the [Toolkit](/tools/#personal-tools). There’s [Qingjian · Local Media Tools](/MediaWorkbench/) for compressing images, videos and audio and removing white backgrounds from images, [Collision!](/PhysicsCollision/) for physics experiments, and [Houchao Diner](/HouchaoHarbor/) for... running a restaurant.
+- You can now filter [My saved GitHub projects](/tools/#github-projects) by category and search by keyword at the same time.
+
+## December 2, 2026
+
+- We improved how [Our Story](/our-story/) uploads and compresses images. Animated images keep moving.
+- We got [Our Story](/our-story/) a little cheering squad... An AI cheering squad, to be precise. We can invite different AIs to comment on public [memories](/our-story/#memories), and now we can pick a separate model for each one.
+
+## December 3, 2026
+
+- I seem to have underestimated how often I post in [Moments](/moments/)... [Recent activity](/#recent-activity) on the homepage used to show just six entries. Sometimes that wasn’t even enough to cover today. We’ve adjusted it to show everything from the day of the latest update and the day before.
+
+## December 4, 2026
+
+- We’ve temporarily hidden the heart history in [Our Story](/our-story/). You can still tap the heart. It still counts.
+
+## December 5, 2026
+
+- The [Toolkit](/tools/) now includes my modified version of [Petalwake](/Petalwake/). You fly from island to island on a broom, hunt for treasure, deliver packages...
 
 ## December 10, 2026
 
 - Extended the Liquid Glass effects to forms, dropdown menus, and upload controls in [Our Story](/our-story/).
 - Added [C2 Driving Theory Practice](/DriveLicense/) to the [Toolkit](/tools/).
 - Published [“A Few Thoughts on Relationships”](/posts/thoughts-on-relationships/) and placed it fourth among the pinned homepage articles.
+- On the [homepage](/), we turned the title of the pinned [A Few Thoughts on Relationships](/posts/thoughts-on-relationships/) card pink and gave it the same heart watermark and shooting stars as [A Love Letter from ⌈Long Night⌋](/posts/long-night-love-letter/).
+- We made the “Back to Firefly” button in [C2 Driving Theory Practice](/DriveLicense/) smaller. It now appears only at the bottom of the practice site’s homepage.
 
 ## December 11, 2026
 
+- We ran into a slightly embarrassing problem. The second password for [A Love Letter from ⌈Long Night⌋](/posts/long-night-love-letter/) is in Chinese. On some phones, the secure keyboard that pops up can’t type Chinese. So, assuming you know the password... how exactly are you supposed to type it? We’ve changed the input field for the second step and added a “Paste Chinese answer” button. Both verification steps and the limit on attempts stay the same.
 - Published [“BewlyCat’s Homepage and Player”](/posts/bewlycat-homepage-and-player/).
 
 ## December 12, 2026
 
+- <mark class="theme-highlight">Major update</mark>: We redesigned [Our Story](/our-story/) from top to bottom and drew two versions of the scene, one for daytime and one for nighttime. Try switching between light and dark mode and watch the sea and the lighthouse in the distance. Oh, and tap the heart between the two profile pictures. This time, keep an eye on the pictures, too. And on those two cats...
+- We refined the animations and how it feels to swipe through photos on mobile in [Our Story](/our-story/). When you go back to the list after reading a [memory](/our-story/#memories), you’ll be right where you left off.
+- The [mailbox](/our-story/#messages) now keeps what you’ve typed when you turn the page or switch who you’re replying to.
 - Updated [C2 Driving Theory Practice](/DriveLicense/) with day and night coastal scenes, 10-question practice sessions, the option to finish missed questions after a mock exam, and replayable results.
+- In practice mode, [C2 Driving Theory Practice](/DriveLicense/) can now skip questions you got right last time and move on automatically when you answer correctly.
 - Published [“The UU Remote Enhancement Module”](/posts/uu-remote-enhancement-module/).
