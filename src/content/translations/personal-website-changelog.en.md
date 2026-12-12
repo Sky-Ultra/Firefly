@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:5e0726c33c0b2f1b639ac162c362cc83bfbb66850a4846b9f206cb175676f549
+sourceHash: sha256:f5061735661b2e16316fab28dcce74d8f84945c761d65b3727eaf0e2f8a5d4ab
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -304,3 +304,4 @@ This article provides a brief record of updates to my personal website, beginnin
 - Updated [C2 Driving Theory Practice](/DriveLicense/) with day and night coastal scenes, 10-question practice sessions, the option to finish missed questions after a mock exam, and replayable results.
 - In practice mode, [C2 Driving Theory Practice](/DriveLicense/) can now skip questions you got right last time and move on automatically when you answer correctly.
 - Published [“The UU Remote Enhancement Module”](/posts/uu-remote-enhancement-module/).
+- <mark class="theme-highlight">Major update</mark>: Three months ago today, I wrote the [very first entry](/posts/personal-website-changelog/#september-12-2026) here. “Added the personal website changelog.” So, three months later, what did we do today...? Added the personal website changelog. Yes, you read that right... This time, you can open [Activity → Changelog](/changelog/) in the top menu and browse the updates as a timeline or a graph. Oh, and when you find this entry on the graph, hover over it. Any guesses which day that little arrow flew in from...?

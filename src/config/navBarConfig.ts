@@ -47,7 +47,12 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		nameEnMobile: "Feed",
 		url: "#",
 		icon: "material-symbols:bolt-rounded",
-		children: [LinkPresets.Gallery, LinkPresets.Guestbook, LinkPresets.Diary],
+		children: [
+			LinkPresets.Gallery,
+			LinkPresets.Guestbook,
+			LinkPresets.Diary,
+			LinkPresets.Changelog,
+		],
 	});
 
 	// 我的及其子菜单
@@ -209,6 +214,12 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		nameEn: "Diary",
 		url: "/diary/",
 		icon: "material-symbols:book-2-rounded",
+	},
+	Changelog: {
+		name: "更新日志",
+		nameEn: "Changelog",
+		url: "/changelog/",
+		icon: "material-symbols:history-rounded",
 	},
 	Devices: {
 		name: "设备",
