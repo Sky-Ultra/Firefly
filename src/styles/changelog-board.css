@@ -477,7 +477,9 @@ html.dark .logbook {
 	.logbook .log-card { min-height: 8rem; }
 }
 
-html:has(.log-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+/* Changing the gutter on open also changes the 92vw grid and can reflow every row. */
+html:has(.log-dialog) { scrollbar-gutter: stable; }
+html:has(.log-dialog[open]) { overflow: hidden; }
 .logbook {
 	.log-dialog {
 		padding: 0;

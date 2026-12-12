@@ -2,6 +2,7 @@ interface Update {
 	date: string;
 	kind: string;
 	topics: readonly string[];
+	linkedDates?: readonly string[];
 }
 
 export function sharedTopics(a: Update, b: Update): string[] {
@@ -23,13 +24,24 @@ export function relatedUpdates<T extends Update>(
 			if (other === source) return [];
 			const common = sharedTopics(source, other);
 			if (!common.length || !eligible(other)) return [];
-			const score = Number(other.topics[0] === primary) * 2 + common.length;
-			return [{ other, score, distance: Math.abs(j - i) }];
+			// Prefer changes to this essay over unrelated releases of other posts.
+			const score =
+				common.length === 1 && common[0] === "文章发布"
+					? 0
+					: Number(other.topics[0] === primary) * 2 + common.length;
+			// A direct reference to another day should survive closer matches.
+			const cited = Number(
+				!!source.linkedDates?.includes(other.date) ||
+					!!other.linkedDates?.includes(source.date),
+			);
+			return [{ other, score, cited, distance: Math.abs(j - i) }];
 		})
-		.sort((a, b) =>
-			view === "graph"
-				? a.distance - b.distance || b.score - a.score
-				: b.score - a.score || a.distance - b.distance,
+		.sort(
+			(a, b) =>
+				b.cited - a.cited ||
+				(view === "graph"
+					? a.distance - b.distance || b.score - a.score
+					: b.score - a.score || a.distance - b.distance),
 		);
 	if (view === "graph") return matches.slice(0, 6).map(({ other }) => other);
 	const limit = 5;
