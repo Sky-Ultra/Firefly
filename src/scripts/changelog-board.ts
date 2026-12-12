@@ -63,6 +63,7 @@ function mount(board: HTMLElement) {
 			item,
 			order,
 			date: find<HTMLTimeElement>("time", item).dateTime,
+			linkedDates: item.dataset.linkedDates?.split(" "),
 			kind: item.dataset.kind ?? "",
 			topics,
 		};
@@ -127,7 +128,11 @@ function mount(board: HTMLElement) {
 		const targets = links.map(({ item }) => anchor(item));
 		const origins = flightOrigins(start, targets);
 		const flights = links.map((other, i) => {
-			const newer = source.order < other.order;
+			// Days run newest first, but entries within a day are appended in order.
+			const newer =
+				source.date === other.date
+					? source.order > other.order
+					: source.date > other.date;
 			const { origin, side } = origins[i];
 			const curve = flightCurve(origin, targets[i], newer, side);
 			const common = newer
