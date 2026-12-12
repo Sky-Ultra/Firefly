@@ -3,9 +3,22 @@ const darkPreference = matchMedia("(prefers-color-scheme: dark)");
 const toggle = document.querySelector("[data-theme-toggle]");
 const modes = ["system", "light", "dark"];
 const modesZh = { system: "跟随系统", light: "浅色", dark: "深色" };
-function updateTheme(mode) {
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let dissolve;
+let nextPainting;
+function preparePainting() {
+	if (navigator.connection?.saveData) return;
+	const file = root.dataset.theme === "dark" ? "day" : "night";
+	const url = "/our-story/art/" + file + ".webp";
+	if (nextPainting?.getAttribute("src") === url) return;
+	nextPainting = new Image();
+	nextPainting.src = url;
+}
+toggle.addEventListener("pointerenter", preparePainting);
+toggle.addEventListener("focus", preparePainting);
+function updateTheme(mode, animate = false) {
 	root.dataset.mode = modes.includes(mode) ? mode : "system";
-	root.dataset.theme =
+	const theme =
 		root.dataset.mode === "system"
 			? darkPreference.matches
 				? "dark"
@@ -14,17 +27,40 @@ function updateTheme(mode) {
 	const next = modes[(modes.indexOf(root.dataset.mode) + 1) % modes.length];
 	toggle.title = toggle.ariaLabel =
 		"当前配色为" + modesZh[root.dataset.mode] + "，点击切换至" + modesZh[next];
+	// A second click should take over immediately, even during a pending paint.
+	dissolve?.skipTransition();
+	dissolve = undefined;
+	if (
+		!animate ||
+		lessMotion.matches ||
+		theme === root.dataset.theme ||
+		!document.startViewTransition
+	) {
+		root.dataset.theme = theme;
+		return;
+	}
+	const change = document.startViewTransition(() => {
+		if (dissolve === change) root.dataset.theme = theme;
+	});
+	dissolve = change;
+	change.finished.then(() => {
+		if (dissolve === change) dissolve = undefined;
+	});
 }
-toggle.addEventListener("click", () => {
+toggle.addEventListener("click", (event) => {
 	const mode = modes[(modes.indexOf(root.dataset.mode) + 1) % modes.length];
-	updateTheme(mode);
+	updateTheme(mode, event.detail > 0);
 	try {
-		localStorage.setItem("theme", mode);
+		localStorage.setItem("our-story:theme", mode);
 	} catch {}
 });
 darkPreference.addEventListener("change", () => updateTheme(root.dataset.mode));
 window.addEventListener("storage", (event) => {
-	if (event.key === "theme") updateTheme(event.newValue);
+	if (event.key === "theme" || event.key === "our-story:theme") {
+		updateTheme(
+			localStorage.getItem("our-story:theme") || localStorage.getItem("theme"),
+		);
+	}
 	if (event.key === "hue")
 		root.style.setProperty(
 			"--story-hue",
@@ -99,6 +135,24 @@ const home = document.querySelector("[data-story-home]");
 const dashboard = document.querySelector("[data-admin-home]");
 const workspace = document.querySelector("[data-story-workspace]");
 const title = workspace.querySelector("h1");
+const art = workspace.querySelector("[data-chapter-art]");
+const back = workspace.querySelector(".story-back");
+function setView(view) {
+	document.body.dataset.view = view;
+	const illustrated = [
+		"memories",
+		"anniversaries",
+		"messages",
+		"shop",
+		"affinity",
+		"cycles",
+	].includes(view);
+	art.hidden = !illustrated;
+	if (illustrated) art.src = "/our-story/art/" + view + ".webp";
+	const toAdmin = adminPage && view !== "login";
+	back.href = toAdmin ? "/our-story/admin/" : "/our-story/";
+	back.querySelector("span").textContent = toAdmin ? "管理首页" : "故事首页";
+}
 const host = workspace.querySelector("[data-story-panel]");
 const sessionLoading = document.querySelector("[data-session-loading]");
 const titles = {
@@ -216,11 +270,20 @@ async function api(path, options = {}) {
 	let result = await fetch(url, request);
 	// Some edge failures arrive as Cloudflare's HTML 1101 page before the API can reply.
 	if (
-		!mutation && (path === "/integrations" || path === "/budget") &&
-		result.status === 500 && result.headers.get("content-type")?.includes("text/html") &&
-		/\b1101\b/.test(await result.clone().text().catch(() => ""))
+		!mutation &&
+		(path === "/integrations" || path === "/budget") &&
+		result.status === 500 &&
+		result.headers.get("content-type")?.includes("text/html") &&
+		/\b1101\b/.test(
+			await result
+				.clone()
+				.text()
+				.catch(() => ""),
+		)
 	) {
-		await new Promise((resolve) => setTimeout(resolve, 350 + Math.random() * 250));
+		await new Promise((resolve) =>
+			setTimeout(resolve, 350 + Math.random() * 250),
+		);
 		result = await fetch(url, request);
 	}
 	const data = await result.json().catch(() => null);
@@ -267,7 +330,10 @@ async function showRecent() {
 	if (overviewRequested) return;
 	overviewRequested = true;
 	const overview = await api("/overview").catch(() => null);
-	if (!overview) { overviewRequested = false; return; }
+	if (!overview) {
+		overviewRequested = false;
+		return;
+	}
 	for (const group of home.querySelectorAll("[data-recent]")) {
 		const items = overview[group.dataset.recent];
 		if (!Array.isArray(items)) continue;
@@ -281,7 +347,6 @@ async function showRecent() {
 			cover.className = "story-recent-cover";
 			cover.dataset.kind = memory ? "memory" : "wish";
 			cover.setAttribute("aria-hidden", "true");
-			cover.textContent = memory ? "♡" : "✧";
 			if (Number.isSafeInteger(item.cover)) {
 				const img = node("img");
 				img.alt = "";
@@ -321,6 +386,7 @@ function feedback(panel, message, retry) {
 }
 function authForm(panel, section, current) {
 	const passwordChange = section === "password";
+	setView(section);
 	const fields = passwordChange
 		? [
 				["currentPassword", "当前密码", "password", "current-password"],
@@ -376,7 +442,47 @@ function authForm(panel, section, current) {
 	panel.replaceChildren(form);
 }
 
-async function renderRoute(focus = false) {
+// Keep just the route, page number and position. Never retain a private record or its markup.
+let readingSpot;
+if (!adminPage) {
+	document.addEventListener("click", (event) => {
+		if (
+			event.defaultPrevented ||
+			event.button ||
+			event.ctrlKey ||
+			event.metaKey ||
+			event.shiftKey ||
+			event.altKey
+		)
+			return;
+		const link = event.target.closest?.(
+			'a[href^="#memories/"], a[href^="#shop/"]',
+		);
+		if (!link) return;
+		const card = link.closest(".sc-card, .ps-card, [data-recent] li");
+		if (!card) return;
+		readingSpot = {
+			from: location.hash,
+			to: link.hash,
+			page: Number(card.parentElement.dataset.listPage) || 1,
+			top: card.getBoundingClientRect().top,
+		};
+	});
+}
+function resumeReading(spot) {
+	const link = [...document.querySelectorAll("main a")].find(
+		(el) => el.hash === spot.to && el.getClientRects().length,
+	);
+	if (!link) return;
+	const card = link.closest(".sc-card, .ps-card, [data-recent] li") || link;
+	link.focus({ preventScroll: true });
+	window.scrollBy({
+		top: card.getBoundingClientRect().top - spot.top,
+		behavior: "instant",
+	});
+}
+
+async function renderRoute(focus = false, spot = undefined) {
 	const version = ++generation;
 	const current = () => version === generation;
 	const hash = location.hash.slice(1);
@@ -386,12 +492,16 @@ async function renderRoute(focus = false) {
 		location.replace("/our-story/admin/#" + section);
 		return;
 	}
+	setView(section || (adminPage ? "dashboard" : "home"));
 	if (home) home.hidden = !!section;
 	if (dashboard) dashboard.hidden = true;
 	if (sessionLoading) sessionLoading.hidden = true;
 	workspace.hidden = !adminPage && !section;
 	for (const link of document.querySelectorAll("[data-story-nav]")) {
-		if (link.pathname === location.pathname && link.dataset.storyNav === (section || "home"))
+		if (
+			link.pathname === location.pathname &&
+			link.dataset.storyNav === (section || "home")
+		)
 			link.setAttribute("aria-current", "page");
 		else link.removeAttribute("aria-current");
 	}
@@ -400,13 +510,17 @@ async function renderRoute(focus = false) {
 	if (!adminPage && !section) {
 		showRecent();
 		document.title = "我们的小宇宙 · Our Story";
-		if (focus && !hash) document.querySelector("#story-main").focus();
+		if (spot) resumeReading(spot);
+		else if (focus && !hash) {
+			document.querySelector("#story-main").focus({ preventScroll: true });
+			window.scrollTo({ top: 0, behavior: "instant" });
+		}
 		return;
 	}
-	title.textContent = titles[section] || "管理小宇宙";
+	title.textContent = titles[section] || "故事管理";
 	document.title = title.textContent + " · Our Story";
 	feedback(panel, "正在载入…");
-	if (focus) {
+	if (focus && !spot) {
 		title.focus({ preventScroll: true });
 		window.scrollTo({ top: 0, behavior: "instant" });
 	}
@@ -427,7 +541,7 @@ async function renderRoute(focus = false) {
 			dashboard.querySelector("[data-identity]").textContent = session.username
 				? "当前账号 · " + session.username
 				: "已登录";
-			if (focus) dashboard.querySelector("h1").focus();
+			if (focus) dashboard.querySelector("h1").focus({ preventScroll: true });
 			return;
 		}
 		const refresh = () => current() && renderRoute();
@@ -436,6 +550,7 @@ async function renderRoute(focus = false) {
 			api,
 			admin: !!session.admin,
 			refresh,
+			returnPage: spot?.page,
 			memoryId: section === "memories" ? id : undefined,
 			wishId: section === "shop" ? id : undefined,
 		};
@@ -454,6 +569,7 @@ async function renderRoute(focus = false) {
 			const { renderPersonal } = await import("./personal.js");
 			if (current()) await renderPersonal(panel, section, ctx);
 		}
+		if (current() && spot) resumeReading(spot);
 	} catch (err) {
 		if (current())
 			feedback(panel, err.message || "连接失败，请重试。", () => renderRoute());
@@ -474,8 +590,17 @@ dashboard
 			button.disabled = false;
 		}
 	});
-window.addEventListener("hashchange", () => {
-	if (location.hash !== "#story-main") renderRoute(true);
+window.addEventListener("hashchange", (event) => {
+	if (location.hash === "#story-main") return;
+	const spot =
+		readingSpot &&
+		event.oldURL &&
+		readingSpot.to === new URL(event.oldURL).hash &&
+		readingSpot.from === location.hash
+			? readingSpot
+			: undefined;
+	if (readingSpot?.to !== location.hash) readingSpot = undefined;
+	renderRoute(true, spot);
 });
 window.addEventListener("pageshow", (event) => {
 	if (event.persisted) {

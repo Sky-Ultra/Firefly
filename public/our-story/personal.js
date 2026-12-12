@@ -127,8 +127,8 @@ function coverField(parent) {
 }
 function editCover(parent, wish, { api, render }) {
 	const box = disclosure(parent, "设置封面");
-	const f = form(box),
-		picker = coverField(f);
+	const f = form(box);
+	const picker = coverField(f);
 	const path = "/shop/" + wish.id + "/cover";
 	const save = add(f, "button", "保存封面");
 	save.type = "submit";
@@ -163,10 +163,16 @@ function editCover(parent, wish, { api, render }) {
 		}
 	}
 }
-export async function renderPersonal(panel, section, { api, admin, wishId }) {
+export async function renderPersonal(
+	panel,
+	section,
+	{ api, admin, wishId, returnPage },
+) {
 	const root = el("div", null, "ps-module");
 	panel.replaceChildren(root);
 	const params = new URLSearchParams();
+	if (section === "shop" && returnPage > 1)
+		params.set("catalog", String(returnPage));
 	let drawVersion = 0;
 	const render = async () => {
 		const version = ++drawVersion;
@@ -175,7 +181,7 @@ export async function renderPersonal(panel, section, { api, admin, wishId }) {
 				const wish = await api("/shop/" + wishId);
 				if (version !== drawVersion) return;
 				const detail = el("article", null, "ps-card ps-wish-detail");
-				const back = add(detail, "a", "返回心愿商店");
+				const back = add(detail, "a", "返回心意商城");
 				back.href = "#shop";
 				wishImage(detail, wish);
 				add(detail, "h3", wish.title);
@@ -206,15 +212,16 @@ export async function renderPersonal(panel, section, { api, admin, wishId }) {
 			if (section === "shop") renderShop(ctx);
 			if (section === "affinity") renderAffinity(ctx);
 			if (section === "cycles") renderCycles(ctx);
+			const groups = ":scope > details, .ps-journal-tools > details";
 			const expanded = new Set(
 				Array.from(
-					root.querySelectorAll(":scope > div > details[open] > summary"),
-					(s) => s.textContent,
+					root.firstElementChild?.querySelectorAll(groups) ?? [],
+					(box) => (box.open ? box.querySelector("summary").textContent : null),
 				),
 			);
-			for (const summary of view.querySelectorAll(":scope > details > summary"))
-				if (expanded.has(summary.textContent))
-					summary.parentElement.open = true;
+			for (const box of view.querySelectorAll(groups))
+				if (expanded.has(box.querySelector("summary").textContent))
+					box.open = true;
 			root.replaceChildren(view);
 		} catch (e) {
 			if (version !== drawVersion) return;
@@ -277,24 +284,23 @@ function actionButton(ctx, parent, label, action, body, confirmMessage) {
 }
 function renderShop(ctx) {
 	const { root, data, admin, pager, submit } = ctx;
-	add(root, "h2", "心愿商店");
 	if (!admin) {
-		if (!data.catalog.items.length) blank(root, "暂时没有公开上架的心愿。");
+		if (!data.catalog.items.length)
+			add(root, "p", "暂时没有公开上架的心愿。", "sc-empty");
+		const catalog = add(root, "div", null, "ps-catalog");
+		catalog.dataset.listPage = data.catalog.page;
 		for (const w of data.catalog.items) {
-			const c = card(root, w.title);
+			const c = card(catalog, w.title);
 			wishImage(c, w);
 			const link = el("a", w.title);
 			link.href = "#shop/" + w.id;
 			c.querySelector("h4").replaceChildren(link);
 			add(c, "p", w.description);
+			add(c, "strong", w.price + " 心意", "ps-price");
 			add(
 				c,
 				"p",
-				w.price +
-					" 心意 · " +
-					modes[w.mode] +
-					" · 截至 " +
-					showTime(w.deadline),
+				modes[w.mode] + " · 截至 " + showTime(w.deadline),
 				"ps-muted",
 			);
 		}
@@ -480,7 +486,6 @@ function presetEditor({ submit }, parent, p) {
 }
 function renderAffinity(ctx) {
 	const { root, data, submit, pager } = ctx;
-	add(root, "h2", "心有灵犀");
 	add(
 		root,
 		"p",
@@ -490,6 +495,7 @@ function renderAffinity(ctx) {
 	const q = data.today;
 	if (q) {
 		const c = card(root, q.prompt);
+		c.classList.add("ps-question");
 		add(
 			c,
 			"p",
@@ -619,8 +625,9 @@ const answerText = (q, answer) =>
 
 function renderCycles(ctx) {
 	const { root, params, render, data, pager, submit } = ctx;
-	add(root, "h2", "花信如期");
-	const who = select(root, "正在查看的记录对象", people, data.role);
+	const overview = add(root, "div", null, "ps-cycle-overview");
+	const journalTools = add(overview, "div", null, "ps-journal-tools");
+	const who = select(journalTools, "正在查看的记录对象", people, data.role);
 	who.onchange = () => {
 		params.set("role", who.value);
 		params.delete("periods");
@@ -628,14 +635,14 @@ function renderCycles(ctx) {
 		void render();
 	};
 	add(
-		root,
+		journalTools,
 		"p",
 		"此处的经期和日记仅管理员可读写，由管理员按所选对象记录。",
 		"ps-muted",
 	);
 	const s = data.stats;
 	const status = card(
-		root,
+		journalTools,
 		data.current
 			? data.current.end
 				? "上次经期已结束"
@@ -682,9 +689,9 @@ function renderCycles(ctx) {
 					" 天）"
 				: ""),
 	);
-	periodEditor(ctx, root);
-	const journal = diaryEditor(ctx, root);
-	const calendar = add(root, "section");
+	periodEditor(ctx, journalTools);
+	const journal = diaryEditor(ctx, journalTools);
+	const calendar = add(overview, "section", null, "ps-month");
 	add(calendar, "h3", "月历");
 	const month = field(calendar, "月份", "input", {
 		type: "month",
@@ -698,6 +705,17 @@ function renderCycles(ctx) {
 	};
 	add(calendar, "small", "● 已记经期　✎ 有日记　选择日期可补记日记。");
 	const grid = add(calendar, "div", null, "ps-calendar");
+	function showSelection() {
+		const active = journal.form.parentElement.open ? journal.day.value : null;
+		for (const choice of grid.querySelectorAll("button")) {
+			choice.setAttribute(
+				"aria-pressed",
+				String(choice.dataset.day === active),
+			);
+		}
+	}
+	journal.day.addEventListener("change", showSelection);
+	journal.form.parentElement.addEventListener("toggle", showSelection);
 	for (const day of "一二三四五六日") add(grid, "span", day);
 	const m = data.calendar.month;
 	const start = new Date(`${m}-01T00:00:00Z`);
@@ -711,16 +729,20 @@ function renderCycles(ctx) {
 			(p) => p.start <= stamp && stamp <= (p.end ?? data.today),
 		);
 		const noted = data.calendar.logDates.includes(stamp);
-		const day = button(
-			grid,
-			String(d) + (period ? " ●" : "") + (noted ? " ✎" : ""),
-			() => {
-				journal.day.value = stamp;
-				journal.form.parentElement.open = true;
-				journal.day.focus();
-			},
-		);
+		const day = button(grid, String(d), () => {
+			journal.day.value = stamp;
+			journal.form.parentElement.open = true;
+			showSelection();
+			journal.day.focus({ preventScroll: true });
+			journal.day.scrollIntoView?.({ block: "nearest" });
+		});
+		day.dataset.day = stamp;
+		day.setAttribute("aria-pressed", "false");
 		day.disabled = stamp > data.today;
+		if (period || noted) {
+			const mark = add(day, "span", (period ? "●" : "") + (noted ? "✎" : ""));
+			mark.setAttribute("aria-hidden", "true");
+		}
 		day.setAttribute(
 			"aria-label",
 			stamp + (period ? "，已记经期" : "") + (noted ? "，有日记" : ""),

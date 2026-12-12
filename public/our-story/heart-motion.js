@@ -3,11 +3,36 @@ const button = document.querySelector(".story-heart-button");
 const widget = button.closest("story-heart");
 const badge = widget.querySelector("[data-story-combo]");
 const rolePicker = widget.querySelector("[data-story-heart-role]");
-let timer,
-	clearBadge,
-	held = false,
-	combo = 0,
-	previous = -Infinity;
+const skyHeart = document.querySelector(".story-sky-heart");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const avatars = widget.querySelectorAll(".story-avatar");
+const clearDrawing = () => skyHeart?.classList.remove("is-drawing");
+skyHeart?.addEventListener("animationend", (event) => {
+	if (event.target === skyHeart) clearDrawing();
+});
+window.addEventListener("hashchange", clearDrawing);
+reduced.addEventListener("change", clearDrawing);
+
+function echoHeart() {
+	if (reduced.matches || document.hidden || !button.animate) return;
+	// One response per gesture, even when holding the heart sends many taps.
+	avatars.forEach((avatar, i) => {
+		avatar.animate(
+			[
+				{ translate: "0px" },
+				{ translate: (i ? -3 : 3) + "px -1px", offset: 0.4 },
+				{ translate: "0px" },
+			],
+			{ duration: 430, delay: 90, easing: "ease-in-out" },
+		);
+	});
+	if (skyHeart?.getClientRects().length) skyHeart.classList.add("is-drawing");
+}
+let timer;
+let clearBadge;
+let held = false;
+let combo = 0;
+let previous = Number.NEGATIVE_INFINITY;
 function stop() {
 	clearTimeout(timer);
 }
@@ -20,7 +45,7 @@ function repeat() {
 		const progress = Math.min(Math.max(combo - 1, 0), 24) / 24;
 		timer = setTimeout(
 			repeat,
-			Math.round(230 - 158 * (1 - Math.pow(1 - progress, 1.65))),
+			Math.round(230 - 158 * (1 - (1 - progress) ** 1.65)),
 		);
 	}
 }
@@ -48,6 +73,7 @@ button.addEventListener("click", (event) => {
 	const now = performance.now();
 	combo = now - previous < 900 ? combo + 1 : 1;
 	previous = now;
+	if (combo === 1 && (event.detail > 0 || held)) echoHeart();
 	const role = rolePicker.value === "shared" ? "祝福" : "想你";
 	badge.textContent = combo > 1 ? role + "连击 ×" + combo : "";
 	clearTimeout(clearBadge);
@@ -57,11 +83,7 @@ button.addEventListener("click", (event) => {
 });
 window.addEventListener("story-heart-limit", ({ detail: { role } }) => {
 	stop();
-	if (
-		matchMedia("(prefers-reduced-motion: reduce)").matches ||
-		document.querySelector(".heart-celebration")
-	)
-		return;
+	if (reduced.matches || document.querySelector(".heart-celebration")) return;
 	const layer = document.createElement("div");
 	layer.className = "heart-celebration";
 	layer.setAttribute("aria-hidden", "true");

@@ -11,14 +11,13 @@ const root = document.documentElement;
 const ambience = document.querySelector(".story-ambience");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const forced = matchMedia("(forced-colors: active)");
-const compact = matchMedia("(max-width: 820px)");
+const compact = matchMedia("(max-width: 960px)");
 const action = `button:not(.sc-photo-open, .sc-editor-modes button, .sc-tabs button, .ps-calendar button, .story-glass-select button),
-	.admin-link, .story-back, .story-recent .story-section-head > a,
+	.admin-link, .story-back, .sc-actions > a, .ps-wish-detail > a, .story-recent .story-section-head > a,
 	.story-footer > a:last-child, [data-story-panel] details > summary, .story-glass-choice`;
 const lens = ".nav-highlight, .story-segment-indicator";
 const surfaces = `${action}, ${lens}, .nav-glass, .story-letter, .story-feature,
-	.story-recent li > a, .story-admin-grid > a, .story-form-card, .story-settings-block,
-	.sc-card, .sc-note, .ps-card, .ps-wallet > div, .story-confirm,
+	.story-recent li > a, .story-admin-grid > a, .story-form-card, .ps-wallet > div, .story-confirm,
 	.story-glass-field, .sc-composer > div:has(> .sc-prose), .ps-calendar [aria-current='date']`;
 const fields = `:is([data-story-panel], .story-ledger) :is(input, textarea):not([type='hidden'], [type='range'])`;
 
@@ -26,10 +25,10 @@ const fields = `:is([data-story-panel], .story-ledger) :is(input, textarea):not(
 const views = new Map();
 let engine;
 let engineLost = false;
-const useGlass = () => !reduced.matches && !forced.matches && !engineLost;
+const glassEnabled = () => !reduced.matches && !forced.matches && !engineLost;
 
 function mount(host) {
-	if (views.has(host) || !useGlass()) return;
+	if (views.has(host) || !glassEnabled()) return;
 	if (engine === undefined) {
 		try {
 			engine = getGlassEngine();
@@ -55,6 +54,13 @@ function mount(host) {
 		.story-glass-field:focus-within, .ps-calendar [aria-current='date']`,
 		);
 	const photoToolbar = host.closest(".sc-lightbox") !== null;
+	const overPaper =
+		host.closest("[data-story-panel]") && !host.matches(".story-form-card");
+	const invalidateBackdrop = () => {
+		lastBackdrop = undefined;
+		view.dirty = true;
+		engine.wake();
+	};
 	const scale = { x: 1, v: 0 };
 	const growX = { x: 0, v: 0 };
 	const growY = { x: 0, v: 0 };
@@ -93,7 +99,7 @@ function mount(host) {
 			corners,
 			dark,
 			color: resolve(tinted() ? "--story-glass-active" : "--story-glass-color"),
-			surface: resolve("--hero-bg"),
+			surface: resolve(overPaper ? "--surface" : "--hero-bg"),
 			border: resolve("--story-glass-rim"),
 			borderLeft: host.clientLeft,
 			borderTop: host.clientTop,
@@ -142,7 +148,7 @@ function mount(host) {
 			const box = host.getBoundingClientRect();
 			const sx = view.pulled?.sx ?? 1;
 			const sy = view.pulled?.sy ?? 1;
-			const pad = control && !choice ? 30 : 10;
+			const pad = control && !choice && !compact.matches ? 30 : 10;
 			const stretch = control ? (height * 0.08) / scale.x : 0;
 			const cx = width / 2 + pad;
 			const cy = height / 2 + pad;
@@ -157,17 +163,25 @@ function mount(host) {
 			const top = box.top + (box.height - height) / 2 - pad;
 			const soft = !control && !indicator && !navigation;
 			const paint = (back) => {
-				// Only the decorative page backdrop is sampled, including its theme colors and orbits.
+				// Only the decorative page backdrop is sampled, never photos, text, or form fields.
 				const x = Math.round(left);
 				const y = Math.round(top);
-				const key = `${x}:${y}:${w}:${h}:${innerWidth}:${innerHeight}:${devicePixelRatio}:${color}:${surface}`;
+				const pageY = overPaper ? 0 : Math.round(top + window.scrollY);
+				const key = `${document.body.dataset.view}:${x}:${pageY}:${w}:${h}:${innerWidth}:${innerHeight}:${devicePixelRatio}:${color}:${surface}`;
 				if (lastBackdrop === key) return false;
 				lastBackdrop = key;
 				back.fillStyle = `rgb(${surface.map((value) => Math.round(value * 255)).join(" ")})`;
 				back.fillRect(0, 0, w, h);
-				if (ambience && !photoToolbar)
+				if (
+					ambience &&
+					!overPaper &&
+					!photoToolbar &&
+					pageY < ambience.firstElementChild.offsetHeight
+				)
 					drawDom(back, ambience, {
 						origin: { left: x, top: y },
+						skip: (element) => element.classList.contains("story-light"),
+						onStale: invalidateBackdrop,
 						region: { left: x, top: y, right: x + w, bottom: y + h },
 					});
 				return true;
@@ -194,11 +208,11 @@ function mount(host) {
 				shadow: control ? 0.12 * lerp(0.55, 1, pressed) : 0,
 				shadowSoftness: 34 * lerp(0.6, 1, pressed),
 				shadowOffset: 22 * lerp(0.5, 1, pressed),
-				strength: soft ? 0.22 : 1,
+				strength: soft ? 0.16 : 0.86,
 				color,
 				surface,
 				border,
-				borderAlpha: dark ? (pane ? 0.79 : 0.45) : soft ? 0.22 : 0.42,
+				borderAlpha: dark ? (pane ? 0.7 : 0.29) : soft ? 0.24 : 0.49,
 				borderWidth: pane ? 0.3 : 0.95,
 				edgeClear: 0.2,
 				cursorLight: control,
@@ -210,15 +224,16 @@ function mount(host) {
 					dispersion: soft ? 0 : 0.12,
 					blurCenter: 0.35,
 					blurEdge: 2.2,
-					frost: pane
-						? 0.6
-						: soft
-							? dark
-								? 0.62
-								: 0.85
-							: tinted()
-								? 0.74
-								: 0.58,
+					frost:
+						pane || navigation
+							? 0.72
+							: soft
+								? dark
+									? 0.8
+									: 0.85
+								: tinted()
+									? 0.74
+									: 0.58,
 					blur: pane ? 10 : soft ? 3 : 0,
 					radial: soft ? 0.065 : undefined,
 				},
@@ -419,7 +434,7 @@ function start() {
 	watch(document.body, true);
 }
 function reset() {
-	if (!useGlass()) {
+	if (!glassEnabled()) {
 		inView.disconnect();
 		for (const host of views.keys()) unmount(host);
 	} else start();
@@ -494,7 +509,7 @@ if (
 			for (const node of record.addedNodes) {
 				if (!(node instanceof Element)) continue;
 				wrapFields(node);
-				if (useGlass()) watch(node, true);
+				if (glassEnabled()) watch(node, true);
 				if (node.matches(segments)) groups.observe(node);
 				for (const group of node.querySelectorAll(segments))
 					groups.observe(group);
@@ -521,6 +536,10 @@ if (
 	reduced.addEventListener("change", reset);
 	forced.addEventListener("change", reset);
 	compact.addEventListener("change", repaint);
+	new MutationObserver(repaint).observe(document.body, {
+		attributes: true,
+		attributeFilter: ["data-view"],
+	});
 	window.addEventListener("scroll", repaint, { passive: true });
 	window.addEventListener("pageshow", repaint);
 	reset();

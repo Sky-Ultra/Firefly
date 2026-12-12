@@ -7,8 +7,8 @@ const el = (tag, text) => {
 	return node;
 };
 const ctrl = (label, type, value = "") => {
-	const wrap = el("label", label),
-		field = el("input");
+	const wrap = el("label", label);
+	const field = el("input");
 	field.type = type;
 	if (type === "checkbox") field.checked = !!value;
 	else field.value = value;
@@ -20,18 +20,36 @@ const button = (label) => {
 	b.type = "button";
 	return b;
 };
-export async function renderIntegrations(panel, section, { api, admin }) {
+export async function renderIntegrations(panel, _section, { api, admin }) {
 	if (!admin) return;
 	const state = await api("/integrations");
-	const title = el("h2", "通知与氛围组"),
-		status = el("p");
+	const status = el("p");
 	status.setAttribute("role", "status");
-	panel.replaceChildren(title, status);
+	const layout = el("div");
+	layout.className = "story-settings";
+	const index = el("nav");
+	index.setAttribute("aria-label", "设置分组");
+	const sections = el("div");
+	layout.append(index, sections);
+	panel.replaceChildren(status, layout);
 	const group = (title, desc) => {
 		const g = el("section");
 		g.className = "story-settings-block";
-		g.append(el("h3", title), el("p", desc));
-		panel.append(g);
+		const heading = el("h3", title);
+		heading.tabIndex = -1;
+		g.append(heading, el("p", desc));
+		sections.append(g);
+		const jump = button(title);
+		jump.addEventListener("click", () => {
+			heading.focus({ preventScroll: true });
+			g.scrollIntoView({
+				block: "start",
+				behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+					? "instant"
+					: "smooth",
+			});
+		});
+		index.append(jump);
 		return g;
 	};
 	const post = (path, body) =>
@@ -66,8 +84,8 @@ export async function renderIntegrations(panel, section, { api, admin }) {
 		action(push, "开启本机通知", async () => {
 			if ((await Notification.requestPermission()) !== "granted")
 				throw Error("浏览器未授予通知权限。");
-			const registration = await reg(),
-				{ key } = await api("/integrations/key");
+			const registration = await reg();
+			const { key } = await api("/integrations/key");
 			const raw = Uint8Array.from(
 				atob(
 					key.replace(/-/g, "+").replace(/_/g, "/") +
@@ -107,12 +125,12 @@ export async function renderIntegrations(panel, section, { api, admin }) {
 		"邮件通知",
 		"可使用已有邮箱的 SMTP 授权码，通过 465 端口及 TLS 发送。",
 	);
-	const [fromL, from] = ctrl("发件邮箱", "email", state.mail.from),
-		[toL, to] = ctrl("收件邮箱", "email", state.mail.to),
-		[codeL, code] = ctrl("SMTP 授权码", "password"),
-		[enabledL, enabled] = ctrl("启用邮件", "checkbox", state.mail.enabled);
-	const hostL = el("label", "邮件服务器"),
-		host = el("select");
+	const [fromL, from] = ctrl("发件邮箱", "email", state.mail.from);
+	const [toL, to] = ctrl("收件邮箱", "email", state.mail.to);
+	const [codeL, code] = ctrl("SMTP 授权码", "password");
+	const [enabledL, enabled] = ctrl("启用邮件", "checkbox", state.mail.enabled);
+	const hostL = el("label", "邮件服务器");
+	const host = el("select");
 	for (const h of state.hosts) {
 		const o = el("option", h);
 		o.value = h;

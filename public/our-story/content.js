@@ -1,12 +1,13 @@
+import { openLightbox } from "./lightbox.js";
 import { photoAccept, photoHint } from "./photo-format.js";
 import { photoData } from "./photo-upload.js";
-import { createStoryEditor, markdownEngine } from "./story-editor.js";
-import { openLightbox } from "./lightbox.js";
 import { confirmStory } from "./story-dialog.js";
+import { createStoryEditor, markdownEngine } from "./story-editor.js";
+
 const sectionNames = {
 	memories: "点点滴滴",
 	anniversaries: "纪念日",
-	messages: "留言板",
+	messages: "留言信箱",
 	"manage-content": "内容管理",
 };
 const visibilityNames = {
@@ -40,7 +41,7 @@ function el(tag, text, cls) {
 	return node;
 }
 
-function field(form, label, name, type = "text", value = "", list) {
+function field(form, label, name, type = "text", value = "", list = null) {
 	const wrapper = el("label", null, "sc-field");
 	const labelText = el("span", label);
 	labelText.id = "sc-label-" + crypto.randomUUID();
@@ -66,6 +67,7 @@ function field(form, label, name, type = "text", value = "", list) {
 }
 
 function feedback(target, text, error = false) {
+	target.classList.remove("sc-delivered");
 	target.textContent = text;
 	target.classList.toggle("sc-error", error);
 }
@@ -130,7 +132,7 @@ function lunarParts(ms) {
 	);
 	return {
 		year: +parts.relatedYear,
-		month: parseInt(parts.month, 10),
+		month: Number.parseInt(parts.month, 10),
 		leap: parts.month.includes("bis"),
 		day: +parts.day,
 	};
@@ -228,14 +230,18 @@ function picture(url, name) {
 	return image;
 }
 
-export async function renderContent(panel, section, { api, admin, memoryId }) {
+export async function renderContent(
+	panel,
+	section,
+	{ api, admin, memoryId, returnPage },
+) {
 	if (!sectionNames[section]) return;
 	const root = el("section", null, "sc-view");
-	const heading = el("h2", sectionNames[section]);
+	root.setAttribute("aria-label", sectionNames[section]);
 	const status = el("p", "", "sc-status");
 	status.setAttribute("role", "status");
 	const view = el("div", null, "sc-content");
-	root.append(heading, status, view);
+	root.append(status, view);
 	panel.replaceChildren(root);
 	const managing = section === "manage-content";
 	let listKind = managing ? "memories" : section;
@@ -260,8 +266,13 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 			["anniversaries", "纪念日"],
 			["moderation", "留言审核"],
 		]) {
-			const tab = button(name, async () => {
+			const tab = el("button", name);
+			tab.type = "button";
+			tab.addEventListener("click", async () => {
+				if (key === listKind) return;
 				listKind = key;
+				for (const other of nav.querySelectorAll("button"))
+					other.setAttribute("aria-pressed", String(other === tab));
 				await list(1);
 			});
 			tab.setAttribute("aria-pressed", String(listKind === key));
@@ -273,12 +284,28 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 	async function list(num = listPage) {
 		const kind = listKind;
 		listPage = num;
-		const result = await api("/" + kind + "?page=" + num);
-		if (listKind !== kind) return;
+		const nav = managing && (view.querySelector(".sc-tabs") || tools());
+		const region = el("div", null, "sc-collection");
+		region.dataset.kind = kind;
+		if (nav && nav.parentElement === view) {
+			// Keep focus and the travelling lens on the same tab bar while changing lists.
+			nav.nextElementSibling.replaceWith(region);
+			status.textContent = "";
+		} else show(...(nav ? [nav] : []), region);
+		region.append(el("p", "正在读取…", "sc-meta"));
+		let result;
+		try {
+			result = await api("/" + kind + "?page=" + num);
+		} catch (error) {
+			if (region.parentElement !== view) return;
+			region.replaceChildren(button("重试", () => list(num)));
+			feedback(status, error.message, true);
+			return;
+		}
+		if (region.parentElement !== view) return;
+		region.replaceChildren();
 		if (section === "memories" && location.hash === "#memories")
 			history.replaceState({ ...history.state, storyMemoryPage: num }, "");
-		const region = el("div");
-		show(...(managing ? [tools()] : []), region);
 		if (kind === "moderation") {
 			for (const item of result.items) region.append(moderationCard(item));
 			if (!result.items.length)
@@ -289,18 +316,27 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 				region.append(
 					button(isMemory ? "写一条回忆" : "添加纪念日", () => editor(kind)),
 				);
-			const cards = el("div", null, "sc-grid");
+			const cards = el("div", null, isMemory ? "sc-grid" : "sc-timeline");
+			cards.dataset.listPage = result.page;
 			for (const item of result.items) {
 				const card = el("article", null, "sc-card");
-				if (item.cover)
+				if (item.cover && !item.locked)
 					card.append(picture(imagePath(kind, item.id, item.cover), ""));
-				if (item.day) card.append(el("time", item.day, "sc-meta"));
+				if (item.day) {
+					const date = el("time", item.day, "sc-meta");
+					date.dateTime = item.day;
+					card.append(date);
+				}
 				card.append(el("h3", item.title));
-				if (item.locked) card.append(el("p", "这条回忆需要访问密码。"));
-				else {
+				if (item.locked) {
+					card.classList.add("sc-locked");
+					card.append(el("p", "这条回忆需要访问密码。"));
+				} else {
 					const meta = isMemory
 						? [item.mood, item.location]
-						: [item.category, anniversaryTiming(item)];
+						: [item.category, item.calendar === "lunar" ? "农历" : "公历"];
+					if (!isMemory)
+						card.append(el("p", anniversaryTiming(item), "sc-countdown"));
 					if (item.visibility !== "public")
 						meta.push(visibilityNames[item.visibility]);
 					if (meta.some(Boolean))
@@ -323,7 +359,7 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 				card.append(actions);
 				cards.append(card);
 			}
-			region.append(cards);
+			if (result.items.length) region.append(cards);
 			if (!result.items.length)
 				region.append(
 					el(
@@ -350,6 +386,7 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 		if (kind === "memories")
 			actions.append(link("回忆永久链接", "/our-story/#memories/" + id));
 		show(actions, article);
+		if (!memoryId) actions.scrollIntoView?.({ block: "start" });
 		article.append(el("h3", item.title));
 		if (item.locked) {
 			const form = el("form");
@@ -387,8 +424,8 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 			control.type = "button";
 			control.ariaLabel = "查看大图 · " + (image.alt || photos[index].alt);
 			control.append(image);
-			control.addEventListener("click", () =>
-				openLightbox(article, photos, index, control),
+			control.addEventListener("click", (event) =>
+				openLightbox(article, photos, index, control, event.detail > 0),
 			);
 			return control;
 		}
@@ -401,8 +438,8 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 				}).root;
 				for (const image of body.querySelectorAll("img[data-photo-id]")) {
 					if (image.closest("a")) continue;
-					const parent = image.parentNode,
-						after = image.nextSibling;
+					const parent = image.parentNode;
+					const after = image.nextSibling;
 					const index = photos.findIndex(
 						(photo) => photo.id === Number(image.dataset.photoId),
 					);
@@ -544,7 +581,11 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 			button(
 				"删除记录",
 				async () => {
-					if (!(await confirmStory("删除《" + item.title + "》以及它的全部照片和评论？")))
+					if (
+						!(await confirmStory(
+							"删除《" + item.title + "》以及它的全部照片和评论？",
+						))
+					)
 						return;
 					await api(route, { method: "DELETE" });
 					await list(1);
@@ -600,24 +641,43 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 		area.append(form);
 	}
 
-	async function discussion(area, route, allow, page = 1) {
-		const result = await api(route + "?page=" + page);
+	async function discussion(area, route, allow) {
+		const result = await api(route + "?page=1");
 		area.replaceChildren();
-		const composer = el("div");
+		const composer = el("div", null, "sc-compose-note");
+		const receipt = el("p", "", "sc-receipt");
+		receipt.setAttribute("role", "status");
+		const notes = el("div", null, "sc-notes");
+		area.classList.add("sc-discussion");
 		if (allow) area.append(composer);
 		else area.append(el("p", "评论已关闭。", "sc-meta"));
-		function compose(parent) {
+		area.append(notes);
+		// Drafts live only for the lifetime of this discussion, never in browser storage.
+		const drafts = new Map();
+		let author = "";
+		let sending = false;
+		let notesRequest = 0;
+		function compose(parent, focus = false) {
+			if (sending) return;
+			const target = parent?.id ?? null;
 			const form = el("form");
-			composer.replaceChildren(form);
+			feedback(receipt, "");
+			composer.replaceChildren(form, receipt);
+			const mailbox = section === "messages";
+			if (mailbox && !parent) form.append(el("h3", "写给我们"));
 			if (parent)
 				form.append(
 					el("p", "回复 " + parent.name),
-					button("取消回复", () => compose(null)),
+					button("取消回复", () => compose(null, true)),
 				);
 			const name = admin ? null : field(form, "怎么称呼你", "name");
 			if (name) {
 				name.required = true;
 				name.maxLength = 40;
+				name.value = author;
+				name.addEventListener("input", () => {
+					author = name.value;
+				});
 			}
 			const body = field(
 				form,
@@ -627,38 +687,93 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 			);
 			body.required = true;
 			body.maxLength = 2000;
+			body.value = drafts.get(target) || "";
+			const remaining = el("small", "", "sc-remaining");
+			remaining.setAttribute("aria-hidden", "true");
+			body.closest("label").firstElementChild.append(remaining);
+			const updateLength = () => {
+				const left = body.maxLength - body.value.length;
+				remaining.textContent = left <= 160 ? "还可写 " + left + " 字" : "";
+			};
+			updateLength();
+			body.addEventListener("input", () => {
+				if (body.value) drafts.set(target, body.value);
+				else drafts.delete(target);
+				if (receipt.textContent) feedback(receipt, "");
+				updateLength();
+			});
+			body.placeholder = parent
+				? "回复 " + parent.name
+				: mailbox
+					? "想对我们说的话…"
+					: "写下你的评论…";
 			if (!admin) form.append(el("p", "留言审核后公开。", "sc-meta"));
-			formAction(form, parent ? "提交回复" : "提交留言", status, async () => {
-				const saved = await api(route, {
-					method: "POST",
-					body: {
-						name: name?.value,
-						body: body.value,
-						parentId: parent?.id ?? null,
-					},
-				});
-				await discussion(area, route, allow, 1);
+			formAction(form, parent ? "提交回复" : "提交留言", receipt, async () => {
+				feedback(receipt, "");
+				sending = true;
+				form.setAttribute("aria-busy", "true");
+				body.readOnly = true;
+				if (name) name.readOnly = true;
+				let saved;
+				try {
+					saved = await api(route, {
+						method: "POST",
+						body: { name: name?.value, body: body.value, parentId: target },
+					});
+				} finally {
+					sending = false;
+					form.removeAttribute("aria-busy");
+					body.readOnly = false;
+					if (name) name.readOnly = false;
+				}
+				drafts.delete(target);
+				compose(null);
 				feedback(
-					status,
+					receipt,
 					saved.approved ? "留言已发布。" : "已收到，留言正在等待审核。",
 				);
+				receipt.classList.add("sc-delivered");
+				receipt.scrollIntoView?.({ block: "nearest" });
+				if (saved.approved) {
+					try {
+						await loadNotes(1);
+					} catch {
+						feedback(receipt, "留言已发布。列表暂时无法刷新，请稍后查看。");
+					}
+				}
 			});
-			if (parent) body.focus();
+			if (focus) body.focus();
+		}
+		async function loadNotes(num) {
+			const request = ++notesRequest;
+			const page = await api(route + "?page=" + num);
+			if (request === notesRequest) drawNotes(page);
+		}
+		function drawNotes(page) {
+			notes.replaceChildren();
+			for (const item of page.items) {
+				const card = noteCard(item);
+				if (allow && !item.parentId)
+					card.append(button("回复", () => compose(item, true)));
+				notes.append(card);
+			}
+			if (!page.items.length)
+				notes.append(
+					el(
+						"p",
+						section === "messages" ? "还没有公开留言。" : "还没有公开评论。",
+						"sc-empty",
+					),
+				);
+			pager(notes, page, loadNotes);
 		}
 		if (allow) compose(null);
-		for (const item of result.items) {
-			const card = noteCard(item);
-			if (allow && !item.parentId)
-				card.append(button("回复", () => compose(item)));
-			area.append(card);
-		}
-		if (!result.items.length)
-			area.append(el("p", "还没有公开留言。", "sc-empty"));
-		pager(area, result, (num) => discussion(area, route, allow, num));
+		drawNotes(result);
 	}
 
 	function noteCard(item) {
 		const card = el("article", null, "sc-note");
+		if (item.replyTo) card.classList.add("sc-reply");
 		card.append(
 			el(
 				"h4",
@@ -763,7 +878,7 @@ export async function renderContent(panel, section, { api, admin, memoryId }) {
 			show(memoryListLink());
 			await open("memories", memoryId);
 		} else if (section === "memories")
-			await list(history.state?.storyMemoryPage || 1);
+			await list(returnPage || history.state?.storyMemoryPage || 1);
 		else await list(1);
 	} catch (error) {
 		feedback(status, error.message, true);

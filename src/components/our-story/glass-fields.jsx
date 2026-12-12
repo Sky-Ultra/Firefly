@@ -7,6 +7,11 @@ const surfaces = new Map();
 const forced = matchMedia("(forced-colors: active)");
 
 function read(select) {
+	// A blank value can be a real choice (e.g. a custom wish), not just a placeholder.
+	const options = [...select.options];
+	const placeholder = options.find(
+		(option) => !option.value && option.disabled,
+	);
 	const label =
 		select.getAttribute("aria-label") ||
 		[...select.labels]
@@ -24,15 +29,16 @@ function read(select) {
 			.join(" ");
 	return {
 		label,
-		value: select.value || null,
+		value:
+			select.selectedIndex < 0 || select.selectedOptions[0] === placeholder
+				? null
+				: String(select.selectedIndex),
 		disabled: select.matches(":disabled"),
-		placeholder:
-			[...select.options].find((option) => option.value === "")?.label ||
-			"请选择",
-		options: [...select.options]
-			.filter((option) => option.value !== "")
+		placeholder: placeholder?.label || "请选择",
+		options: options
+			.filter((option) => option !== placeholder)
 			.map((option) => ({
-				value: option.value,
+				value: String(option.index),
 				label: option.label,
 				disabled: option.matches(":disabled"),
 			})),
@@ -47,10 +53,16 @@ function update(select, entry, props) {
 		entry.root.render(
 			<GlassSelect
 				{...props}
+				tempo="quick"
 				className="story-glass-select"
 				onValueChange={(value) => {
-					if (select.matches(":disabled") || value === select.value) return;
-					select.value = value ?? "";
+					if (
+						value == null ||
+						select.matches(":disabled") ||
+						value === String(select.selectedIndex)
+					)
+						return;
+					select.selectedIndex = Number(value);
 					select.dispatchEvent(new Event("input", { bubbles: true }));
 					select.dispatchEvent(new Event("change", { bubbles: true }));
 					schedule();
@@ -81,14 +93,6 @@ function reconcile() {
 			select.size > 1 ||
 			select.hidden ||
 			select.closest(".sc-markdown, .sc-prose, .story-field-glass")
-		)
-			continue;
-		if (
-			[...select.options].some(
-				(option) =>
-					!option.value && !option.disabled && select.options.length > 1,
-			) &&
-			!select.matches("[aria-label='插入内容块']")
 		)
 			continue;
 		const props = read(select);

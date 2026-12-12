@@ -4,6 +4,7 @@ import glassCss from "../../../public/our-story/liquid-glass.css?raw";
 import motionCss from "../../../public/our-story/motion.css?raw";
 import storyCss from "../../../public/our-story/story.css?raw";
 import { siteConfig } from "../../config/siteConfig";
+import { sections } from "./sections";
 
 interface Props {
 	admin?: boolean;
@@ -12,22 +13,13 @@ const { admin = false } = Astro.props;
 const title = admin ? "管理 · Our Story" : "我们的小宇宙 · Our Story";
 const home = "/our-story/";
 const links = [
-	{ label: "首页", section: "home", icon: "mdi:home-outline" },
-	{ label: "点点滴滴", section: "memories", icon: "mdi:camera-outline" },
-	{
-		label: "心有灵犀",
-		section: "affinity",
-		icon: "mdi:creation-outline",
-		private: true,
-	},
-	{ label: "纪念日", section: "anniversaries", icon: "mdi:calendar-heart" },
-	{
-		label: "花信如期",
-		section: "cycles",
-		icon: "mdi:calendar-month-outline",
-		private: true,
-	},
-	{ label: "心意商城", section: "shop", icon: "mdi:storefront-outline" },
+	{ label: "首页", section: "home", icon: "mdi:home-outline", private: false },
+	...sections.map(({ id, icon, title, private: locked }) => ({
+		section: id,
+		icon,
+		label: title,
+		private: locked,
+	})),
 ];
 ---
 <!doctype html>
@@ -50,7 +42,7 @@ const links = [
 				let mode = root.dataset.mode;
 				let hue = root.dataset.hue;
 				try {
-					mode = localStorage.getItem("theme") || mode;
+					mode = localStorage.getItem("our-story:theme") || localStorage.getItem("theme") || mode;
 					hue = localStorage.getItem("hue") || hue;
 				} catch {}
 				root.dataset.mode = ["light", "dark"].includes(mode) ? mode : "system";
@@ -64,44 +56,38 @@ const links = [
 		<link rel="stylesheet" href="/our-story/personal.css" />
 		<style is:inline set:html={glassCss}></style>
 	</head>
-	<body data-no-swup data-story-page={admin ? "admin" : "home"}>
+	<body data-view={admin ? "login" : "home"} data-no-swup data-story-page={admin ? "admin" : "home"}>
 		<a class="story-skip" href="#story-main">跳到主要内容</a>
 		<div class="story-ambience" aria-hidden="true">
-		    <div class="story-ambience-track">
-		        <Icon name="mdi:heart-outline" class="ambience-mark ambience-heart-left" />
-		        <Icon name="mdi:heart-outline" class="ambience-mark ambience-heart-right" />
-		        <Icon name="mdi:heart-outline" class="ambience-mark ambience-heart-low" />
-		        <Icon name="mdi:creation-outline" class="ambience-mark ambience-spark-high" />
-		        <Icon name="mdi:creation-outline" class="ambience-mark ambience-spark-low" />
-		    </div>
-		    <div class="story-ambience-orbits"></div>
-		    <div class="story-ambience-sky">
-		        <span class="ambience-star ambience-star-cross" style="--star-x: 7%; --star-y: 18%; --star-delay: -2s"></span>
-		        <span class="ambience-star" style="--star-x: 15%; --star-y: 25%; --star-delay: -7s"></span>
-		        <span class="ambience-star ambience-star-extra" style="--star-x: 23%; --star-y: 15%; --star-delay: -4s"></span>
-		        <span class="ambience-star ambience-star-cross ambience-star-extra" style="--star-x: 31%; --star-y: 32%; --star-delay: -9s"></span>
-		        <span class="ambience-star ambience-star-extra" style="--star-x: 69%; --star-y: 17%; --star-delay: -3s"></span>
-		        <span class="ambience-star" style="--star-x: 78%; --star-y: 28%; --star-delay: -6s"></span>
-		        <span class="ambience-star ambience-star-cross" style="--star-x: 91%; --star-y: 39%; --star-delay: -5s"></span>
-		        <span class="ambience-star" style="--star-x: 95%; --star-y: 25%; --star-delay: -10s"></span>
-		        <span class="ambience-star ambience-star-extra" style="--star-x: 5%; --star-y: 55%; --star-delay: -1s"></span>
-		        <span class="ambience-star ambience-star-cross" style="--star-x: 16%; --star-y: 67%; --star-delay: -8s"></span>
-		        <span class="ambience-star" style="--star-x: 9%; --star-y: 86%; --star-delay: -5.5s"></span>
-		        <span class="ambience-star ambience-star-extra" style="--star-x: 82%; --star-y: 58%; --star-delay: -2.5s"></span>
-		        <span class="ambience-star ambience-star-cross ambience-star-extra" style="--star-x: 77%; --star-y: 90%; --star-delay: -6.5s"></span>
-		        <span class="ambience-star" style="--star-x: 94%; --star-y: 82%; --star-delay: -8.5s"></span>
-		        <Icon name="mdi:heart" class="ambience-mark ambience-heart-petal ambience-petal-left" />
-		        <Icon name="mdi:heart" class="ambience-mark ambience-heart-petal ambience-petal-top" />
-		        <Icon name="mdi:heart" class="ambience-mark ambience-heart-petal ambience-petal-right" />
-		        <span class="ambience-comet ambience-comet-high"></span>
-		        <span class="ambience-comet ambience-comet-west"></span>
-		        <span class="ambience-comet ambience-comet-east"></span>
-		        <span class="ambience-comet ambience-comet-low"></span>
-		    </div>
+			<div class="story-landscape">
+				<svg class="story-light" viewBox="0 0 945 403" fill="none" focusable="false">
+					<g class="story-ripples" stroke="currentColor" stroke-linecap="round">
+						{[[487,199,4],[527,210,9],[551,191,7],[543,219,5],[581,202,5],[601,191,3],[804,198,5],[782,205,3]].map(([x,y,w],i) =>
+							<path d={`M${x} ${y}h${w}`} style={`animation-delay:${-i * 1.27}s`}/>
+						)}
+					</g>
+					<g class="story-beacon">
+						<circle cx="878.5" cy="133.5" r="9" opacity=".45" />
+						<circle cx="878.5" cy="133.5" r="2.4" />
+					</g>
+					<g class="story-sky-heart">
+						<path pathLength="1" d="M687 151C683 147 670 140 674 133C678 126 684 131 686 136C688 128 697 126 699 132C701 139 691 147 685 152" />
+						<path pathLength="1" d="M667 140l-5 1m8-13-3-5m36 3 3-5m0 15 5-1" />
+					</g>
+				</svg>
+			</div>
 		</div>
 		<header class="site-nav" id="site-nav">
 			<div class="nav-inner">
-				<div class="nav-brand nav-glass"><a href={home} class="logo" aria-label="故事首页"><span>CC</span> Our Story</a></div>
+				<div class="nav-brand nav-glass">
+					<a href={home} class="logo" aria-label="故事首页">
+						<svg viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+							<path d="M28 31C22 27 3 26 4 14C5 6 14 6 18 12C18 3 30 1 33 8C36 16 26 27 28 31Z" />
+							<path d="M19 20C17 13 23 10 28 16C34 9 45 13 43 21C41 28 32 30 27 36C26 32 20 28 19 24" />
+						</svg>
+						Our Story
+					</a>
+				</div>
 				<nav class="nav-glass" id="story-navigation" aria-label="故事导航">
 					<span class="nav-highlight" aria-hidden="true"></span>
 					{links.map(link => <a href={(link.private ? "/our-story/admin/" : home) + (link.section === "home" ? "" : "#" + link.section)} data-story-nav={link.section} aria-current={!admin && link.section === "home" ? "page" : undefined}>
@@ -120,15 +106,18 @@ const links = [
 		<main id="story-main" tabindex="-1" data-pagefind-ignore data-glass-skip>
 			<slot />
 			<section class="story-workspace" data-story-workspace hidden aria-labelledby="story-section-title">
-				<a class="story-back" href={admin ? "/our-story/admin/" : home}><Icon name="mdi:arrow-left" />{admin ? "管理首页" : "故事首页"}</a>
-				<h1 id="story-section-title" tabindex="-1"></h1>
+				<a class="story-back" href={admin ? "/our-story/admin/" : home}><Icon name="mdi:arrow-left" /><span>{admin ? "管理首页" : "故事首页"}</span></a>
+				<div class="story-chapter">
+					<img data-chapter-art hidden width="88" height="88" alt="" />
+					<h1 id="story-section-title" tabindex="-1"></h1>
+				</div>
 				<div data-story-panel></div>
 			</section>
 			<noscript><p class="story-noscript">请启用 JavaScript 以使用互动模块和登录功能。</p></noscript>
 		</main>
 		<footer class="story-footer">
-			<a class="story-brand" href={home}><span aria-hidden="true">CC</span> Our Story</a>
-			<p>Made with <span aria-hidden="true">♥</span> for the two of us.</p>
+			<a class="story-brand" href={home}>Our Story</a>
+			<p>晓看天色暮看云，行也思君，坐也思君</p>
 			<a href="/">返回 Firefly <Icon name="mdi:arrow-top-right" /></a>
 		</footer>
 		<button class="to-top" type="button" aria-label="回到顶部" title="回到顶部" hidden><Icon name="mdi:arrow-up" /></button>

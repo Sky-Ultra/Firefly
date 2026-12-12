@@ -2,13 +2,23 @@
 (() => {
 	const root = document.documentElement;
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+	const landscape = document.querySelector(".story-landscape");
+	if (landscape && "IntersectionObserver" in window) {
+		const horizon = new IntersectionObserver(([entry]) => {
+			landscape.parentElement.classList.toggle(
+				"is-still",
+				!entry.isIntersecting,
+			);
+		});
+		horizon.observe(landscape);
+	}
 	const header = document.getElementById("site-nav");
 	if (header) {
 		const links = header.querySelector("#story-navigation");
 		const menuButton = header.querySelector(".nav-menu-toggle");
 		const highlight = links.querySelector(".nav-highlight");
 		const activeLink = () => links.querySelector('[aria-current="page"]');
-		const mobile = window.matchMedia("(max-width: 820px)");
+		const mobile = window.matchMedia("(max-width: 960px)");
 		const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
 		let hoveredLink = null;
 		if (root.classList.contains("nav-arrival")) {
@@ -143,36 +153,37 @@
 		});
 	}
 
-	const ambience = document.querySelector(".story-ambience");
-	const scrollRoot = document.scrollingElement;
-
-	if (ambience && scrollRoot) {
-		let frame = 0;
-		const updateAmbience = () => {
-			frame = 0;
-			if (reduced.matches) return;
-
-			const distance = scrollRoot.scrollHeight - scrollRoot.clientHeight;
-			const progress =
-				distance > 0
-					? Math.min(1, Math.max(0, scrollRoot.scrollTop / distance))
-					: 0;
-			ambience.style.setProperty("--ambience-scroll", progress.toFixed(4));
-		};
-		const scheduleAmbience = () => {
-			if (!frame) frame = requestAnimationFrame(updateAmbience);
-		};
-
-		window.addEventListener("scroll", scheduleAmbience, { passive: true });
-		window.addEventListener("resize", scheduleAmbience);
-		window.addEventListener("pageshow", scheduleAmbience);
-		reduced.addEventListener("change", scheduleAmbience);
-		updateAmbience();
+	const counterObserver = new MutationObserver((entries) => {
+		for (const { target, removedNodes } of entries) {
+			if (reduced.matches || !target.animate || !target.getClientRects().length)
+				continue;
+			if (target.textContent === removedNodes[0]?.textContent) continue;
+			target.animate(
+				[
+					{ opacity: 0.45, transform: "translateY(4px)" },
+					{ opacity: 1, transform: "translateY(0)" },
+				],
+				{ duration: 210, easing: "cubic-bezier(.22, 1, .36, 1)" },
+			);
+		}
+	});
+	for (const value of document.querySelectorAll(
+		".story-ledger dd, .story-blessings strong, .story-miss strong",
+	)) {
+		counterObserver.observe(value, { childList: true });
 	}
+	const refreshIcon = document.querySelector(".story-sync svg");
+	refreshIcon?.closest("button").addEventListener("click", () => {
+		if (!reduced.matches && refreshIcon.animate)
+			refreshIcon.animate(
+				{ rotate: ["0deg", "360deg"] },
+				{ duration: 450, easing: "ease-out" },
+			);
+	});
 
 	if (!("IntersectionObserver" in window)) return;
 	const revealSelector =
-		".story-section-head, .story-feature, .story-recent li, .sc-card, .ps-card, .story-admin-grid a";
+		".story-section-head, .story-feature, .story-recent li, .sc-card, .ps-card, .story-admin-grid a, .sc-note, .ps-month";
 	const observer = new IntersectionObserver(
 		(entries) => {
 			let order = 0;
@@ -193,10 +204,16 @@
 	const observeCards = (element) => {
 		if (!(element instanceof Element)) return;
 		if (element.matches(revealSelector)) observer.observe(element);
-		element
-			.querySelectorAll(revealSelector)
-			.forEach((card) => observer.observe(card));
+		for (const card of element.querySelectorAll(revealSelector))
+			observer.observe(card);
 	};
+	// Remove the entrance animation so leaving a focused card never replays it.
+	const clearReveal = (event) => {
+		if (event.animationName !== "story-rise") return;
+		event.target.classList.remove("motion-in-view");
+	};
+	document.addEventListener("animationend", clearReveal);
+	document.addEventListener("animationcancel", clearReveal);
 	observeCards(document.body);
 	new MutationObserver((entries) => {
 		for (const entry of entries) entry.addedNodes.forEach(observeCards);
