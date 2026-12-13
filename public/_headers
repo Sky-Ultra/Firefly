@@ -126,3 +126,8 @@
   X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Cache-Control: no-cache, must-revalidate
+
+/UniversityChoice/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-cache, must-revalidate

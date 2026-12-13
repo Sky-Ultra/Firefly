@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:32be1aa0c2c71cc36b2cb4a567d77a7a0bc62cc2825e6da54a0037f94b8dec55
+sourceHash: sha256:c719bea2453108c63006c408eac15f2d74491268d07b378d0e8bc09efa56b275
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -307,3 +307,7 @@ This article provides a brief record of updates to my personal website, beginnin
 - <mark class="theme-highlight">Major update</mark>: Three months ago today, I wrote the [very first entry](/posts/personal-website-changelog/#september-12-2026) here. “Added the personal website changelog.” So, three months later, what did we do today...? Added the personal website changelog. Yes, you read that right... This time, you can open [Activity → Changelog](/changelog/) in the top menu and browse the updates as a timeline or a graph. Oh, and when you find this entry on the graph, hover over it. Any guesses which day that little arrow flew in from...?
 - Fixed the cards jumping around in the background whenever you opened or closed an entry in the [interactive changelog](/changelog/). The line was supposed to move...
 - Tidied up the layout of [“A Few Thoughts on Relationships”](/posts/thoughts-on-relationships/). Nothing new in the essay. I just found the 14 paragraph breaks I’d lost on the way over from Word...
+
+## December 13, 2026
+
+- Added [Zhixiao · Atlas of Chinese Universities](/UniversityChoice/) to the [Toolkit](/tools/). You can look up universities, check subject rankings and compare up to four schools side by side. Oh, and the first time you visit, try opening your bookmarks in the top right. You haven’t bookmarked a single university yet... so how did three get in there?

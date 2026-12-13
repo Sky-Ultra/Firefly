@@ -2,7 +2,7 @@
 title: 个人网站更新日志
 titleEn: Personal Website Changelog
 published: 2026-09-12T18:00:00+10:00
-updated: 2026-12-12
+updated: 2026-12-13
 description: 记录个人网站的功能更新与优化
 descriptionEn: A record of feature updates and improvements to my personal website.
 image: random
@@ -318,3 +318,7 @@ draft: false
 - <mark class="theme-highlight">重要更新</mark>：三个月前的今天，我在这里写下了[第一条更新日志](/posts/personal-website-changelog/#2026912)，“新增个人网站更新日志”。那么三个月后的今天，我们更新了什么呢...？新增个人网站更新日志。没写错...这一次各位可以在顶栏的[动态-更新日志](/changelog/)下，通过时间线以及关系图两种方式查看网站的更新内容。对了，在关系图里找到这一条，把鼠标移上去，猜猜那条线是从哪一天飞过来的...？
 - 修复了点开以及关闭[动态更新日志](/changelog/)详情时，后面的卡片会跟着跳一下的问题。让你动的是那条线啊...
 - 优化了[《浅谈我对感情的看法》](/posts/thoughts-on-relationships/)的排版。没更新内容，只是把从 Word 搬过来的时候弄丢的 14 个回车找回来了...
+
+## 2026.12.13
+
+- 在[神器库](/tools/)中上架了[知校 · 中国高校图鉴](/UniversityChoice/)。可以查学校、看学科排名，还可以把四所大学放在一起对比。对了，各位第一次打开的时候可以先点一下右上角的收藏夹。明明一所都还没收藏，怎么就有三所了呢...？

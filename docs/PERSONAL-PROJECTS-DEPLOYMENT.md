@@ -68,3 +68,21 @@ node scripts/sync-petalwake.mjs 'E:\Codex Project\Petalwake-2\petalwake-2\petalw
 ![驾照通首页和返回 Firefly 按钮](images/drive-license-firefly.webp)
 
 ![驾照通夜间模式](images/drive-license-night.webp)
+
+## 知校 · 中国高校图鉴（2026-12-13）
+
+从[神器库](https://xiaoxiaoboluo.cn/tools/)的「本人项目」进入[知校](https://xiaoxiaoboluo.cn/UniversityChoice/)。院校详情、榜单和收藏在同一入口下用 URL 片段切换。进入页和超宽窗口在右下角显示「返回 Firefly」。窗口两侧放不下按钮时，内页把它放在页尾右下角，给榜单操作和对比栏让出空间。
+
+后续同步前，先在知校原项目中安装其锁文件对应的依赖并运行 `node --test`。随后在 Firefly 根目录运行
+
+```powershell
+node scripts/sync-university-choice.mjs 'E:\Codex Project\University Choice'
+```
+
+脚本使用知校自己的 Vite 配置和 Liquid Glass 组件，在构建时应用 Firefly 适配，发布到 `public/UniversityChoice/`。不改原工程和它的 `dist/`。若收藏逻辑、入口或校名索引有变，先核对脚本中的匹配位置。保留 `zhixiao-saved` 的已有值，包括清空后的 `[]`。首次访问按重庆师范大学、香港中文大学（香港本校）、华南农业大学的顺序初始化收藏。`zhixiao-compare` 保持独立。
+
+进入页的 `entry-wallpapers/`、发现页的 `home-wallpapers/` 和校园实景 `campus/` 独立发布，保留原始 WebP、字体和许可文件。横屏进入页通过 `srcset` 在 1920 和 3840 像素宽的版本间选择。同步后检查资源差异、空收藏刷新、窄屏对比栏、横竖屏切换和返回链接，再按主站流程构建发布。
+
+![知校横屏进入页](images/university-choice-entry.webp)
+
+![知校手机收藏页](images/university-choice-saved.webp)

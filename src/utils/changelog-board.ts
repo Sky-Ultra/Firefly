@@ -45,6 +45,7 @@ const topics: Topic[] = [
 		motif: "blossom",
 	},
 	{ matches: /留言信箱/, zh: "留言信箱", en: "Mailbox", motif: "paper-plane" },
+	{ matches: /知校/, zh: "知校", en: "Zhixiao", motif: "paper-plane" },
 	{
 		matches: /驾照通/,
 		zh: "驾照通",
@@ -158,6 +159,11 @@ const topics: Topic[] = [
 // Only short headings live here. Dates, order, full text, links and the major
 // flag belong to the published bilingual log. New rows work without a heading.
 const headings: [string, string, string][] = [
+	[
+		"上架了知校",
+		"知校 · 中国高校图鉴",
+		"Zhixiao · Atlas of Chinese Universities",
+	],
 	[
 		"让你动的是那条线",
 		"让你动的是那条线啊...",
@@ -337,7 +343,7 @@ function describe(
 	// Matching the text as well as the release window keeps later posts about
 	// the same features from accidentally inheriting a historical headline.
 	const heading =
-		date <= "2026-12-12" && headings.find(([phrase]) => text.includes(phrase));
+		date <= "2026-12-13" && headings.find(([phrase]) => text.includes(phrase));
 	const title = post
 		? {
 				zh: plain(post[2]),
