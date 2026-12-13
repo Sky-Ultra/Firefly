@@ -126,6 +126,20 @@ test("the paragraph fix links to the essay it formats", () => {
 	assert.ok(relatedUpdates(post, nodes).includes(fix));
 });
 
+test("Zhixiao links to the previous Toolkit release in the graph and mobile details", () => {
+	const atlas = nodes.find((node) => node.id === "2026-12-13-1");
+	const driving = nodes.find((node) => node.id === "2026-12-10-2");
+	assert.ok(atlas && driving);
+	assert.match(atlas.title.zh, /知校/);
+	assert.match(atlas.title.en, /Zhixiao/);
+	for (const body of [atlas.body.zh, atlas.body.en]) {
+		assert.match(body, /href="\/UniversityChoice\/"/);
+		assert.match(body, /href="\/tools\/"/);
+	}
+	assert.ok(relatedUpdates(atlas, nodes, undefined, "graph").includes(driving));
+	assert.ok(relatedUpdates(atlas, nodes).includes(driving));
+});
+
 test("connections share a topic, have no loops or duplicates, and reach earlier milestones", () => {
 	const links = new Map<string, string[]>();
 	for (const entry of nodes) {

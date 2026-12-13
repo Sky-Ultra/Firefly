@@ -52,6 +52,22 @@ export const personalTools: ToolItem[] = [
 		spotlight: true,
 	},
 	{
+		name: "知校 · 中国高校图鉴",
+		description: {
+			zh: "按校名、城市或学科查找高校，看看历年排名，最多可同时对比四所院校。",
+			en: "Find universities by name, city or subject, explore past rankings and compare up to four schools.",
+		},
+		category: { zh: "本人项目", en: "My project" },
+		icon: "material-symbols:school-rounded",
+		image: "/UniversityChoice/zhixiao.svg",
+		href: "/UniversityChoice/",
+		accent: "#b73160",
+		tags: [
+			{ zh: "高校查询", en: "University search" },
+			{ zh: "院校对比", en: "Compare schools" },
+		],
+	},
+	{
 		name: "驾照通 · C2 科目一",
 		description: {
 			zh: "练习 C2 科目一公开题库和原创题，参加限时模考，复习错题和收藏。",
