@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:c719bea2453108c63006c408eac15f2d74491268d07b378d0e8bc09efa56b275
+sourceHash: sha256:a39ba5adbd3a5f599d13ce4d6cce2a78efd7b7bca82ef8cd91e97ed7e62724e8
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -311,3 +311,7 @@ This article provides a brief record of updates to my personal website, beginnin
 ## December 13, 2026
 
 - Added [Zhixiao · Atlas of Chinese Universities](/UniversityChoice/) to the [Toolkit](/tools/). You can look up universities, check subject rankings and compare up to four schools side by side. Oh, and the first time you visit, try opening your bookmarks in the top right. You haven’t bookmarked a single university yet... so how did three get in there?
+
+## December 17, 2026
+
+- Updated my essay [“A Few Thoughts on Relationships”](/posts/thoughts-on-relationships/). Last time I found 14 missing paragraph breaks. This time I wrote 13 new paragraphs...

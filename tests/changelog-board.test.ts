@@ -126,6 +126,20 @@ test("the paragraph fix links to the essay it formats", () => {
 	assert.ok(relatedUpdates(post, nodes).includes(fix));
 });
 
+test("the relationship essay revision connects to its earlier entries in both views", () => {
+	const revision = nodes.find((node) => node.id === "2026-12-17-1");
+	assert.ok(revision);
+	assert.equal(revision.kind, "content");
+	assert.match(revision.original.zh, /#20261217$/);
+	assert.match(revision.original.en, /#december-17-2026$/);
+	for (const view of ["graph", "detail"] as const) {
+		const related = relatedUpdates(revision, nodes, undefined, view);
+		assert.ok(related.some((node) => node.id === "2026-12-10-3"));
+		assert.ok(related.some((node) => node.id === "2026-12-12-9"));
+		assert.ok(related.every((node) => node.topics.includes("感情随笔")));
+	}
+});
+
 test("Zhixiao links to the previous Toolkit release in the graph and mobile details", () => {
 	const atlas = nodes.find((node) => node.id === "2026-12-13-1");
 	const driving = nodes.find((node) => node.id === "2026-12-10-2");
