@@ -25,15 +25,15 @@ test("the relationship essay renders the Word paragraphs, pauses and three quota
 		);
 		// Positive values count paragraphs, negative values count blank lines in the draft.
 		assert.deepEqual(
-			layout.slice(0, 28),
+			layout,
 			[
-				1, -1, 1, -1, 5, -1, 3, -1, 1, -1, 6, -1, 1, -1, 3, -1, 1, -1, 1, -2, 5,
-				-3, 2, -1, 4, -1, 1, -3,
+				1, -1, 1, -1, 5, -1, 3, -1, 5, -1, 4, -2, 1, -1, 7, -1, 1, -1, 3, -1, 1,
+				-1, 1, -2, 5, -3, 2, -1, 4, -1, 1, -1, 1, -1, 2, -1, 1,
 			],
 			file,
 		);
-		assert.ok(layout[28] >= 1, file);
 		const quotes = [...code.matchAll(/<blockquote>([\s\S]*?)<\/blockquote>/g)];
+		assert.equal(quotes.length, 3, file);
 		assert.equal(quotes[0][1].match(/<br\b/g)?.length, 4, file);
 		for (const i of [1, 2])
 			assert.match(quotes[i][1], /<mark class="theme-highlight">/, file);

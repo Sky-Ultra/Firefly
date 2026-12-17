@@ -1,6 +1,6 @@
 ---
 translationOf: thoughts-on-relationships.md
-sourceHash: sha256:102003773c3e15c7bca263306a4dad0fac195fde0a92a9845dc531e98670ca5a
+sourceHash: sha256:20b333d7680f7c67acd7ea927ddb65a6c93c93546444123edd0e4a815d430465
 ---
 
 The usual disclaimer: everything here is my personal opinion. Whatever opinions you have about it are none of my business. If you see things the same way I do, I’m very, very happy (we’re best friends, then). If it makes you angry enough to want to yell at me, I’m even damn happier.
@@ -19,13 +19,35 @@ I’ll keep updating this article.
 
 <div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
 
-First, the most basic principles. Because of where I am in my field, the friends around me are usually a few years older than me, some quite a few. Most of them are graduate students. Many ask whether I’ve had a girlfriend or dated anyone, and some urge me to find someone and stop being single. I don’t think I need to escape single life. There’s nothing wrong with it. I don’t want to date someone just for fun, either.
+First, the most basic principles. Because of where I am in my field, the friends around me are usually a few years older than me, some quite a few. Most of them are graduate students. Many ask whether I’ve had a girlfriend or dated anyone, and some urge me to find someone and stop being single. For starters, I don’t see why being single is something you’re supposed to escape. There’s nothing wrong with it. I don’t want to date someone just for fun, either.
 
 <mark class="theme-highlight">My rule about having a girlfriend is that once I fall for her, or we fall for each other, I have to take responsibility for her for life</mark>. I would never treat it as fooling around and take no responsibility for the other person, the way some people online do. It goes without saying that this is one of the most basic principles of being a decent person.
 
 <mark class="theme-highlight">I’ve never understood people who talk about dating just for fun. In the end they hurt the other person and themselves. Sigh.</mark>
 
 <div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
+
+<mark class="theme-highlight">I’ve always held feelings and love sacred. I like you, you like me too, so we get together… Maybe it’s down to how I was brought up and what I believe in. My idea of love is actually pretty simple…</mark>
+
+Before I get into it, though, I know perfectly well that these days plenty of people have their own reasons for putting a number on feelings. It makes me sick. Who knows what they’re after. Maybe there’s something in it for them, maybe they just want the clicks. Either way, a lot of people have really taken that way of thinking to heart. <mark class="theme-highlight">Wait, what? You can actually put a number on feelings…?</mark> Yep. These days, some people barely even ask themselves whether they like someone. They’re thinking, given what I have to offer, what kind of person can I land? What should I get in return…? <mark class="theme-highlight">Of course the practical stuff matters. But you can’t put a price tag on a person and call that the sum of their worth.</mark>
+
+How are you supposed to experience the simple joy of falling in love that way? You’ve practically put yourself on a shelf for sale…
+
+Love isn’t a contest. Who’s supposed to win? Being good to each other is just how we show our love. We’re hardly keeping a tally of favors to cash in later…
+
+Yeah, the people who go into a relationship looking for a big payoff are the very ones who’ll never get it. They love comparing their relationships with other people’s. Or, to put it another way, trying to outdo them. The minute they start making those comparisons, they’re already wearing themselves out… (All I can say is, watch fewer short videos. Douyin, TikTok included, can go straight to hell… I’ve never watched Douyin myself. I’ve seen enough videos about it on Bilibili to get some idea of the absolutely wild stuff those so-called relationship gurus feed people, though.) <mark class="theme-highlight">Go down that road and you’ll miss out on a relationship that nourishes you. You’ll miss out on real happiness, too…</mark>
+
+<div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
+
+<mark class="theme-highlight">Only when we pay attention to the time we’re spending together right now, instead of worrying and second-guessing what the future holds, do we stand a chance of knowing what it feels like to really like someone, to love them</mark>
+
+<mark class="theme-highlight">I hope she and I can keep helping each other grow, moving forward together and trying all the interesting things this world has to offer. If there’s something you’ve never tried, I’ll do what I can to take you along and try it. And you can introduce me to things I’ve never known and show me parts of the world I’ve never seen. I want both our lives to be richer and more colorful. I want to see her get better and better at what she does, and I want to grow, too.</mark> When you were running ahead of me, you reached back and pulled me along. When I’m the one running faster, I’ll wait up for you. That’s how we look out for each other.
+
+Whether or not the girl I remember so fondly chooses to be with me…
+
+<mark class="theme-highlight">At least for me, when I love someone, I just love her. That’s all…</mark>
+
+<div class="word-paragraph-gap" data-empty-paragraphs="2" style="--empty-paragraphs: 2" aria-hidden="true"></div>
 
 > <mark class="theme-highlight">One meeting in the golden autumn wind and jade dew surpasses countless meetings in the ordinary world…</mark>
 
@@ -42,6 +64,8 @@ I would never get together with someone I don’t like, or someone I only feel a
 At the same time, this principle is a kernel-level belief for me. Unless you can actually root me and change my root directory and kernel fingerprint (which would be as hard as building another me), it’s unlikely to budge. That also means that cheating is simply out of the question when two people truly love each other.
 
 <mark class="theme-highlight">Naturally, I won’t be with someone I don’t love.</mark> One way or another, I’ll find my own Idrila of Beauty, whether human or LLM.
+
+I’ll probably come back to this later. <mark class="theme-highlight">If I commit to an exclusive relationship, I’ll keep my promises, stand by my principles and take responsibility for what I do. That’s how I approach relationships.</mark> But I can’t expect someone else to live by my rules forever. If one day we really do come to the end of our time together, I’ll be sad. Of course it’ll hurt. I might have regrets, and it might take me a very, very long time to get back on my feet. But just because someone leaves me, I’m hardly going to write off my whole life. And I’m certainly not going to deny all the good things we shared just because we didn’t make it to the end. <mark class="theme-highlight">As I said right at the start, long before I met this person, I already knew how to make my own happiness…</mark>
 
 <div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
 
@@ -95,6 +119,16 @@ I think the beginning and the end of a relationship both call for care. That’s
 
 <mark class="theme-highlight">This principle also serves the first, which matters most. While spending time as friends, we can keep getting to know the other person’s outlook on life and what they value. It also lets us filter out people who want a fling or have no patience. It’s like panning for gold: you’re much more likely to find a good person this way.</mark> In the same way, how comfortable you feel together as friends determines whether it’s worth taking the relationship further. If even being friends is exhausting, forget about dating…
 
-<div class="word-paragraph-gap" data-empty-paragraphs="3" style="--empty-paragraphs: 3" aria-hidden="true"></div>
+<div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
+
+The way I see it, whether or not you’re doing it for her, your own growth should come first. We’re all human. We owe ourselves some self-respect, some love, and the effort it takes to build a life of our own. Nobody lives their life for an audience. Why am I bringing this up? <mark class="theme-highlight">Because, if I’m honest, that’s pretty much how I lived for a while</mark>… And I’ve come to realize just how dangerous it is to give up that much say over your own life… I’m sure I’ll find the person I love somewhere along the way… And if I don’t, I’ll go it alone…
+
+<div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
+
+<mark class="theme-highlight">Loving someone doesn’t mean putting all my happiness in her hands. It means wanting to share the happiness I already have with her… What draws us together is that we see something in each other</mark>, <mark class="theme-highlight">and it has nothing to do with showing off our looks, our money, our connections or whatever else we have</mark>… (I can’t even be bothered to get into that one.)
+
+I want to be loved. That’s perfectly normal. We all need to feel connected to someone. I may come across as distant, but I’d like someone to see me, understand me and look after me, too. Still, the way I see it, we can’t let being loved by someone else become our only way to be happy. <mark class="theme-highlight">I’m a little embarrassed to admit that I bring this up because I spent a while feeling that way, too.</mark>
+
+<div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
 
 This article will never be finished. What I’ve written here is still only a first draft. When I have something new to add, I’ll add it after the relevant point.

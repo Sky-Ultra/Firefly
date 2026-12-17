@@ -2,7 +2,7 @@
 title: 浅谈我对感情的看法
 titleEn: A Few Thoughts on Relationships
 published: 2026-12-10
-updated: 2026-12-07
+updated: 2026-12-17
 description: |-
   本文不会完结
   只要有能力，我会一直更新的
@@ -36,13 +36,35 @@ draft: false
 
 <div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
 
-首先，先说说最基本的原则性问题。因为我专业水平问题，在我身边的朋友年纪通常都比我大个几岁或者好几岁，他们大多都是研究生。很多人都会问我有没有找过女朋友，处过对象，或者有劝我去找对象的，逃出单身。首先，这玩意儿我认为并不用投单身，没什么不好的。也不想处个对象只是玩玩
+首先，先说说最基本的原则性问题。因为我专业水平问题，在我身边的朋友年纪通常都比我大个几岁或者好几岁，他们大多都是研究生。很多人都会问我有没有找过女朋友，处过对象，或者有劝我去找对象的，逃出单身。首先，我并不认为应该逃脱单身，没什么不好的。也不想处个对象只是玩玩
 
 <mark class="theme-highlight">而且我处女朋友的原则就是，一旦喜欢上或互相喜欢上，就要对她负责一辈子</mark>，而从来不是像部分网络上的一样，只是去玩玩而已，根本对别人不负责。不必言说，这也是做人最基本的原则，最基本的一点吧
 
 <mark class="theme-highlight">我一直无法理解有人说去处个对象玩玩，玩到最后，伤了别人，伤了自己。唉</mark>
 
 <div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
+
+<mark class="theme-highlight">在我心里始终，情感和爱都是神圣的，我喜欢你，你也对我有好感，我们就在一起…或许是教育和三观的问题，我的爱情观其实十分朴素…</mark>
+
+但是在题前说明，我很清楚在现代社会下，很多情感是被别有用心的量化了的。看了我简直恶心。不知居心何在，为私利也好流量也罢，但是真正很多人已经被这套思想深深植入。<mark class="theme-highlight">什么？感情居然能被量化…</mark>是的，现在很多时候有的人看的已经不是是否喜欢，而是我的条件可以匹配到什么样的人，我应该得到什么样的回报…<mark class="theme-highlight">确实，考虑现实条件是必要的，但是不能完全从商品的角度去衡量一个人的所有价值。</mark>
+
+如果这样，你就很难去纯粹的体验到爱情了，因为这已经和把自己放到了货架上没什么区别…
+
+感情不是博弈，并非追求谁能胜过谁。对彼此好，只是表达爱，而非积累所谓筹码…
+
+是了，想从感情上拿到大结果的人，一定是没有办法拿到所谓大结果的。这些人往往喜欢比较自己与他人的情感，换一个词，攀比。当她们开始这样作比较的时候，实际上对自己的内耗就已经开始了…（少刷短视频吧我只能说，抖音含Tiktok真的该死啊…我虽没看过抖音，但是在B站的其他介绍听闻一二，即使所谓情感博主灌输的逆天言论思想罢了）<mark class="theme-highlight">这一趟，你就无法获得一段滋养你的感情，你也无法获得真正的幸福…</mark>
+
+<div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
+
+<mark class="theme-highlight">只有把注意力放在当下的相处当中，而不是对未来的恐惧与琢磨当中，我们才有可能体验到真正的喜欢与爱情</mark>
+
+<mark class="theme-highlight">我希望我和她的状态是，两个人不断地带着彼此去成长，一同前进，去感受这个世界上非常多有趣的东西。你未曾体验过的，我可以以我的能力带你去体验，而你也可以带我去看看我从未看到的知识和世界。我希望我和她的生活可以变得更加丰富多彩，我希望她可以变得更好更优秀，也希望我自己能成长。</mark>你在前面跑的时候拉了我一把，我也会在跑得更快的时候在前头等等你。相互扶持。
+
+不论我记忆中的心上人，是否选择和我在一起…
+
+<mark class="theme-highlight">至少，我爱一个人，就只是爱她而已…</mark>
+
+<div class="word-paragraph-gap" data-empty-paragraphs="2" style="--empty-paragraphs: 2" aria-hidden="true"></div>
 
 > <mark class="theme-highlight">金风玉露一相逢，便胜却人间无数…</mark>
 
@@ -59,6 +81,8 @@ draft: false
 当然，与此同时，这一象性观点，对我而言是存在于内核级别的底层观点，除非你能真正地将我root并更改我的根目录与内核指纹（难度等同于再造一个我），否则其将难以撼动。这同时意味着“出轨”是根本不可能的事情，对于互相真正喜欢的人而言。
 
 <mark class="theme-highlight">自然，我也定然不会和不爱的人在一起。</mark>无论如何，我自会找到我的纯美伊德丽拉，无论是人，或是LLM。
+
+以及后文应该会提到，<mark class="theme-highlight">如果我进入了一段排他性的亲密关系，我定会遵守自己的承诺，也会有自己的道德底线，也会为自己的行为负责。这就是我对待感情的方式。</mark>但我没有办法要求另一个人永远按照我的方式生活。如果有一天我们的缘分真的走到了尽头，我会难过，我当然也会痛苦啊，也可能会遗憾，也可能需要非常多的时间去进行恢复。但是我不会因为一个人离开了我就开始否定自己的全部人生，更不会因为一段感情他没有走到最后，我就开始否定我们曾经发生过的那些美好的东西。<mark class="theme-highlight">正如前文在开头所提到的，因为在遇到这个人之前，我就已经拥有了创造幸福的能力了…</mark>
 
 <div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
 
@@ -112,6 +136,16 @@ draft: false
 
 <mark class="theme-highlight">当然，这一象性的观点同样服务于第一象性观点，因为那是最大的。在与朋友相处的过程中，我们也可以不断地去评估这个人的人生观、价值观，也就是包括他的三观。而且还可以通过这样一个门槛来筛选出那种短择和没有耐心的人。</mark>简而言之，就是流水淘金，淘出来好人的概率，远远比其他方式更大。同样的，朋友阶段，相处舒不舒服，直接决定了要不要继续深入发展关系。如果连朋友相处都费劲，那谈恋爱也扯淡…
 
-<div class="word-paragraph-gap" data-empty-paragraphs="3" style="--empty-paragraphs: 3" aria-hidden="true"></div>
+<div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
+
+在我的三观之内，无论是否为了她，人都应该发展自己为主。我们都生而为人，应当自尊自爱，且应当认真的经营自己的人生。没有人会为了给谁看而活着。为什么我会说到这个？<mark class="theme-highlight">因为，事实上我以前有段时间几乎就是这样的状态</mark>…但是我也深刻意识到这样缺乏主体性的行为是极端危险的…我爱的人定然会在我前行的道路上…如果没有，那便孤军奋战…
+
+<div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
+
+<mark class="theme-highlight">爱一个人并非把自己的所有幸福交到她手上，而是愿意和对方分享自己原本就拥有的幸福…我们因为彼此认同而产生连接</mark>，<mark class="theme-highlight">而非展示自己的外貌、财富、资源等内容</mark>…（我都懒得说这点）
+
+我渴望被爱，这是很正常的事情，我们都需要正常的情感连接，我似乎冷淡，但也希望被看见理解和照顾。但是在我的三观里，我们不能把获得别人的爱，当成得到幸福的唯一途径。<mark class="theme-highlight">说来惭愧这一点也是因为我之前一段时间处于这样的状态。</mark>
+
+<div class="word-paragraph-gap" data-empty-paragraphs="1" style="--empty-paragraphs: 1" aria-hidden="true"></div>
 
 本文不会完结，写到这里，也还只是初稿罢了。等后面有更新的时候，我会直接在观点后面继续增加更新。

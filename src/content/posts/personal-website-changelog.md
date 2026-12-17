@@ -2,7 +2,7 @@
 title: 个人网站更新日志
 titleEn: Personal Website Changelog
 published: 2026-09-12T18:00:00+10:00
-updated: 2026-12-13
+updated: 2026-12-17
 description: 记录个人网站的功能更新与优化
 descriptionEn: A record of feature updates and improvements to my personal website.
 image: random
@@ -322,3 +322,7 @@ draft: false
 ## 2026.12.13
 
 - 在[神器库](/tools/)中上架了[知校 · 中国高校图鉴](/UniversityChoice/)。可以查学校、看学科排名，还可以把四所大学放在一起对比。对了，各位第一次打开的时候可以先点一下右上角的收藏夹。明明一所都还没收藏，怎么就有三所了呢...？
+
+## 2026.12.17
+
+- 更新了[《浅谈我对感情的看法》](/posts/thoughts-on-relationships/)的部分内容。上次找回了 14 个回车，这次我又写了 13 段...
