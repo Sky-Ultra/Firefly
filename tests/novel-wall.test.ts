@@ -4,10 +4,11 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { Window } from "happy-dom";
 import { ModuleKind, ScriptTarget, transpileModule } from "typescript";
-import { novels } from "../src/config/novelsConfig";
+import { latestNovels, novels } from "../src/config/novelsConfig";
 import {
 	normalizeNovelTitle,
 	novelCategories,
+	novelSearchText,
 	novelSources,
 	novelStatusLabel,
 } from "../src/utils/novel-utils";
@@ -20,12 +21,12 @@ const runtime = transpileModule(
 	source.replace(/^import[\s\S]*?;\r?\n/m, "").replace(/^export /gm, ""),
 	{ compilerOptions: { target: ScriptTarget.ES2022, module: ModuleKind.None } },
 ).outputText;
-function fixture() {
-	const view = new Window({ url: "https://example.test/novels/" });
+function fixture(url = "https://example.test/novels/") {
+	const view = new Window({ url });
 	const wall = view.document.createElement("div");
 	view.document.body.append(wall);
 	wall.innerHTML =
-		'<div data-novel-tools hidden><input data-novel-search><select data-novel-sort><option value="original">Order</option><option value="title">Title</option><option value="author">Author</option></select><p data-novel-results></p><button data-novel-reset>Reset</button></div><div data-novel-grid></div><p data-novel-empty hidden></p><nav data-novel-pagination hidden><button data-novel-previous>Previous</button><span data-novel-page></span><button data-novel-next>Next</button></nav>';
+		'<div data-novel-tools hidden><input data-novel-search><select data-novel-sort><option value="original">Order</option><option value="title">Title</option><option value="author">Author</option></select><button data-novel-recent hidden>Latest</button><button data-novel-view="cards">Cards</button><button data-novel-view="list">List</button><select data-novel-jump></select><p data-novel-results></p><button data-novel-reset>Reset</button></div><div data-novel-grid tabindex="-1"></div><p data-novel-empty hidden></p><nav data-novel-pagination hidden><button data-novel-previous>Previous</button><span data-novel-page></span><button data-novel-next>Next</button></nav>';
 	const grid = wall.querySelector<HTMLElement>("[data-novel-grid]");
 	assert.ok(grid);
 	grid.scrollIntoView = () => {};
@@ -34,16 +35,14 @@ function fixture() {
 		Object.assign(item.dataset, {
 			novelItem: "",
 			title: book.title,
+			titleEn: book.titleEn,
+			authorEn: book.authorEn,
 			author: book.author,
 			sources: book.sources.map((s) => s.site).join(" "),
 			categories: book.categories.join(" "),
-			search: [
-				book.title,
-				book.author,
-				book.description,
-				...(book.aliases || []),
-			].join(" "),
+			search: novelSearchText(book),
 		});
+		if (latestNovels.includes(book)) item.dataset.latest = "";
 		item.dataset.defaultHref = book.sources[0].url;
 		item.dataset.defaultAccess = book.sources[0].access;
 		const state = view.document.createElement("span");
@@ -134,13 +133,13 @@ test("the wall paginates without losing books and resets pages when filters chan
 		assert.equal(f.visible().length, 20);
 		assert.equal(f.visible()[0], "红楼梦");
 		const seen = new Set(f.visible());
-		for (let p = 1; p < 3; p++) {
+		for (let p = 1; p < Math.ceil(novels.length / 20); p++) {
 			f.click("[data-novel-next]");
 			f.visible().forEach((title) => {
 				seen.add(title);
 			});
 		}
-		assert.equal(seen.size, 60);
+		assert.equal(seen.size, novels.length);
 		f.click('[data-novel-category="drama"]');
 		assert.equal(f.visible().length, 4);
 	} finally {
@@ -210,7 +209,7 @@ test("sorting changes keyboard/DOM order and counters respond to the site langua
 		f.view.document.dispatchEvent(new f.view.Event("firefly:language-change"));
 		assert.match(
 			f.wall.querySelector("[data-novel-results]")?.textContent || "",
-			/60 of 60 works/,
+			/106 of 106 works/,
 		);
 	} finally {
 		await f.close();
@@ -232,6 +231,71 @@ test("rendering preserves the preferred reading link independently of category a
 			first.querySelector<HTMLAnchorElement>("[data-primary-reading]")?.href,
 			novels[0].sources[0].url,
 		);
+	} finally {
+		await f.close();
+	}
+});
+
+test("the latest shelf, layout and page round-trip in the URL without losing unrelated parameters", async () => {
+	const f = fixture(
+		"https://example.test/novels/?latest=1&view=list&page=99&keep=1",
+	);
+	try {
+		assert.equal(f.wall.dataset.layout, "list");
+		assert.deepEqual(
+			f.visible(),
+			latestNovels.slice(40).map((book) => book.title),
+		);
+		assert.equal(f.view.location.search.includes("page=3"), true);
+		const jump = f.wall.querySelector<HTMLSelectElement>("[data-novel-jump]");
+		assert.ok(jump);
+		assert.equal(jump.options.length, 3);
+		jump.value = "2";
+		jump.dispatchEvent(new f.view.Event("change"));
+		assert.deepEqual(
+			f.visible(),
+			latestNovels.slice(20, 40).map((book) => book.title),
+		);
+		f.click("[data-novel-recent]");
+		assert.equal(jump.options.length, 6);
+		assert.equal(jump.value, "1");
+		f.click('[data-novel-view="cards"]');
+		assert.equal(f.view.location.search, "?keep=1");
+		f.view.history.pushState(
+			null,
+			"",
+			"?q=Plato+justice&order=author&category=philosophy",
+		);
+		f.view.dispatchEvent(new f.view.Event("popstate"));
+		assert.deepEqual(f.visible(), ["理想国"]);
+		assert.equal(
+			f.wall.querySelector<HTMLSelectElement>("[data-novel-sort]")?.value,
+			"author",
+		);
+	} finally {
+		await f.close();
+	}
+});
+
+test("titles, authors and topics can be combined across languages within the latest shelf", async () => {
+	const f = fixture();
+	try {
+		f.click("[data-novel-recent]");
+		assert.equal(f.visible()[0], "理想国");
+		assert.equal(
+			f.wall.querySelector('[data-novel-category="all"] [data-filter-count]')
+				?.textContent,
+			"46",
+		);
+		f.search("柏拉图   正义");
+		assert.deepEqual(f.visible(), ["理想国"]);
+		f.search("Descartes 方法谈");
+		assert.deepEqual(f.visible(), ["谈谈方法"]);
+		f.search("红楼梦");
+		assert.equal(f.visible().length, 0);
+		f.click("[data-novel-reset]");
+		assert.equal(f.visible()[0], "红楼梦");
+		assert.equal(f.view.location.search, "");
 	} finally {
 		await f.close();
 	}
