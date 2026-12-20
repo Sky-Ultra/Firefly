@@ -1,0 +1,242 @@
+import type { MomentItem } from "@/types/personalPagesConfig";
+
+export const emoji = {
+	威胁: {
+		src: "/assets/emojis/moments/bili-2d34b1d87c650cbdc6947218c5a1ce1ac335ceed.png",
+		alt: "[超辉夜姬表情包_威胁]",
+		altEn: "Threatening",
+	},
+	冰淇淋: {
+		src: "/assets/emojis/moments/bili-059e648b1d994e20e0c155549dee89035c032725.png",
+		alt: "[鸣潮·共鸣与群星_冰淇淋]",
+		altEn: "Ice cream",
+	},
+	哭了: {
+		src: "/assets/emojis/moments/bili-7bb5280552ec6903593b24aeb5e33a177d01abae.png",
+		alt: "[鸣潮·共鸣与群星_哭了]",
+		altEn: "Crying",
+	},
+	害羞: {
+		src: "/assets/emojis/moments/bili-a9c5c20f333922667c2d33817d726fddab7e1ac0.png",
+		alt: "[鸣潮·共鸣与群星_害羞]",
+		altEn: "Shy",
+	},
+	给你心心: {
+		src: "/assets/emojis/moments/bili-ef0fcbd2f8fffc8d75f42ce63297116f2b604afb.webp",
+		alt: "[鸣潮·致予新世界动态表情包_给你心心]",
+		altEn: "Sending hearts",
+	},
+	擦泪: {
+		src: "/assets/emojis/moments/bili-0a6e58cb619d06e2477cef783896ee441bde1eb5.png",
+		alt: "[超辉夜姬表情包_擦泪]",
+		altEn: "Wiping tears",
+	},
+	坐好了: {
+		src: "/assets/emojis/moments/bili-342082c19d2ddad2e223283df839dd17864534c6.webp",
+		alt: "[鸣潮·致予新世界动态表情包_坐好了]",
+		altEn: "Sitting up straight",
+	},
+	"啊？": {
+		src: "/assets/emojis/moments/bili-0e1f8ed486b16ea917c27aa8b18e12552e74bc35.webp",
+		alt: "[鸣潮·致予新世界动态表情包_啊？]",
+		altEn: "Huh?",
+	},
+	"说什么呢！": {
+		src: "/assets/emojis/moments/bili-4e9230d000172902485f8c20e5afde07bed12e66.webp",
+		alt: "[鸣潮·致予新世界动态表情包_说什么呢！]",
+		altEn: "What are you saying?!",
+	},
+	"哇哦~": {
+		src: "/assets/emojis/moments/bili-23b19246702e841f43fb28c307406bd3fbe54046.webp",
+		alt: "[鸣潮·致予新世界动态表情包_哇哦~]",
+		altEn: "Wow!",
+	},
+	wink: {
+		src: "/assets/emojis/moments/bili-b95439da0173099dd57071093466471bad2b441c.png",
+		alt: "[超辉夜姬表情包_wink]",
+		altEn: "Winking",
+	},
+	气鼓鼓: {
+		src: "/assets/emojis/moments/bili-c1948d3e34143b0b6598bb08b4bc57fb5bbe3e0c.png",
+		alt: "[超辉夜姬表情包_气鼓鼓]",
+		altEn: "Pouting",
+	},
+	开心: {
+		src: "/assets/emojis/moments/bili-3fc93ceeb8b10cdb30248e5f28af8727eca5961e.png",
+		alt: "[超辉夜姬表情包_开心]",
+		altEn: "Happy",
+	},
+	委屈: {
+		src: "/assets/emojis/moments/bili-ba40dda4747b6b697f495633391ae4ed62d2927f.webp",
+		alt: "[鸣潮·致予新世界动态表情包_委屈]",
+		altEn: "Feeling hurt",
+	},
+	可爱: {
+		src: "/assets/emojis/moments/bili-cc8147ca49f68ce899657ffbd6455d5054f4e82e.png",
+		alt: "[超辉夜姬表情包_可爱]",
+		altEn: "Cute",
+	},
+	脸红: {
+		src: "/assets/emojis/moments/bili-104e4718591cc9f0d14f9d0994244123f915e048.png",
+		alt: "[超辉夜姬表情包_脸红]",
+		altEn: "Blushing",
+	},
+	我想想: {
+		src: "/assets/emojis/moments/bili-2b331730be67c15ebd7fae681d1e217f8e7e4861.png",
+		alt: "[超辉夜姬表情包_我想想]",
+		altEn: "Let me think",
+	},
+	灵魂出窍: {
+		src: "/assets/emojis/moments/bili-d895473a51f163c6dea7cbcbaa594a1578342332.png",
+		alt: "[超辉夜姬表情包_灵魂出窍]",
+		altEn: "Soul leaving the body",
+	},
+	幽怨: {
+		src: "/assets/emojis/moments/bili-f50d98190456d911b03d39de43b22ff421e4cd48-alpha.png",
+		alt: "[超辉夜姬表情包_幽怨]",
+		altEn: "A reproachful look",
+	},
+	拜托了: {
+		src: "/assets/emojis/moments/bili-e026f713c7351a2d83f79e19fb7087701abe21b4.png",
+		alt: "[超辉夜姬表情包_拜托了]",
+		altEn: "Please",
+	},
+	应援: {
+		src: "/assets/emojis/moments/bili-a60bc77881f71651dbbebc612746e06a92e33aae.png",
+		alt: "[超辉夜姬表情包_应援]",
+		altEn: "Cheering on",
+	},
+	转圈: {
+		src: "/assets/emojis/moments/bili-df1de64ee460ea96a9bcdee3f8e088170ae0ca86.png",
+		alt: "[鸣潮·共鸣与群星_转圈]",
+		altEn: "Spinning",
+	},
+	伤心: {
+		src: "/assets/emojis/moments/bili-443425ba4fd62e76b94048064ec69ff2b4d56601.png",
+		alt: "[超辉夜姬表情包_伤心]",
+		altEn: "Sad",
+	},
+	加油: {
+		src: "/assets/emojis/moments/bili-02d72bbdb3b474068de12e5623731f4cc867efa8.png",
+		alt: "[超辉夜姬表情包_加油]",
+		altEn: "Cheering",
+	},
+	辉夜姬惊讶: {
+		src: "/assets/emojis/moments/bili-2668cf02c02681bc5b4309829c49234555b430ec.png",
+		alt: "[超辉夜姬表情包_啊？]",
+		altEn: "Huh?",
+	},
+	做笔记: {
+		src: "/assets/emojis/moments/bili-b9a6094af587977b4df63c5525c23a992e12911b.png",
+		alt: "[鸣潮·共鸣与群星_做笔记]",
+		altEn: "Taking notes",
+	},
+	周年捏捏: {
+		src: "/assets/emojis/moments/bili-0d607209dee106aa4df6904c11ac3cdd9d70c26f.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_捏捏]",
+		altEn: "Pinching cheeks",
+	},
+	睡觉: {
+		src: "/assets/emojis/moments/bili-7d4d58adfe504c71700c1bea0764a42c4ece817c.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_睡觉]",
+		altEn: "Sleepy",
+	},
+	大手: {
+		src: "/assets/emojis/moments/bili-be882665ddea29ce845459f160fbc988aa8609be.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_大手]",
+		altEn: "Big hands",
+	},
+	到底要干嘛: {
+		src: "/assets/emojis/moments/bili-6503bf6ef44231688c899e2a01b62045890913f5.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_到底要干嘛]",
+		altEn: "What do you want?",
+	},
+	宕机: {
+		src: "/assets/emojis/moments/bili-5641227ae2d64ce2620380a65f9750b879c333e6.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_宕机]",
+		altEn: "Frozen",
+	},
+	我有个想法: {
+		src: "/assets/emojis/moments/bili-117470ad53d730e2b94309ca8cfbdb34bc55fda9.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_我有个想法]",
+		altEn: "I have an idea",
+	},
+	哼: {
+		src: "/assets/emojis/moments/bili-a804626ec96a1fad2bbd0cd0f3010d34ab6299bd.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_哼]",
+		altEn: "Hmph",
+	},
+	捏捏: {
+		src: "/assets/emojis/moments/bili-da81b7cf658330c7ae6aa4ad59276e6d7b4e48c3.png",
+		alt: "[鸣潮·共鸣与群星_捏捏]",
+		altEn: "Cheek pinch",
+	},
+	落魄: {
+		src: "/assets/emojis/moments/bili-d4cbf4b531f67d940e473d854269c0e67b2ae0f3.png",
+		alt: "[鸣潮·共鸣与群星_落魄]",
+		altEn: "Down and out",
+	},
+	说话: {
+		src: "/assets/emojis/moments/bili-82bc23b5c214fc5901853440016851fb90a42a41.png",
+		alt: "[鸣潮·共鸣与群星_说话]",
+		altEn: "Speak up",
+	},
+	拔刀: {
+		src: "/assets/emojis/moments/bili-f417f03c04c919547dafe18dfacf86d605b0403f.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_拔刀]",
+		altEn: "Drawing a blade",
+	},
+	纸飞机: {
+		src: "/assets/emojis/moments/bili-ef6afce09287d987296061ba71160a34bb55ffd6.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_纸飞机]",
+		altEn: "Paper plane",
+	},
+	姐有的是钱: {
+		src: "/assets/emojis/moments/bili-da70f8576272fcedaefb7e0cb3628b32327d6aa9.webp",
+		alt: "[鸣潮·致予新世界动态表情包_姐有的是钱]",
+		altEn: "I’ve got plenty of money",
+	},
+	贴贴: {
+		src: "/assets/emojis/moments/bili-5116dcf299f7f776b2778af9f5c4eb65db5fff46.png",
+		alt: "[超辉夜姬表情包_贴贴]",
+		altEn: "Snuggling",
+	},
+	飞起来: {
+		src: "/assets/emojis/moments/bili-fb6bc04a8664e9207e45780834a2694ffd095b74.png",
+		alt: "[超辉夜姬表情包_飞起来]",
+		altEn: "Taking flight",
+	},
+} as const;
+
+// Derive the activity-feed captions from the same text that surrounds the stickers.
+export function caption(
+	...contentParts: NonNullable<MomentItem["contentParts"]>
+): Pick<MomentItem, "content" | "contentEn" | "contentParts"> {
+	const text = contentParts.filter((part) => "text" in part);
+	return {
+		content: text.map((part) => part.text).join(""),
+		contentEn: text.map((part) => part.textEn ?? part.text).join(""),
+		contentParts,
+	};
+}
+
+export function video(
+	bvid: string,
+	title: string,
+	titleEn: string,
+): Pick<MomentItem, "id" | "media"> {
+	return {
+		id: `bilibili-${bvid}`,
+		media: {
+			type: "bilibili",
+			url: `https://www.bilibili.com/video/${bvid}/`,
+			title,
+			titleEn,
+			poster: {
+				src: `/assets/images/moments/bilibili-${bvid}.webp`,
+				alt: `${title}：视频封面`,
+				altEn: `Video cover: ${titleEn}`,
+			},
+		},
+	};
+}

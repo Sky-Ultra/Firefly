@@ -5,13 +5,17 @@ export type NovelSourceId =
 	| "xinhua"
 	| "aozora"
 	| "fadedpage"
-	| "qimao";
+	| "qimao"
+	| "mit"
+	| "mia"
+	| "googleBooks";
 export interface NovelSource {
 	site: NovelSourceId;
 	url: string;
-	access: "open" | "preview" | "partial";
+	access: "open" | "preview" | "partial" | "catalog";
 	note?: string;
-	language: "zh" | "en" | "ja" | "ru";
+	noteEn?: string;
+	language: "zh" | "en" | "ja" | "ru" | "fr";
 }
 export interface Novel {
 	id: string;
@@ -20,6 +24,10 @@ export interface Novel {
 	genre: string;
 	categories: string[];
 	description: string;
+	titleEn: string;
+	authorEn: string;
+	descriptionEn: string;
+	authorAliases?: string[];
 	aliases?: string[];
 	cover: string;
 	sources: NovelSource[];

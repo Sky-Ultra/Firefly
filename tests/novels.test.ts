@@ -8,11 +8,12 @@ import { novels } from "../src/config/novelsConfig";
 import {
 	assertUniqueNovels,
 	normalizeNovelTitle,
+	novelSearchText,
 } from "../src/utils/novel-utils";
 import { matchesNovelFilters } from "../src/utils/novel-wall";
 
-test("all 60 requested works are present once, with collections kept distinct from named stories", () => {
-	assert.equal(novels.length, 60);
+test("all 106 requested works are present once, with collections kept distinct from named stories", () => {
+	assert.equal(novels.length, 106);
 	assertUniqueNovels(novels);
 	for (const title of [
 		"红楼梦",
@@ -75,6 +76,52 @@ test("all 60 requested works are present once, with collections kept distinct fr
 		"雾都孤儿",
 		"挪威的森林",
 		"人间失格",
+		"理想国",
+		"苏格拉底的申辩",
+		"会饮篇",
+		"尼各马可伦理学",
+		"政治学",
+		"沉思录",
+		"爱比克泰德手册",
+		"道德书简",
+		"致美诺寇的信",
+		"西方哲学史",
+		"谈谈方法",
+		"伦理学",
+		"纯粹理性批判",
+		"人生的智慧",
+		"社会契约论",
+		"论自由",
+		"查拉图斯特拉如是说",
+		"善恶的彼岸",
+		"恐惧与战栗",
+		"存在与虚无",
+		"乡土中国",
+		"乌合之众",
+		"社会分工论",
+		"自杀论",
+		"日常生活中的自我呈现",
+		"景观社会",
+		"娱乐至死",
+		"流动的现代性",
+		"单向度的人",
+		"叫魂",
+		"自卑与超越",
+		"思考，快与慢",
+		"影响力",
+		"社会性动物",
+		"人及其象征",
+		"亲密关系",
+		"罪与罚",
+		"卡拉马佐夫兄弟",
+		"局外人",
+		"变形记",
+		"审判",
+		"1984",
+		"动物农场",
+		"美丽新世界",
+		"悉达多",
+		"伊凡·伊里奇之死",
 	]) {
 		assert.equal(novels.filter((b) => b.title === title).length, 1, title);
 	}
@@ -119,6 +166,9 @@ test("every book has a locally cached cover and explicit reading access/language
 		"www.gutenberg.org",
 		"item.xhsd.com",
 		"www.qimao.com",
+		"classics.mit.edu",
+		"www.marxists.org",
+		"play.google.com",
 	]);
 	for (const book of novels) {
 		const path = new URL(`../public${book.cover}`, import.meta.url);
@@ -132,14 +182,27 @@ test("every book has a locally cached cover and explicit reading access/language
 			const url = new URL(source.url);
 			assert.equal(url.protocol, "https:");
 			assert.ok(hosts.has(url.hostname));
-			if (source.site === "weread" || source.site === "xinhua")
+			if (source.site === "weread")
+				assert.equal(
+					source.access,
+					url.pathname.startsWith("/web/bookDetail/") ? "catalog" : "preview",
+				);
+			if (source.site === "xinhua" || source.site === "googleBooks")
 				assert.equal(source.access, "preview");
-			if (source.site === "gutenberg") assert.equal(source.language, "en");
+			if (source.site === "gutenberg")
+				assert.equal(
+					source.language,
+					url.pathname === "/ebooks/40489" ? "fr" : "en",
+				);
+			if (source.site === "mia" || source.site === "mit") {
+				assert.equal(source.language, "en");
+				assert.equal(source.access, "open");
+			}
 		}
 	}
 	assert.equal(
 		novels.filter((b) => b.sources.some((s) => s.access === "open")).length,
-		51,
+		81,
 	);
 });
 test("same-name works link to the requested authors rather than unrelated or adapted books", () => {
@@ -171,12 +234,7 @@ test("source and overlapping literary categories combine by intersection without
 	const records = novels.map((book) => ({
 		...book,
 		sources: book.sources.map((s) => s.site),
-		search: [
-			book.title,
-			book.author,
-			book.description,
-			...(book.aliases || []),
-		].join(" "),
+		search: novelSearchText(book),
 	}));
 	const matches = records.filter((book) =>
 		matchesNovelFilters(book, {
@@ -252,7 +310,7 @@ test("free Chinese reading is prioritized and partial collections are labeled wi
 			(source) => source.site === "qimao" && source.access === "open",
 		),
 	);
-	assert.equal(freeChinese.length, 51);
+	assert.equal(freeChinese.length, 69);
 	for (const book of freeChinese) assert.equal(book.sources[0].site, "qimao");
 	const eclipse = novels.find((book) => book.title === "蚀（三部曲）");
 	assert.ok(eclipse);

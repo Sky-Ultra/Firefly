@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:a39ba5adbd3a5f599d13ce4d6cce2a78efd7b7bca82ef8cd91e97ed7e62724e8
+sourceHash: sha256:2461902740a0bb2e51243861fec7a4feeb52436d7e5670f769003b0f0a639264
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -315,3 +315,7 @@ This article provides a brief record of updates to my personal website, beginnin
 ## December 17, 2026
 
 - Updated my essay [“A Few Thoughts on Relationships”](/posts/thoughts-on-relationships/). Last time I found 14 missing paragraph breaks. This time I wrote 13 new paragraphs...
+
+## December 20, 2026
+
+- I checked the total in [My - Books](/novels/) after adding [46 new books](/novels/?latest=1). Somehow there are already 106 on the shelf... Can’t quite remember a title? Try searching for “Plato justice” and see what turns up. We also added a list view and a page picker. Send the link to a friend and they’ll see the same page with your filters in place.

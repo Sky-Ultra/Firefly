@@ -114,8 +114,9 @@ const topics: Topic[] = [
 		en: "Images",
 		motif: "sun-cloud",
 	},
+	{ matches: /我的-小说/, zh: "书架", en: "Bookshelf", motif: "quote" },
 	{
-		matches: /关于我|我的-技能|足迹|我的-游戏|我的-小说|资料贴纸|生日/,
+		matches: /关于我|我的-技能|足迹|我的-游戏|资料贴纸|生日/,
 		zh: "关于我",
 		en: "About me",
 		motif: "blossom",
@@ -343,7 +344,10 @@ function describe(
 	// Matching the text as well as the release window keeps later posts about
 	// the same features from accidentally inheriting a historical headline.
 	const heading =
-		date <= "2026-12-13" && headings.find(([phrase]) => text.includes(phrase));
+		date === "2026-12-20" && text.includes("我的-小说")
+			? ["我的-小说", "书架上有 106 本书了", "106 books on the shelf"]
+			: date <= "2026-12-13" &&
+				headings.find(([phrase]) => text.includes(phrase));
 	const title = post
 		? {
 				zh: plain(post[2]),

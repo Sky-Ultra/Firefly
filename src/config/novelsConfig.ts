@@ -1,7 +1,1358 @@
 import type { Novel } from "@/types/novels";
 import { assertUniqueNovels } from "@/utils/novel-utils";
 
-export const novelsUpdated = "2026-10-29";
+// When the books joined the wall, independent of when they were read.
+export const novelsUpdated = "2026-12-20";
+export const latestNovels: Novel[] = [
+	{
+		id: "novel-061",
+		title: "理想国",
+		titleEn: "Republic",
+		author: "柏拉图",
+		authorEn: "Plato",
+		genre: "哲学",
+		description:
+			"苏格拉底和朋友们在城邦里寻找正义，最后把问题带回一个人的灵魂。",
+		descriptionEn:
+			"Socrates and his friends look for justice in a city, then in the human soul.",
+		cover: "/assets/images/novels/novel-061.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/161730/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/1497",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/22c32a305dd66222c91ebc5",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+		aliases: ["国家篇", "共和国", "The Republic"],
+	},
+	{
+		id: "novel-062",
+		title: "苏格拉底的申辩",
+		titleEn: "Apology",
+		author: "柏拉图",
+		authorEn: "Plato",
+		genre: "哲学",
+		description: "在雅典的法庭上，苏格拉底为自己追问真理、听从良知的生活辩护。",
+		descriptionEn:
+			"On trial in Athens, Socrates defends a life spent questioning others and listening to his conscience.",
+		cover: "/assets/images/novels/novel-062.webp",
+		sources: [
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/1656",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/740325e0813aba6aeg019638",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+		aliases: ["申辩篇", "苏格拉底的辩护", "Apology of Socrates"],
+	},
+	{
+		id: "novel-063",
+		title: "会饮篇",
+		titleEn: "Symposium",
+		author: "柏拉图",
+		authorEn: "Plato",
+		genre: "哲学",
+		description:
+			"一场酒宴上，宾客轮流赞美爱神，从对一个人的爱谈到对美本身的追求。",
+		descriptionEn:
+			"Over drinks, the guests take turns praising love, moving from desire for one person to the pursuit of beauty itself.",
+		cover: "/assets/images/novels/novel-063.webp",
+		sources: [
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/1600",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/d5532920813aba58fg0163a2",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+		aliases: ["飨宴", "会饮"],
+	},
+	{
+		id: "novel-064",
+		title: "尼各马可伦理学",
+		titleEn: "Nicomachean Ethics",
+		author: "亚里士多德",
+		authorEn: "Aristotle",
+		genre: "哲学",
+		description:
+			"怎样才算过得幸福？从习惯的养成、选择的分寸，一直谈到德性与友谊。",
+		descriptionEn:
+			"What makes a life go well? Aristotle considers habit, good judgment, virtue and friendship.",
+		cover: "/assets/images/novels/novel-064.webp",
+		sources: [
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/8438",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/2d932380813ab6f1ag014926",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+		aliases: ["尼各马科伦理学"],
+	},
+	{
+		id: "novel-065",
+		title: "政治学",
+		titleEn: "Politics",
+		author: "亚里士多德",
+		authorEn: "Aristotle",
+		genre: "哲学",
+		description:
+			"从家庭到城邦，比较不同政体，追问谁是公民、谁来治理、共同生活为了什么。",
+		descriptionEn:
+			"From households to cities, Aristotle asks who counts as a citizen, who should govern and what binds a community.",
+		cover: "/assets/images/novels/novel-065.webp",
+		sources: [
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/6762",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/16b32f007295c7d616ba073",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy", "society"],
+	},
+	{
+		id: "novel-066",
+		title: "沉思录",
+		titleEn: "Meditations",
+		author: "马可·奥勒留",
+		authorEn: "Marcus Aurelius",
+		genre: "哲学",
+		description:
+			"一位罗马皇帝写给自己的提醒，谈愤怒、自律，以及面对死亡和命运时如何保持理性。",
+		descriptionEn:
+			"A Roman emperor’s private reminders to keep his temper and face mortality and fortune with a clear head.",
+		cover: "/assets/images/novels/novel-066.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/161466/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/2680",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/56532600813abab7fg01859c",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+	},
+	{
+		id: "novel-067",
+		title: "爱比克泰德手册",
+		titleEn: "The Enchiridion",
+		author: "爱比克泰德",
+		authorEn: "Epictetus",
+		genre: "哲学",
+		description:
+			"开篇先分清什么由自己做主，什么不由自己，再把这条准则用到得失和日常烦恼里。",
+		descriptionEn:
+			"A compact handbook on what is up to us and how that distinction changes the way we handle loss and everyday worries.",
+		cover: "/assets/images/novels/novel-067.webp",
+		sources: [
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/45109",
+				access: "open",
+				language: "en",
+			},
+		],
+		categories: ["philosophy"],
+		aliases: ["爱比克提德手册", "Encheiridion", "Handbook of Epictetus"],
+	},
+	{
+		id: "novel-068",
+		title: "道德书简",
+		titleEn: "Moral Letters to Lucilius",
+		author: "塞涅卡",
+		authorEn: "Seneca",
+		genre: "哲学",
+		description:
+			"写给友人的一封封信，从忙碌、旅行与独处聊起，谈怎样安顿内心、用好有限的时间。",
+		descriptionEn:
+			"Letters to a friend about busyness, travel, solitude and finding peace with the time we have.",
+		cover: "/assets/images/novels/novel-068.webp",
+		sources: [
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/9f232320813ab8008g019935",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+		aliases: ["致鲁基里乌斯书信集", "Letters from a Stoic"],
+	},
+	{
+		id: "novel-069",
+		title: "致美诺寇的信",
+		titleEn: "Letter to Menoeceus",
+		author: "伊壁鸠鲁",
+		authorEn: "Epicurus",
+		genre: "哲学",
+		description:
+			"在写给美诺寇的短笺里，伊壁鸠鲁辨别欲望的轻重，解释为什么快乐与内心安宁有关。",
+		descriptionEn:
+			"A short letter on which desires are worth pursuing and why peace of mind matters to pleasure.",
+		cover: "/assets/images/novels/novel-069.webp",
+		sources: [
+			{
+				site: "mit",
+				url: "https://classics.mit.edu/Epicurus/menoec.html",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/aa932660813aba724g019b05",
+				access: "preview",
+				language: "zh",
+				note: "微信读书收在《快乐主义》卷一，篇名为《致美诺西斯的信》。",
+				noteEn: "In volume one of 快乐主义 on WeRead, look for 致美诺西斯的信.",
+			},
+		],
+		categories: ["philosophy"],
+		aliases: ["致美诺西斯的信", "致美诺伊克斯的信", "致梅诺伊凯乌斯书"],
+	},
+	{
+		id: "novel-070",
+		title: "西方哲学史",
+		titleEn: "A History of Western Philosophy",
+		author: "伯特兰·罗素",
+		authorEn: "Bertrand Russell",
+		genre: "哲学",
+		description:
+			"沿着西方哲学的历史，读思想家彼此的争论，也读罗素自己毫不掩饰的判断。",
+		descriptionEn:
+			"A history of philosophical arguments and the societies that shaped them, with Russell very much in the debate.",
+		cover: "/assets/images/novels/novel-070.webp",
+		sources: [
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/cef32d80813abb2a8g010670",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+	},
+	{
+		id: "novel-071",
+		title: "谈谈方法",
+		titleEn: "Discourse on the Method",
+		author: "笛卡尔",
+		authorEn: "René Descartes",
+		genre: "哲学",
+		description:
+			"从怀疑一切可以怀疑的事物起步，笛卡尔回顾自己如何寻找可靠的知识。",
+		descriptionEn:
+			"Descartes recounts his search for certain knowledge by doubting everything he can.",
+		cover: "/assets/images/novels/novel-071.webp",
+		sources: [
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/59",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/30f32d70813ab8fa4g018415",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+		aliases: [
+			"方法谈",
+			"方法论",
+			"论方法",
+			"谈谈正确运用自己的理性在各门学问里寻求真理的方法",
+		],
+		authorAliases: ["勒内·笛卡尔"],
+	},
+	{
+		id: "novel-072",
+		title: "伦理学",
+		titleEn: "Ethics",
+		author: "斯宾诺莎",
+		authorEn: "Baruch Spinoza",
+		genre: "哲学",
+		description:
+			"用定义、公理和命题展开论证，把人的情感放回自然之中，探问理解如何带来自由。",
+		descriptionEn:
+			"Definitions and proofs connect our emotions to the natural world and ask how understanding can make us freer.",
+		cover: "/assets/images/novels/novel-072.webp",
+		sources: [
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/3800",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/bookDetail/8e5325e072051bed8e5ad33",
+				access: "catalog",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+		aliases: ["几何学方式证明的伦理学"],
+	},
+	{
+		id: "novel-073",
+		title: "纯粹理性批判",
+		titleEn: "Critique of Pure Reason",
+		author: "康德",
+		authorEn: "Immanuel Kant",
+		genre: "哲学",
+		description:
+			"我们凭什么认识世界？康德从经验得以成立的条件出发，考察人类理性的边界。",
+		descriptionEn:
+			"What makes experience possible? Kant follows this question to the limits of human reason.",
+		cover: "/assets/images/novels/novel-073.webp",
+		sources: [
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/4280",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/4ae32230813ab7fddg010e71",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+		authorAliases: ["伊曼努尔·康德"],
+	},
+	{
+		id: "novel-074",
+		title: "人生的智慧",
+		titleEn: "The Wisdom of Life",
+		author: "叔本华",
+		authorEn: "Arthur Schopenhauer",
+		genre: "哲学",
+		description:
+			"从一个人自身的禀赋、拥有的东西和旁人的眼光谈起，掂量幸福与痛苦的来处。",
+		descriptionEn:
+			"Schopenhauer weighs how much happiness depends on who we are, what we own and what others think of us.",
+		cover: "/assets/images/novels/novel-074.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1765204/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/10741",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/71632d705a953c7162b85e8",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+	},
+	{
+		id: "novel-075",
+		title: "社会契约论",
+		titleEn: "The Social Contract",
+		author: "卢梭",
+		authorEn: "Jean-Jacques Rousseau",
+		genre: "哲学",
+		description:
+			"人们怎样共同立法，才能在服从法律时依然自由？卢梭由此讨论主权与政治的合法性。",
+		descriptionEn:
+			"How can people live under laws and still be free? Rousseau examines sovereignty and political legitimacy.",
+		cover: "/assets/images/novels/novel-075.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1778239/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/46333",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/50932ea0813ab819ag0154cc",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy", "society"],
+		aliases: ["民约论", "社会契约论或政治权利的原理"],
+	},
+	{
+		id: "novel-076",
+		title: "论自由",
+		titleEn: "On Liberty",
+		author: "约翰·斯图亚特·密尔",
+		authorEn: "John Stuart Mill",
+		genre: "哲学",
+		description:
+			"从言论自由到个人生活的选择，讨论多数人的意见和社会干涉应当止于何处。",
+		descriptionEn:
+			"Mill asks where the power of the majority should end, from public debate to private choices.",
+		cover: "/assets/images/novels/novel-076.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1778711/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/34901",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/90432eb0813ab8148g0133a8",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy", "society"],
+		aliases: ["群己权界论"],
+		authorAliases: ["约翰·穆勒", "约翰·斯图亚特·穆勒"],
+	},
+	{
+		id: "novel-077",
+		title: "查拉图斯特拉如是说",
+		titleEn: "Thus Spoke Zarathustra",
+		author: "尼采",
+		authorEn: "Friedrich Nietzsche",
+		genre: "哲学",
+		description:
+			"查拉图斯特拉走下山，借寓言与演说谈超人、自我超越和旧价值崩塌后的虚无。",
+		descriptionEn:
+			"Zarathustra descends from the mountains with parables about the Übermensch, self-overcoming and the collapse of old values.",
+		cover: "/assets/images/novels/novel-077.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1765099/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/1998",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/ef332700813abb73fg0171fd",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+		aliases: ["查拉图斯特拉如此说", "Thus Spake Zarathustra"],
+	},
+	{
+		id: "novel-078",
+		title: "善恶的彼岸",
+		titleEn: "Beyond Good and Evil",
+		author: "尼采",
+		authorEn: "Friedrich Nietzsche",
+		genre: "哲学",
+		description:
+			"尼采追问道德判断背后是谁的需要，又有哪些权力与偏见藏在哲学家的论证里。",
+		descriptionEn:
+			"Whose needs do moral judgments serve? Nietzsche looks for power and prejudice in philosophers’ arguments.",
+		cover: "/assets/images/novels/novel-078.webp",
+		sources: [
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/4363",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/81132a40813ab82beg0177de",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+		aliases: ["善恶彼岸"],
+	},
+	{
+		id: "novel-079",
+		title: "恐惧与战栗",
+		titleEn: "Fear and Trembling",
+		author: "克尔凯郭尔",
+		authorEn: "Søren Kierkegaard",
+		genre: "哲学",
+		description:
+			"反复重述亚伯拉罕与以撒的故事，追问信仰如何让一个人陷入无法向旁人解释的选择。",
+		descriptionEn:
+			"Retelling the story of Abraham and Isaac, Kierkegaard examines the solitude of a choice made in faith.",
+		cover: "/assets/images/novels/novel-079.webp",
+		sources: [
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/4aa32150813ab8414g010569",
+				access: "preview",
+				language: "zh",
+				note: "微信读书合集的第一部为《畏惧与颤栗》。",
+				noteEn: "The first work in the WeRead collection is titled 畏惧与颤栗.",
+			},
+		],
+		categories: ["philosophy"],
+		aliases: ["畏惧与颤栗", "恐惧与颤栗"],
+		authorAliases: ["克尔恺郭尔"],
+	},
+	{
+		id: "novel-080",
+		title: "存在与虚无",
+		titleEn: "Being and Nothingness",
+		author: "萨特",
+		authorEn: "Jean-Paul Sartre",
+		genre: "哲学",
+		description:
+			"从咖啡馆侍者的举止到被人注视的瞬间，萨特把自由、自欺与责任放回日常经验。",
+		descriptionEn:
+			"A café waiter and the sensation of being watched bring Sartre’s account of freedom, bad faith and responsibility into daily life.",
+		cover: "/assets/images/novels/novel-080.webp",
+		sources: [
+			{
+				site: "googleBooks",
+				url: "https://play.google.com/store/books/details/Jean_Paul_Sartre_Being_and_Nothingness?id=Xj5qDwAAQBAJ",
+				access: "preview",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/bookDetail/04b321c0811e80f9fg0164a8",
+				access: "catalog",
+				language: "zh",
+			},
+		],
+		categories: ["philosophy"],
+	},
+	{
+		id: "novel-081",
+		title: "乡土中国",
+		titleEn: "From the Soil",
+		author: "费孝通",
+		authorEn: "Fei Xiaotong",
+		genre: "社会学",
+		description:
+			"用水面上向外推开的一圈圈波纹解释差序格局，从熟人关系读懂中国乡土社会。",
+		descriptionEn:
+			"Ripples spreading across water illustrate how personal ties shape the social structure of rural China.",
+		cover: "/assets/images/novels/novel-081.webp",
+		sources: [
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/e9832d30813abc492g013aef",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["society"],
+	},
+	{
+		id: "novel-082",
+		title: "乌合之众",
+		titleEn: "The Crowd",
+		author: "古斯塔夫·勒庞",
+		authorEn: "Gustave Le Bon",
+		genre: "社会学",
+		description:
+			"人进入群体，判断为什么会变？勒庞用暗示、模仿和情绪传染解释集体行为。",
+		descriptionEn:
+			"Le Bon turns to suggestion, imitation and emotional contagion to explain how people behave in crowds.",
+		cover: "/assets/images/novels/novel-082.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1778199/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/445",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/d1732010813ab983cg012120",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["society"],
+		aliases: ["乌合之众大众心理研究", "The Crowd A Study of the Popular Mind"],
+	},
+	{
+		id: "novel-083",
+		title: "社会分工论",
+		titleEn: "The Division of Labor in Society",
+		author: "埃米尔·涂尔干",
+		authorEn: "Émile Durkheim",
+		genre: "社会学",
+		description:
+			"现代社会的分工让人各有所长，也让彼此更加依赖。涂尔干从中追问社会如何维系团结。",
+		descriptionEn:
+			"As work becomes more specialized, people depend more on each other. Durkheim asks what holds them together.",
+		cover: "/assets/images/novels/novel-083.webp",
+		sources: [
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/b97325a0813aba97dg018f25",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["society"],
+		aliases: ["社会劳动分工论", "The Division of Labour in Society"],
+		authorAliases: ["迪尔凯姆", "杜尔凯姆"],
+	},
+	{
+		id: "novel-084",
+		title: "自杀论",
+		titleEn: "Suicide",
+		author: "埃米尔·涂尔干",
+		authorEn: "Émile Durkheim",
+		genre: "社会学",
+		description:
+			"比较不同群体的统计资料，考察社会联系和规范的变化如何影响个人行为。",
+		descriptionEn:
+			"Durkheim compares statistics across groups to examine the influence of social ties and norms on individual behavior.",
+		cover: "/assets/images/novels/novel-084.webp",
+		sources: [
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/40489",
+				access: "open",
+				language: "fr",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/bookDetail/9fc32ff072051d1c9fcb874",
+				access: "catalog",
+				language: "zh",
+			},
+		],
+		categories: ["society"],
+		aliases: ["Le Suicide", "Suicide A Study in Sociology"],
+		authorAliases: ["迪尔凯姆", "杜尔凯姆"],
+	},
+	{
+		id: "novel-085",
+		title: "日常生活中的自我呈现",
+		titleEn: "The Presentation of Self in Everyday Life",
+		author: "欧文·戈夫曼",
+		authorEn: "Erving Goffman",
+		genre: "社会学",
+		description:
+			"把日常交往比作舞台，观察人在前台怎样呈现自己，又在后台做哪些准备。",
+		descriptionEn:
+			"Goffman follows everyday performances from the impressions we give an audience to the preparations we make backstage.",
+		cover: "/assets/images/novels/novel-085.webp",
+		sources: [
+			{
+				site: "googleBooks",
+				url: "https://play.google.com/store/books/details/Erving_Goffman_The_Presentation_of_Self_in_Everyda?id=TSk_EAAAQBAJ",
+				access: "preview",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/bookDetail/eb232d00811e3e4d8g011ecf",
+				access: "catalog",
+				language: "zh",
+			},
+		],
+		categories: ["society"],
+	},
+	{
+		id: "novel-086",
+		title: "景观社会",
+		titleEn: "The Society of the Spectacle",
+		author: "居伊·德波",
+		authorEn: "Guy Debord",
+		genre: "社会学",
+		description:
+			"当人与人的关系越来越多地经过影像传递，商品和观看怎样改变了生活？",
+		descriptionEn:
+			"What happens to everyday life when goods and images increasingly mediate relationships between people?",
+		cover: "/assets/images/novels/novel-086.webp",
+		sources: [
+			{
+				site: "mia",
+				url: "https://www.marxists.org/reference/archive/debord/society.htm",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/bookDetail/1d53291071f015141d56cf4",
+				access: "catalog",
+				language: "zh",
+			},
+		],
+		categories: ["society"],
+	},
+	{
+		id: "novel-087",
+		title: "娱乐至死",
+		titleEn: "Amusing Ourselves to Death",
+		author: "尼尔·波兹曼",
+		authorEn: "Neil Postman",
+		genre: "社会学",
+		description:
+			"从印刷时代写到电视时代，追问当新闻、政治和教育都要好看时，公共讨论还剩下什么。",
+		descriptionEn:
+			"From print to television, Postman asks what becomes of public debate when news, politics and education must entertain.",
+		cover: "/assets/images/novels/novel-087.webp",
+		sources: [
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/aef326f05d0f19aef085d2b",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["society"],
+	},
+	{
+		id: "novel-088",
+		title: "流动的现代性",
+		titleEn: "Liquid Modernity",
+		author: "齐格蒙特·鲍曼",
+		authorEn: "Zygmunt Bauman",
+		genre: "社会学",
+		description:
+			"工作、身份和亲密关系愈发难以长久安定，个人怎样承受现代生活的不确定性？",
+		descriptionEn:
+			"Bauman examines how people live with uncertainty when jobs, identities and relationships are all in flux.",
+		cover: "/assets/images/novels/novel-088.webp",
+		sources: [
+			{
+				site: "googleBooks",
+				url: "https://play.google.com/store/books/details/Zygmunt_Bauman_Liquid_Modernity?id=xZ0RAAAAQBAJ",
+				access: "preview",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/bookDetail/b2432d40811e34b38g018733",
+				access: "catalog",
+				language: "zh",
+			},
+		],
+		categories: ["society"],
+		aliases: ["液态现代性"],
+	},
+	{
+		id: "novel-089",
+		title: "单向度的人",
+		titleEn: "One-Dimensional Man",
+		author: "赫伯特·马尔库塞",
+		authorEn: "Herbert Marcuse",
+		genre: "社会学",
+		description:
+			"在技术进步和消费日益丰富的社会里，马尔库塞追问人为何越来越难想象另一种生活。",
+		descriptionEn:
+			"Marcuse asks why technological progress and abundant goods can make a different way of life harder to imagine.",
+		cover: "/assets/images/novels/novel-089.webp",
+		sources: [
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/875329907183f1538754eac",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["society"],
+		aliases: ["单面人"],
+	},
+	{
+		id: "novel-090",
+		title: "叫魂",
+		titleEn: "Soulstealers",
+		author: "孔飞力",
+		authorEn: "Philip A. Kuhn",
+		genre: "历史",
+		description:
+			"乾隆年间一场剪辫摄魂的谣言，从乡村传到宫廷，牵动百姓、地方官与皇帝各自的恐惧。",
+		descriptionEn:
+			"A rumor about stolen souls travels from villages to the Qing court, revealing the fears of commoners, officials and the emperor.",
+		cover: "/assets/images/novels/novel-090.webp",
+		sources: [
+			{
+				site: "googleBooks",
+				url: "https://play.google.com/store/books/details/Philip_A_Kuhn_Soulstealers?id=LcfmEAAAQBAJ",
+				access: "preview",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/bookDetail/675326e0813ab6ffcg019c10",
+				access: "catalog",
+				language: "zh",
+			},
+		],
+		categories: ["society"],
+		aliases: [
+			"叫魂1768年中国妖术大恐慌",
+			"Soulstealers The Chinese Sorcery Scare of 1768",
+		],
+	},
+	{
+		id: "novel-091",
+		title: "自卑与超越",
+		titleEn: "What Life Should Mean to You",
+		author: "阿尔弗雷德·阿德勒",
+		authorEn: "Alfred Adler",
+		genre: "心理学",
+		description:
+			"阿德勒从家庭、学校与工作谈起，观察自卑感如何影响成长，以及人与他人合作的能力。",
+		descriptionEn:
+			"Adler traces the influence of feelings of inferiority on growing up, finding work and learning to cooperate.",
+		cover: "/assets/images/novels/novel-091.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1806893/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/be932230813ab9941g010d2f",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["psychology"],
+		aliases: ["自卑与超越人类个体心理学"],
+	},
+	{
+		id: "novel-092",
+		title: "思考，快与慢",
+		titleEn: "Thinking, Fast and Slow",
+		author: "丹尼尔·卡尼曼",
+		authorEn: "Daniel Kahneman",
+		genre: "心理学",
+		description:
+			"通过一个个判断实验，观察直觉和审慎思考如何交替，也看见决策中反复出现的认知偏差。",
+		descriptionEn:
+			"Experiments in judgment show how intuition and deliberation interact and where our decisions go astray.",
+		cover: "/assets/images/novels/novel-092.webp",
+		sources: [
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/af83263058c217af81f8979",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["psychology"],
+	},
+	{
+		id: "novel-093",
+		title: "影响力",
+		titleEn: "Influence",
+		author: "罗伯特·西奥迪尼",
+		authorEn: "Robert Cialdini",
+		genre: "心理学",
+		description:
+			"从免费试用品到限时优惠，拆解互惠、从众、稀缺等心理机制如何让人点头。",
+		descriptionEn:
+			"Free samples and limited offers help explain how reciprocity, social proof and scarcity persuade us to say yes.",
+		cover: "/assets/images/novels/novel-093.webp",
+		sources: [
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/9ad32d40727950039add092",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["psychology"],
+		aliases: ["Influence The Psychology of Persuasion"],
+	},
+	{
+		id: "novel-094",
+		title: "社会性动物",
+		titleEn: "The Social Animal",
+		author: "埃利奥特·阿伦森",
+		authorEn: "Elliot Aronson",
+		genre: "心理学",
+		description:
+			"从从众、偏见到吸引与合作，透过社会心理学实验看身边的人怎样影响我们的行动。",
+		descriptionEn:
+			"Experiments on conformity, prejudice, attraction and cooperation show how other people shape what we do.",
+		cover: "/assets/images/novels/novel-094.webp",
+		sources: [
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/fcb322c071f3f438fcb5e8c",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["psychology"],
+		authorAliases: ["艾略特·阿伦森"],
+	},
+	{
+		id: "novel-095",
+		title: "人及其象征",
+		titleEn: "Man and His Symbols",
+		author: "卡尔·荣格等",
+		authorEn: "Carl Jung et al.",
+		genre: "心理学",
+		description:
+			"荣格与合作者从梦境、神话和艺术中的象征入手，讨论原型与潜意识。",
+		descriptionEn:
+			"Jung and his collaborators explore archetypes and the unconscious through symbols in dreams, myths and art.",
+		cover: "/assets/images/novels/novel-095.webp",
+		sources: [
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/d24326c0813abc42cg01276c",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["psychology"],
+		aliases: ["人与其象征"],
+	},
+	{
+		id: "novel-096",
+		title: "亲密关系",
+		titleEn: "Intimate Relationships",
+		author: "罗兰·米勒",
+		authorEn: "Rowland Miller",
+		genre: "心理学",
+		description:
+			"从最初的吸引到共同生活中的沟通与冲突，梳理依恋、安全感和亲密关系的发展。",
+		descriptionEn:
+			"Miller traces intimacy from initial attraction to attachment, communication and the conflicts of a shared life.",
+		cover: "/assets/images/novels/novel-096.webp",
+		sources: [
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/16832420813ab90f3g019f92",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["psychology"],
+	},
+	{
+		id: "novel-097",
+		title: "罪与罚",
+		titleEn: "Crime and Punishment",
+		author: "陀思妥耶夫斯基",
+		authorEn: "Fyodor Dostoevsky",
+		genre: "外国文学",
+		description:
+			"拉斯柯尔尼科夫试图用一套理论为谋杀辩护，事后的每一次相遇却都在逼问他的良心。",
+		descriptionEn:
+			"Raskolnikov has a theory to justify murder. Every encounter after the crime puts his conscience on trial.",
+		cover: "/assets/images/novels/novel-097.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1896088/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/2554",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/cb73280072505174cb7179d",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["world"],
+	},
+	{
+		id: "novel-098",
+		title: "卡拉马佐夫兄弟",
+		titleEn: "The Brothers Karamazov",
+		author: "陀思妥耶夫斯基",
+		authorEn: "Fyodor Dostoevsky",
+		genre: "外国文学",
+		description:
+			"一起弑父案把兄弟几人卷进审判，他们对信仰、自由与责任的争辩却远远超出了法庭。",
+		descriptionEn:
+			"A father’s murder puts a family on trial, but the brothers’ arguments over faith, freedom and responsibility reach far beyond the courtroom.",
+		cover: "/assets/images/novels/novel-098.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1780088/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/28054",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/e9c32c60813ab817ag019a93",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["world"],
+		aliases: ["卡拉玛佐夫兄弟"],
+	},
+	{
+		id: "novel-099",
+		title: "局外人",
+		titleEn: "The Stranger",
+		author: "阿尔贝·加缪",
+		authorEn: "Albert Camus",
+		genre: "外国文学",
+		description:
+			"默尔索因杀人受审，人们却一再追问，母亲下葬那天，他为什么没有哭？",
+		descriptionEn:
+			"Meursault stands trial for murder, yet the courtroom keeps returning to why he did not cry at his mother’s funeral.",
+		cover: "/assets/images/novels/novel-099.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1778231/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/7bd329e05debc57bdc79852",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["world"],
+		aliases: ["The Outsider"],
+	},
+	{
+		id: "novel-100",
+		title: "变形记",
+		titleEn: "The Metamorphosis",
+		author: "弗朗茨·卡夫卡",
+		authorEn: "Franz Kafka",
+		genre: "外国文学",
+		description:
+			"格里高尔醒来发现自己变成了巨虫，最先担心的却是赶不上火车去上班。",
+		descriptionEn:
+			"Gregor wakes up as a monstrous insect. His first worry is missing the train to work.",
+		cover: "/assets/images/novels/novel-100.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1729449-1/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/5200",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/468320d0813abb8fcg015e9d",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["world", "short"],
+		aliases: ["Metamorphosis"],
+		authorAliases: ["弗兰茨·卡夫卡"],
+	},
+	{
+		id: "novel-101",
+		title: "审判",
+		titleEn: "The Trial",
+		author: "弗朗茨·卡夫卡",
+		authorEn: "Franz Kafka",
+		genre: "外国文学",
+		description:
+			"约瑟夫·K 在生日那天被捕。他四处寻找申辩的门路，却始终不知道自己究竟犯了什么罪。",
+		descriptionEn:
+			"Arrested on his birthday, Josef K. searches for a way to defend himself without ever learning the charge.",
+		cover: "/assets/images/novels/novel-101.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1778512/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/7849",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/00632900813ab6a94g012c6c",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["world"],
+		aliases: ["诉讼"],
+		authorAliases: ["弗兰茨·卡夫卡"],
+	},
+	{
+		id: "novel-102",
+		title: "1984",
+		titleEn: "Nineteen Eighty-Four",
+		author: "乔治·奥威尔",
+		authorEn: "George Orwell",
+		genre: "外国文学",
+		description:
+			"温斯顿的工作是改写昨天的报纸。他偷偷写下日记，试图留下属于自己的记忆和语言。",
+		descriptionEn:
+			"Winston rewrites yesterday’s newspapers for a living. In a secret diary he tries to keep his own words and memories alive.",
+		cover: "/assets/images/novels/novel-102.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/161385/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/aba32c80813abad58g0189a1",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["world", "scifi"],
+		aliases: ["一九八四"],
+	},
+	{
+		id: "novel-103",
+		title: "动物农场",
+		titleEn: "Animal Farm",
+		author: "乔治·奥威尔",
+		authorEn: "George Orwell",
+		genre: "外国文学",
+		description:
+			"动物们赶走了庄园主。随着墙上的戒律被悄悄改写，曾经许诺的平等也变了样。",
+		descriptionEn:
+			"The animals drive out the farmer. As the rules on the wall quietly change, so does the promise of equality.",
+		cover: "/assets/images/novels/novel-103.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1777887/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/ce332d50813abab1fg014aaa",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["world", "society", "short"],
+		aliases: ["动物庄园"],
+	},
+	{
+		id: "novel-104",
+		title: "美丽新世界",
+		titleEn: "Brave New World",
+		author: "阿道司·赫胥黎",
+		authorEn: "Aldous Huxley",
+		genre: "外国文学",
+		description:
+			"一个从出生就替人安排好幸福的世界里，还有谁愿意保留选择痛苦和自由的权利？",
+		descriptionEn:
+			"In a world where happiness is arranged from birth, who would ask for the freedom to suffer?",
+		cover: "/assets/images/novels/novel-104.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1668409/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/d11329d0813abc2dfg011258",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["world", "scifi"],
+		aliases: ["美丽的新世界"],
+		authorAliases: ["奥尔德斯·赫胥黎"],
+	},
+	{
+		id: "novel-105",
+		title: "悉达多",
+		titleEn: "Siddhartha",
+		author: "赫尔曼·黑塞",
+		authorEn: "Hermann Hesse",
+		genre: "外国文学",
+		description: "悉达多离开家乡，经历苦修、财富与失去，最后在河边学会倾听。",
+		descriptionEn:
+			"Siddhartha leaves home, experiences asceticism, wealth and loss, and finally learns to listen beside a river.",
+		cover: "/assets/images/novels/novel-105.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1777676/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/2500",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/3a832f705d0d1f3a8ec72ff",
+				access: "preview",
+				language: "zh",
+			},
+		],
+		categories: ["world"],
+		aliases: ["流浪者之歌"],
+	},
+	{
+		id: "novel-106",
+		title: "伊凡·伊里奇之死",
+		titleEn: "The Death of Ivan Ilyich",
+		author: "列夫·托尔斯泰",
+		authorEn: "Leo Tolstoy",
+		genre: "外国文学",
+		description:
+			"升迁、体面、布置得恰到好处的家。临近死亡，伊凡开始怀疑这一生是否真的如自己所愿。",
+		descriptionEn:
+			"A promotion, respectability, a perfectly furnished home. Facing death, Ivan wonders whether he ever lived as he wished.",
+		cover: "/assets/images/novels/novel-106.webp",
+		sources: [
+			{
+				site: "qimao",
+				url: "https://www.qimao.com/shuku/1780066/",
+				access: "open",
+				language: "zh",
+			},
+			{
+				site: "gutenberg",
+				url: "https://www.gutenberg.org/ebooks/79990",
+				access: "open",
+				language: "en",
+			},
+			{
+				site: "weread",
+				url: "https://weread.qq.com/web/reader/dab32d007155b9b1dabaa89",
+				access: "preview",
+				language: "zh",
+				note: "七猫译名为《伊万·伊利奇之死》。",
+				noteEn: "On Qimao, look for 伊万·伊利奇之死.",
+			},
+		],
+		categories: ["world", "short"],
+		aliases: [
+			"伊万·伊利奇之死",
+			"伊凡·伊利奇之死",
+			"The Death of Ivan Ilych",
+			"The Death of Ivan Ilyitch",
+		],
+	},
+];
+
 export const novels: Novel[] = [
 	{
 		id: "novel-001",
@@ -9,6 +1360,10 @@ export const novels: Novel[] = [
 		author: "曹雪芹 等",
 		genre: "古典名著",
 		description: "以贾府的盛衰与大观园儿女的命运，写尽繁华背后的人情与幻灭。",
+		titleEn: "Dream of the Red Chamber",
+		authorEn: "Cao Xueqin et al.",
+		descriptionEn:
+			"The fortunes of the Jia family rise and fall around the young people of the Grand View Garden.",
 		cover: "/assets/images/novels/novel-001.webp",
 		sources: [
 			{
@@ -39,6 +1394,10 @@ export const novels: Novel[] = [
 		author: "罗贯中",
 		genre: "古典名著",
 		description: "群雄逐鹿、谋略交锋，在三分天下的叙事中读历史与人心。",
+		titleEn: "Romance of the Three Kingdoms",
+		authorEn: "Luo Guanzhong",
+		descriptionEn:
+			"Generals and strategists compete for power as the Han empire gives way to three kingdoms.",
 		cover: "/assets/images/novels/novel-002.webp",
 		sources: [
 			{
@@ -69,6 +1428,10 @@ export const novels: Novel[] = [
 		author: "吴承恩",
 		genre: "古典名著",
 		description: "师徒西行的神魔冒险，也是一场关于磨难、执念与成长的旅程。",
+		titleEn: "Journey to the West",
+		authorEn: "Wu Cheng’en",
+		descriptionEn:
+			"A monk and his unruly disciples face a host of trials on the road to India.",
 		cover: "/assets/images/novels/novel-003.webp",
 		sources: [
 			{
@@ -99,6 +1462,10 @@ export const novels: Novel[] = [
 		author: "施耐庵 等",
 		genre: "古典名著",
 		description: "从江湖走向梁山，英雄群像交织着义气、困境与时代的悲剧。",
+		titleEn: "Water Margin",
+		authorEn: "Shi Nai’an et al.",
+		descriptionEn:
+			"The outlaws of Liangshan form a brotherhood and wrestle with what loyalty demands.",
 		cover: "/assets/images/novels/novel-004.webp",
 		sources: [
 			{
@@ -129,6 +1496,10 @@ export const novels: Novel[] = [
 		author: "吴敬梓",
 		genre: "古典名著",
 		description: "以冷峻而幽默的笔触，照见科举制度下读书人的种种面目。",
+		titleEn: "The Scholars",
+		authorEn: "Wu Jingzi",
+		descriptionEn:
+			"A satire of scholars who spend their lives chasing examination success and official rank.",
 		cover: "/assets/images/novels/novel-005.webp",
 		sources: [
 			{
@@ -158,6 +1529,10 @@ export const novels: Novel[] = [
 		author: "蒲松龄",
 		genre: "古典名著",
 		description: "借花妖狐魅与幽冥异事，写人间的真情、欲望和不平。",
+		titleEn: "Strange Tales from a Chinese Studio",
+		authorEn: "Pu Songling",
+		descriptionEn:
+			"Ghosts and fox spirits expose all too human desires in these short tales.",
 		cover: "/assets/images/novels/novel-006.webp",
 		sources: [
 			{
@@ -188,6 +1563,10 @@ export const novels: Novel[] = [
 		author: "李汝珍",
 		genre: "古典名著",
 		description: "奇国异俗与才女故事相映成趣，在幻想旅途中重新打量现实。",
+		titleEn: "Flowers in the Mirror",
+		authorEn: "Li Ruzhen",
+		descriptionEn:
+			"Voyages through imaginary lands turn familiar customs and expectations of women upside down.",
 		cover: "/assets/images/novels/novel-007.webp",
 		sources: [
 			{
@@ -218,6 +1597,10 @@ export const novels: Novel[] = [
 		author: "刘鹗",
 		genre: "古典名著",
 		description: "跟随老残行医游历，透过风土与见闻，读晚清社会的沉疴。",
+		titleEn: "The Travels of Lao Can",
+		authorEn: "Liu E",
+		descriptionEn:
+			"An itinerant doctor witnesses the damage done by officials in the twilight of the Qing dynasty.",
 		cover: "/assets/images/novels/novel-008.webp",
 		sources: [
 			{
@@ -249,6 +1632,10 @@ export const novels: Novel[] = [
 		genre: "现代文学",
 		description:
 			"收录《狂人日记》《孔乙己》等作品，在沉默的人群中发出醒来的呼声。",
+		titleEn: "Call to Arms",
+		authorEn: "Lu Xun",
+		descriptionEn:
+			"A collection of stories about people caught between old customs and an uncertain new China.",
 		cover: "/assets/images/novels/novel-009.webp",
 		sources: [
 			{
@@ -279,6 +1666,10 @@ export const novels: Novel[] = [
 		author: "鲁迅",
 		genre: "现代文学",
 		description: "写知识者与普通人的踌躇、失落和挣扎，凝视改变中的社会。",
+		titleEn: "Wandering",
+		authorEn: "Lu Xun",
+		descriptionEn:
+			"Stories of stalled hopes, loneliness and the cost of trying to live differently.",
 		cover: "/assets/images/novels/novel-010.webp",
 		sources: [
 			{
@@ -308,6 +1699,10 @@ export const novels: Novel[] = [
 		author: "鲁迅",
 		genre: "现代文学",
 		description: "重写神话与历史故事，以古今交错的视角延续讽刺与追问。",
+		titleEn: "Old Tales Retold",
+		authorEn: "Lu Xun",
+		descriptionEn:
+			"Myths and ancient heroes find themselves in scenes full of modern irony.",
 		cover: "/assets/images/novels/novel-011.webp",
 		sources: [
 			{
@@ -338,6 +1733,10 @@ export const novels: Novel[] = [
 		author: "鲁迅",
 		genre: "现代文学",
 		description: "从阿Q的日常与自我安慰，观察个人命运和群体心理。",
+		titleEn: "The True Story of Ah Q",
+		authorEn: "Lu Xun",
+		descriptionEn:
+			"Ah Q turns every humiliation into a private victory as revolution reaches his village.",
 		cover: "/assets/images/novels/novel-012.webp",
 		sources: [
 			{
@@ -368,6 +1767,10 @@ export const novels: Novel[] = [
 		author: "鲁迅",
 		genre: "现代文学",
 		description: "透过一位“狂人”的日记，重新审视习以为常的秩序与伦理。",
+		titleEn: "A Madman’s Diary",
+		authorEn: "Lu Xun",
+		descriptionEn:
+			"A diarist begins to read a terrible command between the lines of respectable tradition.",
 		cover: "/assets/images/novels/novel-013.webp",
 		sources: [
 			{
@@ -398,6 +1801,10 @@ export const novels: Novel[] = [
 		author: "鲁迅",
 		genre: "现代文学",
 		description: "祥林嫂的遭际，在节庆的热闹里显出无声而深重的悲凉。",
+		titleEn: "The New Year’s Sacrifice",
+		authorEn: "Lu Xun",
+		descriptionEn:
+			"A town prepares for the New Year as the story of the widowed Xianglin’s Wife unfolds.",
 		cover: "/assets/images/novels/novel-014.webp",
 		sources: [
 			{
@@ -428,6 +1835,10 @@ export const novels: Novel[] = [
 		genre: "现代文学",
 		description:
 			"一间小酒馆里的短暂身影，留下关于尊严、冷漠与旧教育的长久回声。",
+		titleEn: "Kong Yiji",
+		authorEn: "Lu Xun",
+		descriptionEn:
+			"A tavern boy remembers a failed scholar who came in for wine and became the butt of every joke.",
 		cover: "/assets/images/novels/novel-015.webp",
 		sources: [
 			{
@@ -458,6 +1869,10 @@ export const novels: Novel[] = [
 		genre: "现代文学",
 		description:
 			"以二十世纪三十年代的上海为舞台，展开工商界与社会变局的众生相。",
+		titleEn: "Midnight",
+		authorEn: "Mao Dun",
+		descriptionEn:
+			"An industrialist’s ambitions collide with finance and labor unrest in 1930s Shanghai.",
 		cover: "/assets/images/novels/novel-016.webp",
 		sources: [
 			{
@@ -481,6 +1896,10 @@ export const novels: Novel[] = [
 		author: "茅盾",
 		genre: "现代文学",
 		description: "一家小店的起落，牵动着经济困局中普通人的生活与选择。",
+		titleEn: "The Shop of the Lin Family",
+		authorEn: "Mao Dun",
+		descriptionEn:
+			"A shopkeeper tries to keep his family business afloat as debt and political pressure mount.",
 		cover: "/assets/images/novels/novel-017.webp",
 		sources: [
 			{
@@ -505,6 +1924,10 @@ export const novels: Novel[] = [
 		author: "茅盾",
 		genre: "现代文学",
 		description: "丰收未必带来好生活，一季养蚕的辛劳映照出乡村的处境。",
+		titleEn: "Spring Silkworms",
+		authorEn: "Mao Dun",
+		descriptionEn:
+			"A family stakes its future on the silkworm harvest, only to face a market beyond its control.",
 		cover: "/assets/images/novels/novel-018.webp",
 		sources: [
 			{
@@ -530,6 +1953,10 @@ export const novels: Novel[] = [
 		genre: "现代文学",
 		description:
 			"由《幻灭》《动摇》《追求》组成，书写时代转折中青年的理想与迷惘。",
+		titleEn: "Eclipse Trilogy",
+		authorEn: "Mao Dun",
+		descriptionEn:
+			"Three linked novels follow the hopes and disillusionment of young people in a revolutionary era.",
 		cover: "/assets/images/novels/novel-019.webp",
 		sources: [
 			{
@@ -543,6 +1970,8 @@ export const novels: Novel[] = [
 				url: "https://www.qimao.com/shuku/1832252-54/",
 				access: "partial",
 				language: "zh",
+				noteEn:
+					"Qimao includes only Disillusionment, the first book of the trilogy.",
 				note: "七猫入口仅收录《幻灭》，并非完整三部曲。",
 			},
 		],
@@ -555,6 +1984,10 @@ export const novels: Novel[] = [
 		author: "老舍",
 		genre: "现代文学",
 		description: "一个人力车夫对体面生活的追求，逐渐被城市的风雨消磨。",
+		titleEn: "Rickshaw Boy",
+		authorEn: "Lao She",
+		descriptionEn:
+			"Xiangzi dreams of owning his own rickshaw in Beijing, but each setback costs him more.",
 		cover: "/assets/images/novels/novel-020.webp",
 		sources: [
 			{
@@ -585,6 +2018,10 @@ export const novels: Novel[] = [
 		author: "老舍",
 		genre: "现代文学",
 		description: "北平胡同中的几代人，在战争与日常之间承受共同的命运。",
+		titleEn: "Four Generations Under One Roof",
+		authorEn: "Lao She",
+		descriptionEn:
+			"A Beijing family and its neighbors make difficult choices under wartime occupation.",
 		cover: "/assets/images/novels/novel-021.webp",
 		sources: [
 			{
@@ -614,6 +2051,10 @@ export const novels: Novel[] = [
 		author: "老舍",
 		genre: "戏剧",
 		description: "一座茶馆、三幕世相，小人物的言谈串起时代的沉浮。",
+		titleEn: "Teahouse",
+		authorEn: "Lao She",
+		descriptionEn:
+			"Three eras pass through a single Beijing teahouse, carried in its customers’ conversations.",
 		cover: "/assets/images/novels/novel-022.webp",
 		sources: [
 			{
@@ -644,6 +2085,10 @@ export const novels: Novel[] = [
 		author: "老舍",
 		genre: "现代文学",
 		description: "母女两代人的艰难生活，在冷月之下凝成克制而刺痛的叙述。",
+		titleEn: "Crescent Moon",
+		authorEn: "Lao She",
+		descriptionEn:
+			"A daughter watches poverty draw her toward the same fate as her mother.",
 		cover: "/assets/images/novels/novel-023.webp",
 		sources: [
 			{
@@ -674,6 +2119,10 @@ export const novels: Novel[] = [
 		author: "许仲琳 等",
 		genre: "古典名著",
 		description: "商周更替与神魔斗法交织，铺陈一幅宏阔的神话演义图景。",
+		titleEn: "Investiture of the Gods",
+		authorEn: "Xu Zhonglin et al.",
+		descriptionEn:
+			"Immortals take sides in the struggle to replace the Shang dynasty with the Zhou.",
 		cover: "/assets/images/novels/novel-024.webp",
 		sources: [
 			{
@@ -704,6 +2153,10 @@ export const novels: Novel[] = [
 		author: "褚人获",
 		genre: "古典名著",
 		description: "从隋末风云到唐代兴衰，英雄与帝王的故事在历史演义中相逢。",
+		titleEn: "Romance of the Sui and Tang Dynasties",
+		authorEn: "Chu Renhuo",
+		descriptionEn:
+			"Heroes and rulers cross paths as one dynasty collapses and another takes shape.",
 		cover: "/assets/images/novels/novel-025.webp",
 		sources: [
 			{
@@ -734,6 +2187,10 @@ export const novels: Novel[] = [
 		author: "钱锺书",
 		genre: "现代文学",
 		description: "方鸿渐辗转于爱情、婚姻与职业，在机锋与讽刺中显出人生的窘境。",
+		titleEn: "Fortress Besieged",
+		authorEn: "Qian Zhongshu",
+		descriptionEn:
+			"A dubious degree follows Fang Hongjian home into a comedy of courtship and academic life.",
 		cover: "/assets/images/novels/novel-026.webp",
 		sources: [
 			{
@@ -752,6 +2209,10 @@ export const novels: Novel[] = [
 		author: "萧红",
 		genre: "现代文学",
 		description: "从童年记忆与小城日常出发，在温柔与荒凉之间回望故乡。",
+		titleEn: "Tales of Hulan River",
+		authorEn: "Xiao Hong",
+		descriptionEn:
+			"Childhood memories bring the rituals, humor and cruelty of a northeastern town to life.",
 		cover: "/assets/images/novels/novel-027.webp",
 		sources: [
 			{
@@ -782,6 +2243,10 @@ export const novels: Novel[] = [
 		author: "郁达夫",
 		genre: "现代文学",
 		description: "都市夜色里，漂泊者与女工的相遇带着贫困中的善意与微光。",
+		titleEn: "Intoxicating Spring Nights",
+		authorEn: "Yu Dafu",
+		descriptionEn:
+			"A struggling writer and a factory worker become neighbors in Shanghai.",
 		cover: "/assets/images/novels/novel-028.webp",
 		sources: [
 			{
@@ -812,6 +2277,10 @@ export const novels: Novel[] = [
 		author: "曹禺",
 		genre: "戏剧",
 		description: "一场雷雨前后的家庭冲突，逐层揭开关系、阶级与旧事的纠缠。",
+		titleEn: "Thunderstorm",
+		authorEn: "Cao Yu",
+		descriptionEn:
+			"A family’s buried secrets surface over the course of a stormy day.",
 		cover: "/assets/images/novels/novel-029.webp",
 		sources: [
 			{
@@ -835,6 +2304,10 @@ export const novels: Novel[] = [
 		author: "路遥",
 		genre: "当代文学",
 		description: "孙少安、孙少平与身边的人，在时代变迁中寻找生活的支点。",
+		titleEn: "Ordinary World",
+		authorEn: "Lu Yao",
+		descriptionEn:
+			"Two brothers in rural Shaanxi find different paths through a time of sweeping change.",
 		cover: "/assets/images/novels/novel-030.webp",
 		sources: [
 			{
@@ -853,6 +2326,10 @@ export const novels: Novel[] = [
 		author: "余华",
 		genre: "当代文学",
 		description: "福贵回望一生，在亲人的离散与世事变迁中，仍然继续活着。",
+		titleEn: "To Live",
+		authorEn: "Yu Hua",
+		descriptionEn:
+			"Fugui recalls the people he loved and lost through decades of upheaval.",
 		cover: "/assets/images/novels/novel-031.webp",
 		sources: [
 			{
@@ -871,6 +2348,10 @@ export const novels: Novel[] = [
 		author: "陈忠实",
 		genre: "当代文学",
 		description: "白、鹿两家的命运与乡土秩序交错，映出关中原野上的历史回响。",
+		titleEn: "White Deer Plain",
+		authorEn: "Chen Zhongshi",
+		descriptionEn:
+			"Two families compete for standing in a village transformed by political and social upheaval.",
 		cover: "/assets/images/novels/novel-032.webp",
 		sources: [
 			{
@@ -888,6 +2369,10 @@ export const novels: Novel[] = [
 		author: "刘慈欣",
 		genre: "科幻",
 		description: "从一次跨越星际的接触出发，推演文明、宇宙与人类选择的边界。",
+		titleEn: "The Three-Body Problem",
+		authorEn: "Liu Cixin",
+		descriptionEn:
+			"A mysterious game and a secret research station lead to humanity’s first contact with another civilization.",
 		cover: "/assets/images/novels/novel-033.webp",
 		sources: [
 			{
@@ -913,6 +2398,10 @@ export const novels: Novel[] = [
 		genre: "散文与哲思",
 		description:
 			"沙漠日常、远行见闻与人与人之间的相遇，共同组成自由而鲜活的生活。",
+		titleEn: "Stories of the Sahara",
+		authorEn: "Sanmao",
+		descriptionEn:
+			"Sanmao recounts the everyday surprises of making a home in the desert.",
 		cover: "/assets/images/novels/novel-034.webp",
 		sources: [
 			{
@@ -931,6 +2420,10 @@ export const novels: Novel[] = [
 		genre: "科幻",
 		description:
 			"一桩童年遭遇引出对奇异现象的追索，科学探索与人生执念不断交汇。",
+		titleEn: "Ball Lightning",
+		authorEn: "Liu Cixin",
+		descriptionEn:
+			"A childhood tragedy sets a scientist on a lifelong search for the nature of ball lightning.",
 		cover: "/assets/images/novels/novel-035.webp",
 		sources: [
 			{
@@ -955,6 +2448,10 @@ export const novels: Novel[] = [
 		author: "刘慈欣",
 		genre: "科幻",
 		description: "当人类试图带着地球离开太阳系，家园、信念与生存被重新衡量。",
+		titleEn: "The Wandering Earth",
+		authorEn: "Liu Cixin",
+		descriptionEn:
+			"As the Sun threatens life on Earth, humanity sets out to move the entire planet.",
 		cover: "/assets/images/novels/novel-036.webp",
 		sources: [
 			{
@@ -979,6 +2476,10 @@ export const novels: Novel[] = [
 		genre: "外国文学",
 		description:
 			"在拿破仑战争的广阔背景中，几个人物家族的生活与历史洪流相互交错。",
+		titleEn: "War and Peace",
+		authorEn: "Leo Tolstoy",
+		descriptionEn:
+			"The lives of several Russian families intertwine during the Napoleonic Wars.",
 		cover: "/assets/images/novels/novel-037.webp",
 		sources: [
 			{
@@ -1009,6 +2510,10 @@ export const novels: Novel[] = [
 		author: "卡勒德·胡赛尼",
 		genre: "外国文学",
 		description: "一段童年友谊与未能放下的愧疚，牵引出漫长的离别和救赎。",
+		titleEn: "The Kite Runner",
+		authorEn: "Khaled Hosseini",
+		descriptionEn:
+			"A friendship broken in Kabul draws Amir back to Afghanistan years later.",
 		cover: "/assets/images/novels/novel-038.webp",
 		sources: [
 			{
@@ -1027,6 +2532,10 @@ export const novels: Novel[] = [
 		author: "列夫·托尔斯泰",
 		genre: "外国文学",
 		description: "爱情、家庭与社会目光彼此拉扯，不同人物追寻各自的人生答案。",
+		titleEn: "Anna Karenina",
+		authorEn: "Leo Tolstoy",
+		descriptionEn:
+			"Anna and Levin seek love and a life they can believe in under the scrutiny of Russian society.",
 		cover: "/assets/images/novels/novel-039.webp",
 		sources: [
 			{
@@ -1056,6 +2565,10 @@ export const novels: Novel[] = [
 		author: "列夫·托尔斯泰",
 		genre: "外国文学",
 		description: "一次法庭重逢唤醒旧日责任，也引发关于良知与社会制度的反思。",
+		titleEn: "Resurrection",
+		authorEn: "Leo Tolstoy",
+		descriptionEn:
+			"Jury duty brings a nobleman face to face with a woman he wronged years ago.",
 		cover: "/assets/images/novels/novel-040.webp",
 		sources: [
 			{
@@ -1086,6 +2599,10 @@ export const novels: Novel[] = [
 		author: "安东·契诃夫",
 		genre: "外国文学",
 		description: "一桩关于狗的争执，让见风使舵的面孔在简短对话中变换。",
+		titleEn: "The Chameleon",
+		authorEn: "Anton Chekhov",
+		descriptionEn:
+			"A police officer keeps revising his verdict as rumors circulate about the owner of a dog.",
 		cover: "/assets/images/novels/novel-041.webp",
 		sources: [
 			{
@@ -1116,6 +2633,10 @@ export const novels: Novel[] = [
 		author: "马克西姆·高尔基",
 		genre: "外国文学",
 		description: "在困顿的家庭与复杂的人情中，一个孩子渐渐认识苦难与善意。",
+		titleEn: "My Childhood",
+		authorEn: "Maxim Gorky",
+		descriptionEn:
+			"A boy finds refuge in his grandmother’s stories amid the violence of his family home.",
 		cover: "/assets/images/novels/novel-042.webp",
 		sources: [
 			{
@@ -1145,6 +2666,10 @@ export const novels: Novel[] = [
 		author: "马克西姆·高尔基",
 		genre: "外国文学",
 		description: "离开家庭走向社会，在谋生、阅读与相遇中学习理解世界。",
+		titleEn: "In the World",
+		authorEn: "Maxim Gorky",
+		descriptionEn:
+			"Young Alexei moves from job to job, learning from books and the people he meets.",
 		cover: "/assets/images/novels/novel-043.webp",
 		sources: [
 			{
@@ -1175,6 +2700,10 @@ export const novels: Novel[] = [
 		author: "马克西姆·高尔基",
 		genre: "外国文学",
 		description: "青年在喀山的生活、劳动与求索，组成了一所不同于校园的大学。",
+		titleEn: "My Universities",
+		authorEn: "Maxim Gorky",
+		descriptionEn:
+			"Unable to enroll at university in Kazan, Alexei finds an education in the streets and workshops.",
 		cover: "/assets/images/novels/novel-044.webp",
 		sources: [
 			{
@@ -1206,6 +2735,10 @@ export const novels: Novel[] = [
 		genre: "外国文学",
 		description:
 			"冉阿让的人生连接起法律、贫困、宽恕与爱，写出漫长而有力的人道关怀。",
+		titleEn: "Les Misérables",
+		authorEn: "Victor Hugo",
+		descriptionEn:
+			"Jean Valjean tries to build a new life in the shadow of poverty, revolution and a relentless inspector.",
 		cover: "/assets/images/novels/novel-045.webp",
 		sources: [
 			{
@@ -1236,6 +2769,10 @@ export const novels: Novel[] = [
 		author: "维克多·雨果",
 		genre: "外国文学",
 		description: "巴黎的钟声之下，爱、美与偏见将几个人物的命运紧紧系在一起。",
+		titleEn: "The Hunchback of Notre-Dame",
+		authorEn: "Victor Hugo",
+		descriptionEn:
+			"The lives of Quasimodo and Esmeralda converge beneath the towers of medieval Paris.",
 		cover: "/assets/images/novels/novel-046.webp",
 		sources: [
 			{
@@ -1266,6 +2803,10 @@ export const novels: Novel[] = [
 		author: "维克多·雨果",
 		genre: "外国文学",
 		description: "革命年代的信念冲突与生死抉择，叩问政治理想和人性的关系。",
+		titleEn: "Ninety-Three",
+		authorEn: "Victor Hugo",
+		descriptionEn:
+			"During the French Revolution, political conviction comes up against the demands of mercy.",
 		cover: "/assets/images/novels/novel-047.webp",
 		sources: [
 			{
@@ -1295,6 +2836,10 @@ export const novels: Novel[] = [
 		author: "司汤达",
 		genre: "外国文学",
 		description: "于连的野心、爱情与身份焦虑，在复辟时期的法国社会中寻找出口。",
+		titleEn: "The Red and the Black",
+		authorEn: "Stendhal",
+		descriptionEn:
+			"Julien Sorel tries to rise through the ranks of a society that never lets him forget his origins.",
 		cover: "/assets/images/novels/novel-048.webp",
 		sources: [
 			{
@@ -1326,6 +2871,10 @@ export const novels: Novel[] = [
 		genre: "外国文学",
 		description:
 			"一座被疫病围困的城市里，人们以不同方式面对荒诞、隔绝与共同责任。",
+		titleEn: "The Plague",
+		authorEn: "Albert Camus",
+		descriptionEn:
+			"An epidemic seals off Oran and forces its residents to decide what they owe one another.",
 		cover: "/assets/images/novels/novel-049.webp",
 		sources: [
 			{
@@ -1350,6 +2899,10 @@ export const novels: Novel[] = [
 		genre: "散文与哲思",
 		description:
 			"围绕荒诞与人的反抗展开思考，追问在没有现成答案的世界里如何生活。",
+		titleEn: "The Myth of Sisyphus",
+		authorEn: "Albert Camus",
+		descriptionEn:
+			"Camus asks how to live with the gap between our need for meaning and the silence of the world.",
 		cover: "/assets/images/novels/novel-050.webp",
 		sources: [
 			{
@@ -1374,6 +2927,10 @@ export const novels: Novel[] = [
 		author: "加夫列尔·加西亚·马尔克斯",
 		genre: "外国文学",
 		description: "布恩迪亚家族与马孔多的兴衰，在记忆、循环与魔幻中展开。",
+		titleEn: "One Hundred Years of Solitude",
+		authorEn: "Gabriel García Márquez",
+		descriptionEn:
+			"Generations of the Buendía family repeat old hopes and mistakes in the town of Macondo.",
 		cover: "/assets/images/novels/novel-051.webp",
 		sources: [
 			{
@@ -1392,6 +2949,10 @@ export const novels: Novel[] = [
 		author: "威廉·莎士比亚",
 		genre: "戏剧",
 		description: "复仇、犹疑与真相相互缠绕，一个王子的追问成为长久的回声。",
+		titleEn: "Hamlet",
+		authorEn: "William Shakespeare",
+		descriptionEn:
+			"A prince tries to establish the truth about his father’s death before taking revenge.",
 		cover: "/assets/images/novels/novel-052.webp",
 		sources: [
 			{
@@ -1422,6 +2983,10 @@ export const novels: Novel[] = [
 		author: "威廉·莎士比亚",
 		genre: "戏剧",
 		description: "一对年轻恋人的爱情，在家族仇恨与误会之间走向悲剧。",
+		titleEn: "Romeo and Juliet",
+		authorEn: "William Shakespeare",
+		descriptionEn:
+			"Two young lovers in Verona try to escape a feud between their families.",
 		cover: "/assets/images/novels/novel-053.webp",
 		sources: [
 			{
@@ -1453,6 +3018,10 @@ export const novels: Novel[] = [
 		genre: "外国文学",
 		description:
 			"从误解与初见的偏见出发，在家庭、婚姻和日常对话里慢慢理解彼此。",
+		titleEn: "Pride and Prejudice",
+		authorEn: "Jane Austen",
+		descriptionEn:
+			"Elizabeth Bennet and Mr. Darcy discover how badly they have misjudged one another.",
 		cover: "/assets/images/novels/novel-054.webp",
 		sources: [
 			{
@@ -1483,6 +3052,10 @@ export const novels: Novel[] = [
 		author: "欧内斯特·海明威",
 		genre: "外国文学",
 		description: "一位老渔夫与大鱼的角力，将孤独、尊严与坚韧凝聚在海面之上。",
+		titleEn: "The Old Man and the Sea",
+		authorEn: "Ernest Hemingway",
+		descriptionEn:
+			"An aging fisherman hooks a giant marlin far from shore and begins the long struggle home.",
 		cover: "/assets/images/novels/novel-055.webp",
 		sources: [
 			{
@@ -1513,6 +3086,10 @@ export const novels: Novel[] = [
 		author: "儒勒·凡尔纳",
 		genre: "外国文学",
 		description: "跟随“鹦鹉螺号”深入海洋，在探险中见识未知与尼摩船长的秘密。",
+		titleEn: "Twenty Thousand Leagues Under the Seas",
+		authorEn: "Jules Verne",
+		descriptionEn:
+			"Captain Nemo takes three unexpected passengers into the depths aboard the Nautilus.",
 		cover: "/assets/images/novels/novel-056.webp",
 		sources: [
 			{
@@ -1543,6 +3120,10 @@ export const novels: Novel[] = [
 		author: "查尔斯·狄更斯",
 		genre: "外国文学",
 		description: "伦敦与巴黎之间的命运交错，在革命风暴中写牺牲、重生与爱。",
+		titleEn: "A Tale of Two Cities",
+		authorEn: "Charles Dickens",
+		descriptionEn:
+			"A family’s fate connects London and Paris during the French Revolution.",
 		cover: "/assets/images/novels/novel-057.webp",
 		sources: [
 			{
@@ -1573,6 +3154,10 @@ export const novels: Novel[] = [
 		author: "查尔斯·狄更斯",
 		genre: "外国文学",
 		description: "孤儿奥利弗在伦敦的遭遇，照见贫困、犯罪与仍未熄灭的善意。",
+		titleEn: "Oliver Twist",
+		authorEn: "Charles Dickens",
+		descriptionEn:
+			"An orphan escapes the workhouse only to fall in with a gang of London pickpockets.",
 		cover: "/assets/images/novels/novel-058.webp",
 		sources: [
 			{
@@ -1603,6 +3188,10 @@ export const novels: Novel[] = [
 		author: "村上春树",
 		genre: "外国文学",
 		description: "青春中的相遇与失去，在记忆深处回响着爱情、孤独和成长。",
+		titleEn: "Norwegian Wood",
+		authorEn: "Haruki Murakami",
+		descriptionEn:
+			"A song brings Toru back to his student years in Tokyo and the people he could not forget.",
 		cover: "/assets/images/novels/novel-059.webp",
 		sources: [
 			{
@@ -1620,6 +3209,10 @@ export const novels: Novel[] = [
 		author: "太宰治",
 		genre: "外国文学",
 		description: "借由大庭叶藏的手记，描写自我疏离、伪装与难以融入人群的痛苦。",
+		titleEn: "No Longer Human",
+		authorEn: "Osamu Dazai",
+		descriptionEn:
+			"In three notebooks, Yozo describes hiding his estrangement from others behind a clown’s smile.",
 		cover: "/assets/images/novels/novel-060.webp",
 		sources: [
 			{
@@ -1644,6 +3237,7 @@ export const novels: Novel[] = [
 		categories: ["world"],
 		aliases: ["人間失格"],
 	},
+	...latestNovels,
 ];
 
 assertUniqueNovels(novels);

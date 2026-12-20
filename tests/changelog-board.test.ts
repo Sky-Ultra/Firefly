@@ -140,6 +140,24 @@ test("the relationship essay revision connects to its earlier entries in both vi
 	}
 });
 
+test("the expanded shelf connects only to the original book wall in both views", () => {
+	const shelf = nodes.find((node) => node.id === "2026-12-20-1");
+	const launch = nodes.find((node) => node.id === "2026-10-29-1");
+	assert.ok(shelf && launch);
+	assert.match(shelf.title.zh, /106/);
+	assert.match(shelf.title.en, /106/);
+	assert.deepEqual(shelf.topics, ["书架"]);
+	assert.match(shelf.original.zh, /#20261220$/);
+	assert.match(shelf.original.en, /#december-20-2026$/);
+	for (const body of [shelf.body.zh, shelf.body.en]) {
+		assert.ok(body.includes('href="/novels/"'));
+		assert.ok(body.includes('href="/novels/?latest=1"'));
+	}
+	for (const view of ["graph", "detail"] as const) {
+		assert.deepEqual(relatedUpdates(shelf, nodes, undefined, view), [launch]);
+	}
+});
+
 test("Zhixiao links to the previous Toolkit release in the graph and mobile details", () => {
 	const atlas = nodes.find((node) => node.id === "2026-12-13-1");
 	const driving = nodes.find((node) => node.id === "2026-12-10-2");

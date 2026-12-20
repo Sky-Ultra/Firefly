@@ -2,7 +2,7 @@
 title: 个人网站更新日志
 titleEn: Personal Website Changelog
 published: 2026-09-12T18:00:00+10:00
-updated: 2026-12-17
+updated: 2026-12-20
 description: 记录个人网站的功能更新与优化
 descriptionEn: A record of feature updates and improvements to my personal website.
 image: random
@@ -326,3 +326,7 @@ draft: false
 ## 2026.12.17
 
 - 更新了[《浅谈我对感情的看法》](/posts/thoughts-on-relationships/)的部分内容。上次找回了 14 个回车，这次我又写了 13 段...
+
+## 2026.12.20
+
+- 给[我的-小说](/novels/)添了 [46 本书](/novels/?latest=1)，数了一下，书架上居然已经有 106 本了... 书名一时想不起来怎么办？试试搜“柏拉图 正义”，看看能翻出哪本书。我们还加了列表视图和跳页功能。各位现在可以把筛选好的网址发给朋友，打开就是同一页。
