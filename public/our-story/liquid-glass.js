@@ -501,6 +501,8 @@ if (
 	});
 	new MutationObserver((records) => {
 		for (const record of records) {
+			// The shared counter emits bursts of decorative glyphs, never controls.
+			if (record.target.hasAttribute("data-story-particles")) continue;
 			if (record.type === "attributes") {
 				const group = record.target.closest(segments);
 				if (group) placeIndicator(group);

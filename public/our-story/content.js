@@ -654,22 +654,29 @@ export async function renderContent(
 		area.append(notes);
 		// Drafts live only for the lifetime of this discussion, never in browser storage.
 		const drafts = new Map();
+		let rememberDraft;
 		let author = "";
 		let sending = false;
 		let notesRequest = 0;
 		function compose(parent, focus = false) {
 			if (sending) return;
+			rememberDraft?.();
 			const target = parent?.id ?? null;
+			const draft = drafts.get(target);
 			const form = el("form");
 			feedback(receipt, "");
 			composer.replaceChildren(form, receipt);
 			const mailbox = section === "messages";
 			if (mailbox && !parent) form.append(el("h3", "写给我们"));
-			if (parent)
-				form.append(
-					el("p", "回复 " + parent.name),
+			if (parent) {
+				const reply = el("div", null, "sc-reply-context");
+				reply.append(
+					el("strong", "回复 " + parent.name),
 					button("取消回复", () => compose(null, true)),
+					el("blockquote", parent.body),
 				);
+				form.append(reply);
+			}
 			const name = admin ? null : field(form, "怎么称呼你", "name");
 			if (name) {
 				name.required = true;
@@ -687,7 +694,17 @@ export async function renderContent(
 			);
 			body.required = true;
 			body.maxLength = 2000;
-			body.value = drafts.get(target) || "";
+			body.value = draft?.text || "";
+			rememberDraft = () => {
+				if (!body.value) return drafts.delete(target);
+				drafts.set(target, {
+					text: body.value,
+					start: body.selectionStart,
+					end: body.selectionEnd,
+					direction: body.selectionDirection,
+					scroll: body.scrollTop,
+				});
+			};
 			const remaining = el("small", "", "sc-remaining");
 			remaining.setAttribute("aria-hidden", "true");
 			body.closest("label").firstElementChild.append(remaining);
@@ -697,8 +714,6 @@ export async function renderContent(
 			};
 			updateLength();
 			body.addEventListener("input", () => {
-				if (body.value) drafts.set(target, body.value);
-				else drafts.delete(target);
 				if (receipt.textContent) feedback(receipt, "");
 				updateLength();
 			});
@@ -727,6 +742,7 @@ export async function renderContent(
 					if (name) name.readOnly = false;
 				}
 				drafts.delete(target);
+				rememberDraft = undefined;
 				compose(null);
 				feedback(
 					receipt,
@@ -742,7 +758,19 @@ export async function renderContent(
 					}
 				}
 			});
-			if (focus) body.focus();
+			// Wait for the glass field wrapper to move the textarea into place.
+			if (focus || draft)
+				queueMicrotask(() => {
+					if (!body.isConnected) return;
+					if (focus) {
+						body.focus({ preventScroll: true });
+						form.scrollIntoView?.({ block: "nearest" });
+					}
+					if (draft) {
+						body.setSelectionRange(draft.start, draft.end, draft.direction);
+						body.scrollTop = draft.scroll;
+					}
+				});
 		}
 		async function loadNotes(num) {
 			const request = ++notesRequest;

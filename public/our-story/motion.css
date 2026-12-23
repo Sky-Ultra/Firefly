@@ -295,9 +295,38 @@ body .story-skip { z-index: 24 }
     .story-ripples path { animation: sea-glint 6.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center }
     :scope[data-theme=dark] .story-beacon { animation: lighthouse 8.6s ease-in-out infinite }
     :is(.story-ambience.is-still, body:not([data-view=home],[data-view=login])) .story-light :is(path,.story-beacon) { animation-play-state:paused }
-    .story-sky-heart.is-drawing { animation: sky-heart 1.68s ease-out both }
+    .story-sky-heart, [data-story-wish] {
+        translate:0 -8px;
+        transition:opacity .54s ease-out, translate .64s ease-out;
+    }
+    .story-sky-heart.is-drawing, [data-story-wish].is-lit {
+        opacity:1; translate:0 0; transition-duration:.18s,.36s;
+    }
     .story-sky-heart.is-drawing path { stroke-dasharray:1; animation: story-ink .46s .08s var(--motion-ease) backwards }
     .story-sky-heart.is-drawing path+path { animation-duration:.21s; animation-delay:.37s }
+    .story-sky-heart.is-nested { translate:0 -10px; transition-duration:.56s }
+    .story-sky-heart path+path { transition:opacity .2s }
+    .story-sky-heart.is-nested path+path { opacity:0 }
+    .story-light.is-releasing :is(.story-sky-heart, [data-story-wish]) {
+        translate:0 -10px; opacity:0; transition-duration:.54s;
+    }
+    [data-story-wish].is-lit > g {
+        animation: sky-arrive .46s var(--motion-ease) backwards,
+                   sky-sway var(--sway) .46s ease-in-out infinite alternate;
+    }
+    .story-sky-stars.is-lit use { animation: sky-twinkle 1.9s ease-in-out infinite }
+    .story-sky-loop.is-lit path { stroke-dasharray:1; animation:story-ink .85s ease-out backwards }
+    .story-flights .is-flying svg {
+        --reach:calc(31cqw - var(--avatar) * .28);
+        --dir:-1;
+        animation: story-flight .82s ease-out both;
+    }
+    .story-flights .is-flying svg+svg { --dir:1; animation-delay:45ms }
+    .story-flights .is-flying:nth-child(even) svg { --reach:calc(31cqw - var(--avatar) * .47) }
+    [data-story-combo] { transition:opacity .2s, transform .26s var(--motion-ease) }
+    [data-story-combo]:not(.is-counting) { opacity:0; transform:translateY(-4px) }
+    .story-couple.is-close .story-avatar { translate:4px -1px }
+    .story-couple.is-close .right .story-avatar { translate:-4px -1px }
     .story-hero h1 path { stroke-dasharray: 1; animation: story-ink 780ms .12s var(--motion-ease) backwards }
     .story-heart-button svg { animation: story-beat 3.8s 1.5s ease-out infinite }
     .story-heart-button:active svg { animation:none; transform:scale(.9) }
@@ -311,7 +340,7 @@ body .story-skip { z-index: 24 }
     .motion-in-view:not(:focus-within) { animation: story-rise 260ms var(--motion-ease) var(--reveal-stagger, 0ms) backwards }
     .to-top:not([hidden]) { animation: story-rise 200ms var(--motion-ease) backwards }
     :is(.story-feature, .story-recent a, .story-admin-grid a, .sc-photo-open img, .story-avatar) {
-        transition: transform .28s var(--motion-ease), box-shadow .28s, border-color .28s;
+        transition: transform .28s var(--motion-ease), translate .4s var(--motion-ease), box-shadow .28s, border-color .28s;
     }
     :is(.story-illustration, .story-card-arrow, .story-admin-icon) { transition: transform .44s var(--story-glass-slide), color .2s }
     :is(.story-feature,.story-recent li>a,.story-admin-grid a):active { transform:scale(.986); transition-duration:80ms }
@@ -322,7 +351,8 @@ body .story-skip { z-index: 24 }
     position: absolute;
     color: var(--particle-color, var(--pink));
     font: 700 var(--particle-size, 12px)/1 Georgia, serif;
-    text-shadow: 0 2px 8px rgba(36, 20, 40, .18);
+    text-shadow: 0 1px 3px #a53c6366, 0 0 6px #fff7d0;
+    translate:-50% -50%;
     opacity: 0;
     animation: celebration-burst 1.65s cubic-bezier(.18, .72, .25, 1) var(--particle-delay, 0s) forwards;
 }
@@ -330,26 +360,27 @@ body .story-skip { z-index: 24 }
 .celebration-banner {
     position: fixed;
     left: 50%;
-    top: max(18px, env(safe-area-inset-top));
-    min-width: min(360px, calc(100vw - 40px));
-    padding: 18px 26px;
-    border: 1px solid rgba(255, 255, 255, .65);
+    top: calc(var(--nav-height) + 6px);
+    width: max-content;
+    max-width: calc(100vw - 28px);
+    padding: 12px 21px;
+    border: 1px solid var(--story-glass-edge);
     border-radius: 999px;
-    background: rgba(39, 30, 47, .88);
-    color: #fff;
+    background: color-mix(in srgb,var(--surface) 88%,transparent);
+    color: var(--accent);
     text-align: center;
     font: 400 17px/1.45 var(--serif);
     letter-spacing: .04em;
-    box-shadow: 0 24px 70px rgba(29, 18, 34, .35), inset 0 0 28px rgba(239, 145, 168, .18);
+    box-shadow: var(--story-glass-sheen),var(--shadow);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    transform: translate(-50%, calc(-100% - 28px));
+    transform: translate(-50%, -8px);
     opacity: 0;
     animation: celebration-banner 3.2s ease forwards;
 }
-
-.celebration-banner small { display: block; margin-top: 3px; color: #f4afc0; font: 700 8px/1.4 Arial, sans-serif; letter-spacing: .22em }
-
+@media (max-width:740px) {
+    .celebration-banner { top:auto; bottom:calc(18px + env(safe-area-inset-bottom)); font-size:16px }
+}
 
 @keyframes celebration-burst {
     0% { opacity: 0; transform: translate(0, 0) scale(.2) rotate(0deg) }
@@ -359,7 +390,7 @@ body .story-skip { z-index: 24 }
 }
 
 @keyframes celebration-banner {
-    0% { opacity: 0; transform: translate(-50%, calc(-100% - 28px)) }
+    0% { opacity: 0; transform: translate(-50%, -8px) }
     12%, 78% { opacity: 1; transform: translate(-50%, 0) }
     100% { opacity: 0; transform: translate(-50%, -18px) }
 }
@@ -389,11 +420,24 @@ body .story-skip { z-index: 24 }
     71% { opacity:0; transform:translateX(4px) scaleX(.8) }
 }
 @keyframes lighthouse { 0%,42%,65%,100% { opacity:0 } 52% { opacity:1 } 57% { opacity:.68 } }
-@keyframes sky-heart {
-    0% { opacity:0; transform:translateY(6px) }
-    16%,66% { opacity:1 }
-    48% { transform:translateY(0) }
-    100% { opacity:0; transform:translateY(-10px) }
+@keyframes sky-arrive {
+    from { opacity:0; translate:calc(-14px * var(--drift)) 15px }
+    to { opacity:1; translate:0 0 }
+}
+@keyframes sky-sway {
+    from { translate:0 0 }
+    to { translate:calc(3px * var(--drift)) -5px }
+}
+@keyframes sky-twinkle {
+    0%,100% { opacity:.18 }
+    48% { opacity:1 }
+}
+@keyframes story-flight {
+    0% { opacity:0; transform:translateX(calc(var(--dir) * 12px)) scale(.65) }
+    18% { opacity:1 }
+    38% { transform:translate(calc(var(--dir) * var(--reach) * .65), -6px) rotate(calc(var(--dir) * 20deg)) }
+    70% { opacity:1; transform:translate(calc(var(--dir) * var(--reach) * .9), calc(var(--avatar) * -.36)) rotate(calc(var(--dir) * -8deg)) }
+    100% { opacity:0; transform:translate(calc(var(--dir) * var(--reach)), calc(var(--avatar) * -.62)) rotate(calc(var(--dir) * 12deg)) scale(.8) }
 }
 @media (prefers-reduced-motion:reduce) {
     .site-nav, .site-nav *, .nav-glass::before, .nav-menu-toggle span::after { transition:none }

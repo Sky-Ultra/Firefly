@@ -80,6 +80,14 @@
 		menuButton.addEventListener("click", () =>
 			setMenu(menuButton.getAttribute("aria-expanded") !== "true"),
 		);
+		header.addEventListener("focusout", (event) => {
+			if (
+				header.classList.contains("is-menu-open") &&
+				event.relatedTarget &&
+				!header.contains(event.relatedTarget)
+			)
+				setMenu(false);
+		});
 		document.addEventListener("click", (event) => {
 			if (
 				header.classList.contains("is-menu-open") &&
@@ -141,14 +149,19 @@
 		window.addEventListener("scroll", scheduleScroll, { passive: true });
 		window.addEventListener("resize", scheduleScroll);
 		window.addEventListener("pageshow", scheduleScroll);
+		if ("ResizeObserver" in window)
+			new ResizeObserver(scheduleScroll).observe(document.body);
 		updateScroll();
 	}
 
 	if (toTop) {
-		toTop.addEventListener("click", () => {
+		toTop.addEventListener("click", (event) => {
+			const keyboard = event.detail === 0;
+			if (keyboard)
+				document.getElementById("story-main").focus({ preventScroll: true });
 			window.scrollTo({
 				top: 0,
-				behavior: reduced.matches ? "auto" : "smooth",
+				behavior: reduced.matches || keyboard ? "auto" : "smooth",
 			});
 		});
 	}
@@ -216,7 +229,10 @@
 	document.addEventListener("animationcancel", clearReveal);
 	observeCards(document.body);
 	new MutationObserver((entries) => {
-		for (const entry of entries) entry.addedNodes.forEach(observeCards);
+		for (const entry of entries) {
+			if (!entry.target.hasAttribute("data-story-particles"))
+				entry.addedNodes.forEach(observeCards);
+		}
 	}).observe(document.querySelector("main"), {
 		childList: true,
 		subtree: true,

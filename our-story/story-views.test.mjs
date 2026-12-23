@@ -100,12 +100,26 @@ test("switching replies or turning a page preserves unsent letters separately", 
 			.click();
 	input("input", "潮汐");
 	input("textarea", "先写到这里");
+	panel.querySelector("textarea").setSelectionRange(1, 3);
 	click("回复");
+	await Promise.resolve();
+	assert.equal(
+		panel.querySelector(".sc-reply-context blockquote").textContent,
+		note.body,
+	);
+	assert.equal(
+		panel.ownerDocument.activeElement,
+		panel.querySelector("textarea"),
+	);
 	assert.equal(panel.querySelector("input").value, "潮汐");
 	assert.equal(panel.querySelector("textarea").value, "");
 	input("textarea", "你也好");
 	click("取消回复");
+	await Promise.resolve();
+	assert.equal(panel.querySelector(".sc-reply-context"), null);
 	assert.equal(panel.querySelector("textarea").value, "先写到这里");
+	assert.equal(panel.querySelector("textarea").selectionStart, 1);
+	assert.equal(panel.querySelector("textarea").selectionEnd, 3);
 	click("下一页");
 	await Promise.resolve();
 	assert.equal(panel.querySelector("textarea").value, "先写到这里");

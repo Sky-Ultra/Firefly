@@ -80,7 +80,10 @@
 	opacity:var(--photo-shade,1); transition:opacity .18s ease-out;
 }
 .story-site .sc-lightbox.is-pulling::before { transition:none }
-.story-site .sc-lightbox.is-pulling :is(header,button,.sc-lightbox-caption) { opacity:.56 }
+.story-site .sc-lightbox :is(header,.sc-lightbox-prev,.sc-lightbox-next,.sc-lightbox-caption) { transition:opacity .18s ease-out }
+.story-site .sc-lightbox.is-pulling :is(header,.sc-lightbox-prev,.sc-lightbox-next,.sc-lightbox-caption) {
+	opacity:var(--photo-shade,1); transition:none;
+}
 .story-site .sc-lightbox-bar { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; padding: max(.6rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) .55rem max(1rem, env(safe-area-inset-left)); }
 .story-site .sc-lightbox-count { margin-right: auto; font-variant-numeric: tabular-nums; letter-spacing: .1em; }
 .story-site .sc-lightbox button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #ffffff4a; border-radius: 100%; color: #fff; background: #302d37; cursor: pointer; font: 24px/1 system-ui,sans-serif; }
@@ -216,6 +219,20 @@
 .story-site .sc-notes .sc-reply { margin-left:24px; border-left:3px solid var(--blush) }
 .story-site .sc-note>button { display:block; margin-left:auto }
 .story-site .sc-compose-note .sc-meta { margin:0 }
+.story-site .sc-reply-context {
+	display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:5px 12px;
+	min-width:0; padding-left:14px; border-left:2px solid var(--blush);
+}
+.story-site .sc-reply-context strong { font:600 18px/1.4 var(--serif); color:var(--accent) }
+.story-site .sc-reply-context blockquote {
+	grid-column:1/-1; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+	overflow:hidden; margin:0; font-size:14px; line-height:1.65; color:var(--muted);
+}
+.story-site .sc-compose-note form { scroll-margin-bottom:20px }
+@media(prefers-reduced-motion:no-preference) {
+	.story-site .sc-reply-context { animation:sc-reply-in .2s var(--motion-ease) backwards }
+	@keyframes sc-reply-in { from { opacity:.4; transform:translateX(-5px) } }
+}
 .story-site .sc-remaining { float:right; margin-left:8px; color:var(--muted); font-variant-numeric:tabular-nums }
 .story-site .sc-compose-note [aria-busy] button[type=submit] { cursor:progress }
 .story-site .sc-compose-note [aria-busy] button[type=submit]::before {
