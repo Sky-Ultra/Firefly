@@ -466,6 +466,11 @@
 .story-site[data-theme="dark"] .story-heart-button svg {
 	color: var(--accent);
 }
+.story-site[data-theme="dark"] .story-heart-button[data-story-glass-ready].is-holding svg {
+	/* Keep the heart distinct when the pressed lens catches the light. */
+	color: oklch(54% 0.19 calc(var(--story-hue) + 10));
+	filter: drop-shadow(0 1px 3px #fff4ed99);
+}
 .story-site :is(.story-feature, .story-admin-grid a) {
 	--story-glass-color: var(--surface);
 }

@@ -12,6 +12,19 @@ interface Props {
 const { admin = false } = Astro.props;
 const title = admin ? "管理 · Our Story" : "我们的小宇宙 · Our Story";
 const home = "/our-story/";
+// Each pair joins the drawing at its own height in the painting's coordinate space.
+const wishes = [
+	[2, 640, 133, -18, 0.85],
+	[2, 732, 137, 17, 0.68],
+	[3, 648, 85, -12, 0.55],
+	[3, 734, 81, 8, 0.76],
+	[5, 617, 107, -23, 1.04],
+	[5, 757, 110, 24, 1.13],
+	[7, 602, 137, -8, 0.48],
+	[7, 772, 142, 13, 0.52],
+	[9, 591, 82, -12, 0.64],
+	[9, 788, 90, 18, 0.58],
+];
 const links = [
 	{ label: "首页", section: "home", icon: "mdi:home-outline", private: false },
 	...sections.map(({ id, icon, title, private: locked }) => ({
@@ -74,6 +87,28 @@ const links = [
 						<path pathLength="1" d="M687 151C683 147 670 140 674 133C678 126 684 131 686 136C688 128 697 126 699 132C701 139 691 147 685 152" />
 						<path pathLength="1" d="M667 140l-5 1m8-13-3-5m36 3 3-5m0 15 5-1" />
 					</g>
+					{!admin && <g class="story-sky-wishes">
+						<defs>
+							<path id="story-wish" d="M0 9C-2 6-11 1-10-5C-9-11-2-9 0-4C3-11 11-10 10-3C9 2 3 7 0 9Z" />
+							<path id="story-glint" d="M0-5Q.5-.5 4 0Q.5.5 0 5Q-.5.5-4 0Q-.5-.5 0-5Z" />
+						</defs>
+						{wishes.map(([at,x,y,tilt,size], i) =>
+							<g data-story-wish={at} style={`--drift:${x < 686 ? -1 : 1};--sway:${2.1 + (i % 4) * .42}s`}>
+								<g transform={`translate(${x} ${y}) rotate(${tilt}) scale(${size})`}>
+									<use href="#story-wish" />
+									<path d="M-7-4Q-6-7-4-5" />
+								</g>
+							</g>
+						)}
+						<g data-story-wish="5" class="story-sky-stars">
+							{[[627,87],[657,146],[633,112],[685,87],[746,125],[768,88],[782,119]].map(([x,y],i) =>
+								<use href="#story-glint" x={x} y={y} style={`animation-delay:${i * -.39}s`}/>
+							)}
+						</g>
+						<g data-story-wish="20" class="story-sky-loop">
+							<path pathLength="1" d="M689 159C672 146 640 126 644 106C647 88 671 85 686 109C698 83 729 85 729 106C729 124 705 145 683 159" />
+						</g>
+					</g>}
 				</svg>
 			</div>
 		</div>

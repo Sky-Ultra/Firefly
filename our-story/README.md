@@ -24,6 +24,10 @@ Windows 工作目录为 `D:\Website\Firefly`，此文件位于 `our-story\README
 
 [桌面日景](../docs/images/our-story-seaside-day.webp) · [手机夜景](../docs/images/our-story-seaside-night.webp)（截图使用演示数据）
 
+轻点两人之间的爱心，两颗小心会沿着虚线飞向头像。连续点按或长按时，猫咪上方会逐对出现小心和星光，第 20 下画出一颗更大的心。向外滑可以中止长按。只有服务器确认当天送满 99 颗才播放心形烟花。选中「减少动态效果」时保留数字和送达提示。调试动效请用本地模拟数据，避免消耗真实的祝福次数。
+
+[连点时的日景](../docs/images/our-story-heart-trails-day.webp) · [长按时的夜景](../docs/images/our-story-heart-trails-night.webp)（截图使用演示数据）
+
 采用仓库指定的 pnpm 9.14.4。由 `Sky-Ultra/Firefly` 的 master 分支发布到现有 `firefly` Worker。运行 `pnpm check`、`pnpm type-check`、`pnpm test:i18n`、`node --test our-story/*.test.mjs` 和 `pnpm build`。本地功能联调使用 Wrangler 的 local 模式和独立测试数据，线上资料存放在 Cloudflare。
 
 空间 API 使用 `/api/story/*`，绑定 `OUR_STORY`，固定对象名 `shared-story-v1`。修改表结构时，在 `backend.mjs` 中升级 schema 版本并迁移旧数据。继承现有命名空间、对象名与迁移历史，对现有数据做增量变更。主站加密文章使用独立的 `PRIVATE_ARTICLES` 存储及计数。

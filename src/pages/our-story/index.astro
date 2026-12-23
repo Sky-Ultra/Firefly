@@ -41,6 +41,12 @@ const [year, month, day] = couple.startAt.split("T")[0].split("-").map(Number);
 							<span class="story-blessings">祝福 <strong data-story-heart-count>—</strong></span>
 						</div>
 						<StoryPerson person={couple.people[1]} right />
+						<div class="story-flights" aria-hidden="true">
+							{Array.from({length: 5}, () => <span>
+								<svg viewBox="-12 -12 24 24"><use href="#story-wish" /></svg>
+								<svg viewBox="-12 -12 24 24"><use href="#story-wish" /></svg>
+							</span>)}
+						</div>
 					</div>
 					<p role="status" data-story-heart-status>轻点爱心送上祝福，也可以长按</p>
 				</div>
