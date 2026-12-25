@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:2461902740a0bb2e51243861fec7a4feeb52436d7e5670f769003b0f0a639264
+sourceHash: sha256:edd8b4af200ce82a22a409e5f7d270b13ead2dc05f3d14eaadc1dd97abce442d
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -319,3 +319,7 @@ This article provides a brief record of updates to my personal website, beginnin
 ## December 20, 2026
 
 - I checked the total in [My - Books](/novels/) after adding [46 new books](/novels/?latest=1). Somehow there are already 106 on the shelf... Can’t quite remember a title? Try searching for “Plato justice” and see what turns up. We also added a list view and a page picker. Send the link to a friend and they’ll see the same page with your filters in place.
+
+## December 25, 2026
+
+- Published [“GPT’s Year in Review”](/posts/gpt-year-in-review/).
