@@ -1,7 +1,12 @@
 import {
+	type ArticleBand,
+	type ArticleResolution,
 	type ArticleShareVisibility,
+	articlePixels,
 	getArticleShareMetadata,
+	PHONE_ARTICLE_SHARE,
 	planArticleSlices,
+	planPhonePages,
 } from "./article-share-layout";
 import "@/styles/article-share.css";
 
@@ -15,10 +20,40 @@ export interface ArticleShareOptions extends ArticleShareVisibility {
 	cover: string | null;
 	width: number;
 	fontSize: number;
+	phone: boolean;
+	resolution: ArticleResolution;
 	color: string;
 	english: boolean;
 	signal: AbortSignal;
 	progress: (message: string) => void;
+}
+
+export interface ArticleImage {
+	blob: Blob;
+	width: number;
+	height: number;
+}
+
+function measureLines(sheet: HTMLElement): ArticleBand[] {
+	const origin = sheet.getBoundingClientRect().top;
+	const bands: ArticleBand[] = [];
+	const add = (rect: DOMRect) => {
+		if (rect.width && rect.height)
+			bands.push({ top: rect.top - origin, bottom: rect.bottom - origin });
+	};
+	const walker = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT);
+	const range = document.createRange();
+	while (walker.nextNode()) {
+		const node = walker.currentNode;
+		if (!node.textContent?.trim()) continue;
+		range.selectNodeContents(node);
+		for (const rect of range.getClientRects()) add(rect);
+	}
+	for (const block of sheet.querySelectorAll(
+		"img, svg, hr, .katex, .article-export-footer",
+	))
+		add(block.getBoundingClientRect());
+	return bands;
 }
 
 function textElement(
@@ -34,8 +69,10 @@ function textElement(
 
 export async function renderArticleShare(
 	options: ArticleShareOptions,
-): Promise<Blob[]> {
-	const { signal, english } = options;
+): Promise<ArticleImage[]> {
+	const { signal, english, phone } = options;
+	const width = phone ? PHONE_ARTICLE_SHARE.width : options.width;
+	const pixels = articlePixels(phone, width, options.resolution);
 	const metadata = getArticleShareMetadata(options);
 	const say = (zh: string, en: string) => options.progress(english ? en : zh);
 	const source = Array.from(
@@ -59,15 +96,23 @@ export async function renderArticleShare(
 	stage.inert = true;
 	const viewport = document.createElement("div");
 	viewport.className = "article-export-viewport";
-	viewport.style.width = `${options.width}px`;
+	viewport.style.width = `${width}px`;
 	stage.append(viewport);
+	const crop = document.createElement("div");
+	crop.className = "article-export-crop";
+	viewport.append(crop);
+	if (phone) {
+		viewport.classList.add("article-export-phone");
+		viewport.style.height = `${PHONE_ARTICLE_SHARE.height}px`;
+		crop.style.marginTop = `${PHONE_ARTICLE_SHARE.top}px`;
+	}
 	const sheet = document.createElement("article");
 	sheet.className = "article-export";
 	sheet.lang = english ? "en" : "zh-CN";
 	sheet.style.setProperty("--export-font-size", `${options.fontSize}px`);
 	sheet.style.setProperty("--export-color", options.color);
 	sheet.style.fontFamily = getComputedStyle(source).fontFamily;
-	viewport.append(sheet);
+	crop.append(sheet);
 	try {
 		signal.throwIfAborted();
 		say("准备正文与图片…", "Preparing article and images…");
@@ -170,22 +215,57 @@ export async function renderArticleShare(
 					? "This article is too large to export safely on this device."
 					: "文章过长，超出当前设备的安全导出范围。",
 			);
-		const origin = sheet.getBoundingClientRect().top;
-		const breaks = Array.from(
-			body.querySelectorAll(
-				"p, h1, h2, h3, h4, li, pre, table, figure, blockquote, hr",
-			),
-			(node) => Math.ceil(node.getBoundingClientRect().bottom - origin + 8),
-		);
 		const mobile = window.matchMedia("(pointer: coarse)").matches;
-		const slices = planArticleSlices(
-			options.width,
-			totalHeight,
-			mobile,
-			breaks,
+		const origin = sheet.getBoundingClientRect().top;
+		const slices = phone
+			? planPhonePages(totalHeight, measureLines(sheet))
+			: planArticleSlices(
+					width,
+					totalHeight,
+					mobile,
+					Array.from(
+						body.querySelectorAll(
+							"p, h1, h2, h3, h4, li, pre, table, figure, blockquote, hr",
+						),
+						(node) =>
+							Math.ceil(node.getBoundingClientRect().bottom - origin + 8),
+					),
+					pixels.scale,
+				);
+		const { domToBlob, domToForeignObjectSvg } = await import(
+			"modern-screenshot"
 		);
-		const { domToBlob } = await import("modern-screenshot");
-		const results: Blob[] = [];
+		const renderOptions = {
+			width,
+			scale: pixels.scale,
+			maximumCanvasSize: mobile ? 4096 : 16000,
+			type: "image/png",
+			backgroundColor: "#ffffff",
+			timeout: 30000,
+			style: { position: "relative", left: "0", top: "0", margin: "0" },
+			fetchFn: fetchAsset,
+		};
+		// A long post can fill dozens of phone screens. Embed its fonts and
+		// images once, then rasterize only the visible window for each PNG.
+		let snapshot: HTMLElement | SVGElement = viewport;
+		if (phone) {
+			if (slices.length > 1)
+				viewport.append(textElement("div", "", "article-export-number"));
+			snapshot = await domToForeignObjectSvg(viewport, {
+				...renderOptions,
+				height: PHONE_ARTICLE_SHARE.height,
+			});
+		}
+		const frame = snapshot.querySelector<HTMLElement>(".article-export-crop");
+		const article = snapshot.querySelector<HTMLElement>(".article-export");
+		if (!frame || !article)
+			throw new Error(
+				english ? "Couldn’t prepare the article." : "正文排版失败，请重试。",
+			);
+		const number = snapshot.querySelector<HTMLElement>(
+			".article-export-number",
+		);
+		const results: ArticleImage[] = [];
 		for (let index = 0; index < slices.length; index++) {
 			signal.throwIfAborted();
 			say(
@@ -193,19 +273,11 @@ export async function renderArticleShare(
 				`Rendering image ${index + 1}/${slices.length}…`,
 			);
 			const slice = slices[index];
-			viewport.style.height = `${slice.height}px`;
-			sheet.style.transform = `translateY(-${slice.top}px)`;
-			const blob = await domToBlob(viewport, {
-				width: options.width,
-				height: slice.height,
-				scale: 2,
-				maximumCanvasSize: mobile ? 4096 : 16000,
-				type: "image/png",
-				backgroundColor: "#ffffff",
-				timeout: 30000,
-				style: { position: "relative", left: "0", top: "0", margin: "0" },
-				fetchFn: fetchAsset,
-			});
+			const height = phone ? PHONE_ARTICLE_SHARE.height : slice.height;
+			if (number) number.textContent = `${index + 1} / ${slices.length}`;
+			frame.style.height = `${slice.height}px`;
+			article.style.transform = `translateY(-${slice.top}px)`;
+			const blob = await domToBlob(snapshot, { ...renderOptions, height });
 			signal.throwIfAborted();
 			if (!blob.size)
 				throw new Error(
@@ -213,7 +285,11 @@ export async function renderArticleShare(
 						? "The image is empty. Please retry."
 						: "图片生成失败，请重试。",
 				);
-			results.push(blob);
+			results.push({
+				blob,
+				width: pixels.width,
+				height: height * pixels.scale,
+			});
 			// Yield between sections so controls, cancellation and progress can update.
 			await new Promise<void>((resolve) =>
 				requestAnimationFrame(() => resolve()),

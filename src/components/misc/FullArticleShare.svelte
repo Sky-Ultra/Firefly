@@ -2,9 +2,19 @@
 import { onMount } from "svelte";
 import JellyHover from "@/components/common/JellyHover.svelte";
 import {
+	articleArchive,
+	articleFileBase,
+	articleImageName,
+} from "@/utils/article-share-download";
+import {
 	ARTICLE_FONT_SIZES,
+	ARTICLE_RESOLUTIONS,
 	ARTICLE_WIDTHS,
+	type ArticleResolution,
+	articlePixels,
 	DEFAULT_ARTICLE_SHARE,
+	PHONE_ARTICLE_SHARE,
+	PHONE_FONT_SIZES,
 } from "@/utils/article-share-layout";
 import { renderArticleShare } from "@/utils/article-share-renderer";
 import { getNextPosterCover } from "@/utils/poster-cover-utils";
@@ -21,28 +31,44 @@ export let themeColor: string;
 export let english = false;
 export let onBack: () => void;
 
+let phone = false;
 let width: number = DEFAULT_ARTICLE_SHARE.width;
-let fontSize: number = DEFAULT_ARTICLE_SHARE.fontSize;
+let longFont: number = DEFAULT_ARTICLE_SHARE.fontSize;
+let phoneFont: number = PHONE_ARTICLE_SHARE.fontSize;
+let resolution: ArticleResolution = "high";
 let showLink = true;
 let showAuthorDate = true;
-let images: { url: string; bytes: number }[] = [];
+let images: { url: string; bytes: number; width: number; height: number }[] =
+	[];
+let archiveUrl = "";
 let generating = false;
 let dirty = false;
 let progress = "";
 let error = "";
 let controller: AbortController | undefined;
 let currentCover = cover;
-let saved = { width, fontSize };
+let preview: HTMLDivElement;
 const t = (zh: string, en: string) => (english ? en : zh);
-const releaseImages = () =>
-	images.forEach((image) => {
-		URL.revokeObjectURL(image.url);
-	});
+const quality = {
+	low: t("低档", "Low"),
+	high: t("高档", "High"),
+	ultra: t("极限", "Ultra"),
+};
+$: base = articleFileBase(title, phone);
+$: pixels = articlePixels(phone, width, resolution);
+
+function releaseImages() {
+	for (const image of images) URL.revokeObjectURL(image.url);
+	if (archiveUrl) URL.revokeObjectURL(archiveUrl);
+	images = [];
+	archiveUrl = "";
+}
 
 onMount(() => {
 	void generate();
 	return () => {
 		controller?.abort();
+		controller = undefined;
 		releaseImages();
 	};
 });
@@ -53,32 +79,40 @@ function changed() {
 	generating = false;
 	dirty = true;
 	error = "";
+	releaseImages();
 }
 
 async function generate(randomize = false) {
 	controller?.abort();
+	releaseImages();
 	const job = new AbortController();
 	controller = job;
 	generating = true;
+	progress = "";
 	error = "";
 	const selected = randomize
 		? getNextPosterCover(covers, currentCover, currentCover)
 		: currentCover;
-	const settings = { width, fontSize, showLink, showAuthorDate };
-	const timeout = window.setTimeout(
-		() =>
+	// A long series of ultra-resolution pages can legitimately take minutes.
+	// Time out a stalled step, not a job still making progress.
+	let timeout: number | undefined;
+	const report = (message: string) => {
+		if (controller !== job) return;
+		progress = message;
+		clearTimeout(timeout);
+		timeout = window.setTimeout(() => {
 			job.abort(
 				new Error(
 					t(
-						"生成超时，请重试或选择较宽版式。",
-						"Generation timed out. Retry or choose a wider layout.",
+						"生成超时，请重试或降低导出分辨率。",
+						"Generation timed out. Retry or lower the resolution.",
 					),
 				),
-			),
-		120000,
-	);
+			);
+		}, 120000);
+	};
 	try {
-		const blobs = await renderArticleShare({
+		const pages = await renderArticleShare({
 			title,
 			description,
 			author,
@@ -86,22 +120,40 @@ async function generate(randomize = false) {
 			url,
 			siteTitle,
 			cover: selected,
-			...settings,
+			width,
+			fontSize: phone ? phoneFont : longFont,
+			phone,
+			resolution,
+			showLink,
+			showAuthorDate,
 			color: themeColor,
 			english,
 			signal: job.signal,
-			progress: (message) => {
-				if (controller === job) progress = message;
-			},
+			progress: report,
 		});
-		if (controller !== job) return;
-		releaseImages();
-		images = blobs.map((blob) => ({
+		job.signal.throwIfAborted();
+		if (pages.length > 1) {
+			report(t("正在打包全部 PNG…", "Packing all PNGs…"));
+			try {
+				const zip = await articleArchive(base, pages, job.signal);
+				job.signal.throwIfAborted();
+				archiveUrl = URL.createObjectURL(zip);
+			} catch {
+				job.signal.throwIfAborted();
+				error = t(
+					"打包失败，仍可逐张保存，或重新生成。",
+					"Couldn’t create the ZIP. Save individual images or try again.",
+				);
+			}
+		}
+		images = pages.map(({ blob, width, height }) => ({
 			url: URL.createObjectURL(blob),
 			bytes: blob.size,
+			width,
+			height,
 		}));
+		preview.scrollTop = 0;
 		currentCover = selected;
-		saved = settings;
 		dirty = false;
 	} catch (reason) {
 		if (controller === job) {
@@ -118,17 +170,13 @@ async function generate(randomize = false) {
 	}
 }
 
-function download(index: number) {
-	if (generating || dirty || !images[index]) return;
-	const link = document.createElement("a");
-	link.href = images[index].url;
-	link.download = `${title.replace(/[<>:"/\\|?*\s]+/g, "-")}-full${images.length > 1 ? `-${index + 1}` : ""}.png`;
-	link.click();
-}
-
 function reset() {
-	width = DEFAULT_ARTICLE_SHARE.width;
-	fontSize = DEFAULT_ARTICLE_SHARE.fontSize;
+	if (phone) phoneFont = PHONE_ARTICLE_SHARE.fontSize;
+	else {
+		width = DEFAULT_ARTICLE_SHARE.width;
+		longFont = DEFAULT_ARTICLE_SHARE.fontSize;
+	}
+	resolution = "high";
 	showLink = true;
 	showAuthorDate = true;
 	void generate();
@@ -137,80 +185,189 @@ function reset() {
 
 <div class="full-share" style={`--share-color: ${themeColor}`}>
 	<div class="full-share-heading">
-		<div><h2>{t("全文长图", "Full article image")}</h2><p>{t("保留正文与高光 · 无二维码 · 高清 PNG", "Full text and highlights · No QR code · HD PNG")}</p></div>
+		<h2>{t("全文长图", "Full article image")}</h2>
 		<JellyHover profile="control"><button data-jelly-surface class="share-secondary" on:click={onBack}>{t("返回常规海报", "Back to poster")}</button></JellyHover>
 	</div>
-	<fieldset class="full-share-elements">
-		<legend>{t("显示元素", "Visible elements")}</legend>
-		<label><input type="checkbox" bind:checked={showLink} on:change={changed} />{t("显示底部网页链接", "Show website link at the bottom")}</label>
-		<label><input type="checkbox" bind:checked={showAuthorDate} on:change={changed} />{t("显示作者与时间", "Show author and date")}</label>
+
+	<fieldset class="full-share-format">
+		<legend class="sr-only">{t("图片比例", "Image format")}</legend>
+		<label class:chosen={!phone}>
+			<input type="radio" name="article-format" value={false} bind:group={phone} on:change={changed} />
+			{t("自由长图", "Long image")}
+		</label>
+		<label class:chosen={phone}>
+			<input type="radio" name="article-format" value={true} bind:group={phone} on:change={changed} />
+			{t("手机竖屏", "Phone")} <span>9∶19.5</span>
+		</label>
 	</fieldset>
-	<div class="full-share-settings">
-		<label>{t("排版宽度", "Layout width")}<select bind:value={width} on:change={changed}>
-			{#each ARTICLE_WIDTHS as value}<option value={value}>{value === 480 ? t("窄版", "Narrow") : value === 600 ? t("推荐版", "Recommended") : t("宽版", "Wide")} · {value}px</option>{/each}
-		</select></label>
-		<label>{t("正文字号", "Text size")}<select bind:value={fontSize} on:change={changed}>
-			{#each ARTICLE_FONT_SIZES as value}<option value={value}>{value}px{value === 18 ? t("（推荐）", " (recommended)") : ""}</option>{/each}
-		</select></label>
-		<JellyHover profile="control"><button data-jelly-surface class="share-secondary" on:click={reset} disabled={generating}>{t("恢复推荐", "Reset")}</button></JellyHover>
+	<div class="full-share-settings" class:phone>
+		{#if !phone}
+			<label>{t("排版宽度", "Layout width")}
+				<select bind:value={width} on:change={changed}>
+					{#each ARTICLE_WIDTHS as value}
+						<option value={value}>{value === 480 ? t("窄版", "Narrow") : value === 600 ? t("推荐", "Default") : t("宽版", "Wide")} · {value}px</option>
+					{/each}
+				</select>
+			</label>
+		{/if}
+		<label>{t("正文字号", "Text size")}
+			{#if phone}
+				<select bind:value={phoneFont} on:change={changed}>
+					{#each PHONE_FONT_SIZES as value}
+						<option value={value}>{value}px{value === PHONE_ARTICLE_SHARE.fontSize ? t("（手机推荐）", " (default)") : ""}</option>
+					{/each}
+				</select>
+			{:else}
+				<select bind:value={longFont} on:change={changed}>
+					{#each ARTICLE_FONT_SIZES as value}
+						<option value={value}>{value}px{value === DEFAULT_ARTICLE_SHARE.fontSize ? t("（推荐）", " (default)") : ""}</option>
+					{/each}
+				</select>
+			{/if}
+		</label>
+		<label class="resolution">{t("导出分辨率", "Resolution")}
+			<select bind:value={resolution} on:change={changed}>
+				{#each ARTICLE_RESOLUTIONS as value}
+					{@const size = articlePixels(phone, width, value)}
+					<option value={value}>{quality[value]} · {size.scale}×{phone ? "" : t(`（宽 ${size.width}px）`, ` (${size.width}px wide)`)}</option>
+				{/each}
+			</select>
+		</label>
 	</div>
-	<p class="full-share-hint">{t("高度随全文自动延伸。默认 600px / 18px，按 2 倍清晰度导出；版式设置不会修改原文。", "Height follows the full article. Default: 600px / 18px, exported at 2× resolution. These settings do not change the original article.")}</p>
-	<div class="full-share-preview" aria-busy={generating}>
-		{#if images.length}
-			{#each images as image, index}
-				<figure>
-					<img src={image.url} alt={t(`文章长图预览 ${index + 1}`, `Article image preview ${index + 1}`)} />
-					{#if images.length > 1}<JellyHover profile="control"><button data-jelly-surface class="share-secondary" on:click={() => download(index)} disabled={generating || dirty}>{t(`保存第 ${index + 1} 张`, `Save image ${index + 1}`)}</button></JellyHover>{/if}
-					<figcaption>{images.length > 1 ? `${index + 1} / ${images.length} · ` : ""}{saved.width * 2}px · {(image.bytes / 1024 / 1024).toFixed(1)} MB</figcaption>
-				</figure>
-			{/each}
-		{:else if !generating && !error}<p>{t("准备生成文章长图", "Ready to render your article")}</p>{/if}
+	<p class="full-share-hint">
+		{#if phone}{t(`每张 ${pixels.width} × ${pixels.height} px，按正文自动分页。`, `${pixels.width} × ${pixels.height} px per page. Text flows across pages.`)}
+		{:else}{t(`宽 ${pixels.width}px，高度随正文延伸。超长时自动分图。`, `${pixels.width}px wide. Longer posts split into multiple images.`)}{/if}
+		{#if resolution === "ultra"}{t("极限档文件更大，生成较慢。", "Ultra takes longer and creates larger files.")}{/if}
+	</p>
+	<fieldset class="full-share-elements">
+		<legend class="sr-only">{t("显示元素", "Visible elements")}</legend>
+		<label><input type="checkbox" bind:checked={showLink} on:change={changed} />{t("显示底部网页链接", "Website link")}</label>
+		<label><input type="checkbox" bind:checked={showAuthorDate} on:change={changed} />{t("显示作者与时间", "Author and date")}</label>
+		<button class="share-reset" on:click={reset} disabled={generating}>{t("恢复推荐", "Reset")}</button>
+	</fieldset>
+
+	<div class="full-share-preview" class:phone bind:this={preview} aria-busy={generating}>
+		{#each images as image, index}
+			<figure>
+				<img src={image.url} width={image.width} height={image.height} loading={index === 0 ? "eager" : "lazy"} alt={t(`文章长图预览 ${index + 1}`, `Article image preview ${index + 1}`)} />
+				<figcaption>
+					<span>{images.length > 1 ? `${index + 1} / ${images.length} · ` : ""}{image.width} × {image.height} · {(image.bytes / 1024 / 1024).toFixed(1)} MB</span>
+					{#if images.length > 1}
+						<a class="share-secondary" href={image.url} download={articleImageName(base, index, images.length)}>{t(`保存第 ${index + 1} 张`, `Save image ${index + 1}`)}</a>
+					{/if}
+				</figcaption>
+			</figure>
+		{/each}
+		{#if !images.length}
+			<div class="full-share-empty" aria-hidden="true">
+				{#if generating}<span class="share-spinner"></span>{progress || t("正在准备…", "Preparing…")}
+				{:else}{t("应用设置后将在这里显示预览", "Apply your settings to preview the images")}{/if}
+			</div>
+		{/if}
 	</div>
-	<div class="full-share-status" role="status" aria-live="polite">
-		{#if generating}<span class="share-spinner" aria-hidden="true"></span>{progress || t("正在准备…", "Preparing…")}
-		{:else if error}<span role="alert">{error}</span>
-		{:else if dirty}{t("设置已更改，点击“应用并生成”更新预览后保存。", "Settings changed. Apply them before saving.")}
-		{:else if images.length > 1}{t(`全文较长，为保证清晰度与设备兼容性，已完整分为 ${images.length} 张，请逐张保存。`, `The complete article is split into ${images.length} images to preserve quality and device compatibility. Save each image above.`)}
-		{:else if images.length}{t("已生成完整长图，可以保存或随机换一张封面。", "Your full article image is ready. Save it or try another cover.")}{/if}
-	</div>
-	<div class="full-share-actions">
-		<JellyHover profile="control"><button data-jelly-surface class="share-secondary" disabled={generating} on:click={() => generate(true)}>{t("随机换图并生成", "New random cover")}</button></JellyHover>
-		{#if generating}<JellyHover profile="control"><button data-jelly-surface class="share-secondary" on:click={changed}>{t("取消生成", "Cancel")}</button></JellyHover>
-		{:else if dirty || error || !images.length}<JellyHover profile="control"><button data-jelly-surface class="share-primary" on:click={() => generate()}>{t("应用并生成", "Apply and generate")}</button></JellyHover>
-		{:else}<JellyHover profile="control"><button data-jelly-surface class="share-primary" on:click={() => download(0)}>{images.length > 1 ? t("保存第 1 张", "Save image 1") : t("保存全文长图", "Save full image")}</button></JellyHover>{/if}
+	<div class="full-share-footer">
+		<div class="full-share-status" role="status" aria-live="polite">
+			{#if generating}<span class="sr-only">{progress}</span>
+			{:else if error}<span role="alert">{error}</span>
+			{:else if dirty}{t("设置仅用于导出，不会修改原文。", "Export settings won’t change the original article.")}
+			{:else if images.length > 1}{t(`共 ${images.length} 张 PNG，按页码打包。也可逐张保存。`, `${images.length} numbered PNGs. Save one or download the ZIP.`)}
+			{:else if images.length}{t("已生成完整 PNG 长图。", "Your full PNG is ready.")}{/if}
+		</div>
+		<div class="full-share-actions">
+			<JellyHover profile="control"><button data-jelly-surface class="share-secondary" disabled={generating} on:click={() => generate(true)}>{t("随机换图并生成", "New random cover")}</button></JellyHover>
+			{#if generating}
+				<JellyHover profile="control"><button data-jelly-surface class="share-secondary" on:click={changed}>{t("取消生成", "Cancel")}</button></JellyHover>
+			{:else if dirty || error || !images.length}
+				<JellyHover profile="control"><button data-jelly-surface class="share-primary" on:click={() => generate()}>{t("应用并生成", "Apply and generate")}</button></JellyHover>
+			{:else if archiveUrl}
+				<JellyHover profile="control"><a data-jelly-surface class="share-primary" href={archiveUrl} download={`${base}.zip`}>{t("下载全部", "Download all")} · ZIP</a></JellyHover>
+			{:else}
+				<JellyHover profile="control"><a data-jelly-surface class="share-primary" href={images[0].url} download={articleImageName(base, 0, 1)}>{t("保存全文长图", "Save full image")}</a></JellyHover>
+			{/if}
+		</div>
 	</div>
 </div>
 
 <style>
-.full-share { padding: 20px; color: #344054; background: #fff; }
-.full-share-heading { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.full-share {
+	--tint: color-mix(in srgb, var(--share-color) 9%, white);
+	--accent: color-mix(in srgb, var(--share-color) 66%, #182230);
+	display: flex;
+	flex-direction: column;
+	flex: none;
+	max-height: calc(90dvh - 46px);
+	padding: 8px 20px 16px;
+	color: #344054;
+	color-scheme: light;
+	background: #fff;
+}
+.full-share-heading, figcaption, .full-share-elements {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
 h2 { margin: 0; font-size: 20px; font-weight: 700; color: #182230; }
-.full-share-heading p, .full-share-hint { color: #667085; font-size: 12px; line-height: 1.8; margin: 6px 0 0; }
-.full-share-settings { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 18px 0 6px; }
-label { display: grid; gap: 6px; flex: 1; min-width: 120px; font-size: 12px; font-weight: 600; }
-.full-share-elements { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 0; padding: 10px 12px 12px; border: 1px solid #e4e7ec; border-radius: 10px; }
-.full-share-elements legend { padding: 0 4px; color: #667085; font-size: 12px; }
-.full-share-elements label { display: inline-flex; flex: none; align-items: center; gap: 8px; min-width: 0; min-height: 28px; cursor: pointer; }
-.full-share-elements input { width: 16px; height: 16px; flex: none; accent-color: var(--share-color); cursor: pointer; }
-.full-share-elements input:focus-visible { outline: 2px solid var(--share-color); outline-offset: 3px; }
-select { width: 100%; background: #f8fafc; border: 1px solid #e4e7ec; border-radius: 9px; padding: 10px 8px; color: #344054; font-size: 13px; }
-button { border-radius: 10px; font-size: 13px; padding: 11px 14px; line-height: 1.5; font-weight: 600; cursor: pointer; }
+.full-share-heading button { padding: 7px 10px; }
+.full-share-format { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; background: #f1f3f6; border-radius: 12px; gap: 4px; margin-top: 12px; }
+label { font-size: 12px; line-height: 1.4; cursor: pointer; }
+.full-share-format label { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 2px; font-size: 13px; font-weight: 600; border: 1px solid transparent; border-radius: 9px; }
+.full-share-format .chosen { background: white; color: var(--accent); border-color: color-mix(in srgb, var(--share-color) 35%, white); box-shadow: 0 1px 4px #1018280c; }
+.full-share-format span { font-size: 11px; font-weight: 500; }
+input { flex: none; width: 16px; height: 16px; accent-color: var(--share-color); cursor: pointer; }
+.full-share-settings { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 10px; padding: 12px 0 6px; }
+.full-share-settings.phone { grid-template-columns: 1.2fr 1fr; }
+.full-share-settings label { display: grid; min-width: 0; gap: 5px; font-weight: 600; }
+select { width: 100%; min-width: 0; background: #f8fafc; border: 1px solid #e4e7ec; border-radius: 9px; padding: 9px 7px; color: #344054; font-size: 13px; cursor: pointer; }
+.full-share-elements { flex-wrap: wrap; justify-content: flex-start; gap: 0 16px; padding: 6px 0 10px; }
+.full-share-elements label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.full-share-hint, .full-share-status, .full-share-empty { margin: 0; font-size: 12px; line-height: 1.55; color: #5b6676; }
+button, a { display: inline-flex; justify-content: center; align-items: center; text-align: center; border-radius: 10px; font-size: 13px; padding: 10px 12px; line-height: 1.5; font-weight: 600; cursor: pointer; text-decoration: none; }
 button:disabled { opacity: .5; cursor: not-allowed; }
-button:focus-visible, select:focus-visible { outline: 2px solid var(--share-color); outline-offset: 3px; }
-.share-secondary { background: color-mix(in srgb, var(--share-color) 9%, white); color: color-mix(in srgb, var(--share-color) 75%, #28303d); border: 1px solid color-mix(in srgb, var(--share-color) 20%, white); }
-.share-primary { background: var(--share-color); color: #fff; border: 1px solid transparent; }
-.full-share-preview { background: #f1f3f6; border: 1px solid #e4e7ec; border-radius: 12px; margin: 16px 0 0; padding: 14px; max-height: min(46vh, 580px); overflow: auto; overscroll-behavior: contain; min-height: 100px; }
-figure { margin: 0 auto 18px; max-width: 600px; text-align: center; }
+:where(input, button, a, select):focus-visible { outline: 2px solid var(--share-color); outline-offset: 3px; }
+.share-reset { margin-left: auto; padding: 6px 0; font-size: 12px; color: var(--accent); }
+.share-secondary { background: var(--tint); color: var(--accent); border: 1px solid color-mix(in srgb, var(--share-color) 20%, white); }
+.share-primary { background: var(--accent); color: #fff; border: 1px solid transparent; }
+.full-share-preview { background: #f1f3f6; border: 1px solid #e4e7ec; border-radius: 12px; padding: 14px; height: min(46dvh, 540px); overflow: auto; overscroll-behavior: contain; min-height: 108px; }
+.full-share-empty { height: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; text-align: center; }
+figure { margin: 0 auto 16px; max-width: 600px; }
+.phone figure { max-width: 360px; }
 figure:last-child { margin-bottom: 0; }
 figure img { display: block; width: 100%; height: auto; box-shadow: 0 3px 12px #10182812; }
-figcaption { font-size: 11px; color: #667085; padding: 8px 0; }
-.full-share-status { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 0; font-size: 12px; line-height: 1.8; color: #667085; }
+figcaption { flex-wrap: wrap; color: #5b6676; font-size: 11px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+figcaption a { padding: 7px 9px; font-size: 12px; background: #fff; }
+.full-share-footer { position: sticky; bottom: 0; background: white; }
+.full-share-status { padding: 8px 0; min-height: 35px; }
 .full-share-status [role="alert"] { color: #b42318; }
-.full-share-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.full-share-actions :global(jelly-hover) { flex: 1; }
-.full-share-actions button { width: 100%; }
-.share-spinner { width: 16px; height: 16px; flex: none; border: 2px solid #eaecf0; border-top-color: var(--share-color); border-radius: 50%; animation: share-spin .8s linear infinite; }
+.full-share-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.full-share-actions :is(button, a) { width: 100%; height: 100%; min-height: 44px; }
+.share-spinner { width: 16px; height: 16px; flex: none; border: 2px solid #d0d5dd; border-top-color: var(--share-color); border-radius: 50%; animation: share-spin .8s linear infinite; }
 @keyframes share-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .share-spinner { animation: none; } }
-@media (max-width: 479px) { .full-share { padding: 14px; } .full-share-heading { align-items: start; } .full-share-heading button { padding: 9px; font-size: 11px; } .full-share-preview { padding: 8px; } }
+@media (max-width: 540px) {
+	.full-share { padding: 4px 12px 12px; }
+	h2 { font-size: 17px; }
+	.full-share-format { margin-top: 8px; }
+	.full-share-format label { gap: 4px; font-size: 12px; }
+	.full-share-heading button { font-size: 12px; }
+	.full-share-preview { padding: 8px; }
+	.full-share-settings { gap: 8px; grid-template-columns: 1fr 1fr; }
+	.full-share-settings:not(.phone) .resolution { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+	.resolution select { flex: 1; }
+	.full-share-elements { gap: 0 10px; }
+	.full-share-actions :is(button, a) { padding: 9px 4px; font-size: 12px; }
+}
+@media (max-height: 650px) {
+	.full-share { padding-block: 2px 8px; }
+	.full-share-format { margin-top: 4px; }
+	.full-share-settings { padding: 6px 0 4px; }
+	.full-share-elements { padding: 0; }
+	.full-share-preview { min-height: 92px; }
+	.full-share-status { padding: 5px 0; min-height: 28px; }
+}
+@media (max-height: 530px) {
+	.full-share { max-height: none; }
+	.full-share-preview { height: 180px; }
+	.full-share-footer { padding-bottom: 8px; }
+}
 </style>

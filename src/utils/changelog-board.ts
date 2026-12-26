@@ -39,6 +39,12 @@ export interface BoardEntry {
 // different parts of the site, e.g. the heart on both the timer and Our Story.
 const topics: Topic[] = [
 	{
+		matches: /长图/,
+		zh: "长图分享",
+		en: "Article images",
+		motif: "paper-plane",
+	},
+	{
 		matches: /恋爱纪实|留言信箱/,
 		zh: "恋爱纪实",
 		en: "Our Story",
@@ -129,7 +135,7 @@ const topics: Topic[] = [
 		motif: "orbit",
 	},
 	{
-		matches: /文章|分享/,
+		matches: /^(?!.*长图).*(?:文章|分享)/,
 		zh: "文章",
 		en: "Posts",
 		motif: "quote",
@@ -344,10 +350,12 @@ function describe(
 	// Matching the text as well as the release window keeps later posts about
 	// the same features from accidentally inheriting a historical headline.
 	const heading =
-		date === "2026-12-20" && text.includes("我的-小说")
-			? ["我的-小说", "书架上有 106 本书了", "106 books on the shelf"]
-			: date <= "2026-12-13" &&
-				headings.find(([phrase]) => text.includes(phrase));
+		date === "2026-12-26" && text.includes("手机竖屏")
+			? ["手机竖屏", "文章长图，一屏一张", "One screen at a time"]
+			: date === "2026-12-20" && text.includes("我的-小说")
+				? ["我的-小说", "书架上有 106 本书了", "106 books on the shelf"]
+				: date <= "2026-12-13" &&
+					headings.find(([phrase]) => text.includes(phrase));
 	const title = post
 		? {
 				zh: plain(post[2]),

@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:edd8b4af200ce82a22a409e5f7d270b13ead2dc05f3d14eaadc1dd97abce442d
+sourceHash: sha256:8a3835fb0c328234294d038673370ecea5f36f41e1b7c24ead3260e7e72bbb91
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -323,3 +323,7 @@ This article provides a brief record of updates to my personal website, beginnin
 ## December 25, 2026
 
 - Published [“GPT’s Year in Review”](/posts/gpt-year-in-review/).
+
+## December 26, 2026
+
+- A whole post in one long image looks great until you open it on your phone and try to read the tiny print... We’ve added a Phone layout to “Full article image” that fits one page on each 9:19.5 screen. Try it from the Share button at the end of [“GPT’s Year in Review”](/posts/gpt-year-in-review/). We recommend 17px on phones, but you can always go larger. Both layouts now offer Low, High and Ultra resolution. And if you end up with a dozen pages? Tap “Download all” to get a single ZIP of numbered PNGs.

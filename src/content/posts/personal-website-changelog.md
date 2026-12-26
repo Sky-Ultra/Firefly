@@ -2,7 +2,7 @@
 title: 个人网站更新日志
 titleEn: Personal Website Changelog
 published: 2026-09-12T18:00:00+10:00
-updated: 2026-12-25
+updated: 2026-12-26
 description: 记录个人网站的功能更新与优化
 descriptionEn: A record of feature updates and improvements to my personal website.
 image: random
@@ -334,3 +334,7 @@ draft: false
 ## 2026.12.25
 
 - 发布[《GPT年度回顾》](/posts/gpt-year-in-review/)。
+
+## 2026.12.26
+
+- 之前把一篇文章生成长图，放到手机上一看，字似乎有点小...我们给「全文长图」加了「手机竖屏」，按 9∶19.5 一屏一张。可以在[《GPT年度回顾》](/posts/gpt-year-in-review/)末尾点一下「分享」试试。手机字号推荐 17px，嫌小还可以再调大。两种版式都能选低档、高档和极限三档分辨率。对了，分成十几张怎么办？点一下「下载全部」，就能把按页码排好的 PNG 一次打包带走了。
