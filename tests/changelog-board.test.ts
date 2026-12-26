@@ -79,6 +79,21 @@ test("every public bullet appears in its original order within each day in both 
 	assert.match(day.original.en, /#december-12-2026$/);
 });
 
+test("phone pages connect to the original full article image feature", () => {
+	const phone = nodes.find((entry) => entry.id === "2026-12-26-1");
+	const original = nodes.find((entry) => entry.id === "2026-10-20-1");
+	assert.ok(phone && original);
+	assert.equal(phone.kind, "feature");
+	assert.equal(phone.title.zh, "文章长图，一屏一张");
+	assert.equal(phone.title.en, "One screen at a time");
+	assert.match(phone.original.zh, /#20261226$/);
+	assert.match(phone.original.en, /#december-26-2026$/);
+	assert.deepEqual(sharedTopics(phone, original), ["长图分享"]);
+	for (const view of ["graph", "detail"] as const) {
+		assert.deepEqual(relatedUpdates(phone, nodes, undefined, view), [original]);
+	}
+});
+
 test("the interactive changelog links its launch to the first log and back to both originals", () => {
 	const launch = nodes.find(
 		(entry) =>

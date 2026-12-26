@@ -70,7 +70,7 @@ onMount(() => {
 		if (event.key !== "Tab") return;
 		const elements = Array.from(
 			dialog?.querySelectorAll<HTMLElement>(
-				'button:not(:disabled), select, a[href], [tabindex="0"]',
+				'button:not(:disabled), input:not(:disabled), select, a[href], [tabindex="0"]',
 			) ?? [],
 		).filter((node) => node.getClientRects().length);
 		const first = elements[0];
