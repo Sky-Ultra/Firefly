@@ -206,6 +206,86 @@ export const emoji = {
 		alt: "[超辉夜姬表情包_飞起来]",
 		altEn: "Taking flight",
 	},
+	弹奏: {
+		src: "/assets/emojis/moments/bili-255836e04d1294301c26fbfca2e98d6c3699e10d.png",
+		alt: "[鸣潮2周年同人绘画_弹奏]",
+		altEn: "Playing the piano",
+	},
+	加载中: {
+		src: "/assets/emojis/moments/bili-18f644c948622d977e087d4409d09a4ecb4d6432.png",
+		alt: "[鸣潮·共鸣与群星_加载中]",
+		altEn: "Loading",
+	},
+	耶耶: {
+		src: "/assets/emojis/moments/bili-576262ee99ae3f97b20c1e9543a3a49abd54e9ae.png",
+		alt: "[超辉夜姬表情包_耶耶]",
+		altEn: "Yay",
+	},
+	来咯: {
+		src: "/assets/emojis/moments/bili-1db7d6ac52053d57345f8b07cab23048cfe90254.png",
+		alt: "[鸣潮·共鸣与群星_来咯]",
+		altEn: "Here I come",
+	},
+	周年弹奏: {
+		src: "/assets/emojis/moments/bili-c2208a5fa845f0015c31a8c4cf6b5573774f728a.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_弹奏]",
+		altEn: "Playing the piano",
+	},
+	这你都信: {
+		src: "/assets/emojis/moments/bili-78b0eef60921ff358c08c82c43f5004229aab7c4.webp",
+		alt: "[鸣潮·致予新世界动态表情包_这你都信]",
+		altEn: "You believed that?",
+	},
+	没事哒: {
+		src: "/assets/emojis/moments/bili-24c33336039bba61196b67841fdf0de4b08fe569.webp",
+		alt: "[鸣潮·致予新世界动态表情包_没事哒~]",
+		altEn: "It’s okay",
+	},
+	吃Pocky: {
+		src: "/assets/emojis/moments/bili-abbf03312c0392205124ebb409904dd532daf12f.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_吃pocky]",
+		altEn: "Eating Pocky",
+	},
+	卖萌: {
+		src: "/assets/emojis/moments/bili-09eb311a0e1508118c20ee298c2048e7a54ea2f1.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_卖萌]",
+		altEn: "Acting cute",
+	},
+	慌汐汐: {
+		src: "/assets/emojis/moments/bili-7bf0e0e01a7dcfdae8c63f2282f3d6d2e2633f5b.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_慌汐汐]",
+		altEn: "Panicking",
+	},
+	好累: {
+		src: "/assets/emojis/moments/bili-c4d1996dd682786fe9639e2672ff30fada36f1a7.png",
+		alt: "[鸣潮·共鸣与群星_好累]",
+		altEn: "Exhausted",
+	},
+	对的: {
+		src: "/assets/emojis/moments/bili-9dd5b961cb9a24a0e5feaeabbd8d6e6835f454fb.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_对的]",
+		altEn: "Exactly",
+	},
+	疑惑: {
+		src: "/assets/emojis/moments/bili-7095c5c8ed5679986a8ee7200881e2b92b9a3a69.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_疑惑]",
+		altEn: "Puzzled",
+	},
+	思考: {
+		src: "/assets/emojis/moments/bili-d64622351fd5aee3ffff0031dbbf12163f9c6b08.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_思考]",
+		altEn: "Thinking",
+	},
+	好奇怪: {
+		src: "/assets/emojis/moments/bili-0677df2c369315a08477c7ae60fef9b4d179b984.webp",
+		alt: "[鸣潮·致予新世界动态表情包_好奇怪...]",
+		altEn: "That’s odd",
+	},
+	打call: {
+		src: "/assets/emojis/moments/bili-95f2b558212d63b1d8ff0c3d685f0b70ba368a9e.webp",
+		alt: "[鸣潮·致予新世界动态表情包_打call！]",
+		altEn: "Cheering",
+	},
 } as const;
 
 // Derive the activity-feed captions from the same text that surrounds the stickers.

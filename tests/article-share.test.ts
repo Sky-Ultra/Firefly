@@ -6,25 +6,26 @@ const file = (path: string) => new URL(`../${path}`, import.meta.url);
 const source = (path: string) =>
 	existsSync(file(path)) ? readFileSync(file(path), "utf8") : "";
 
-test("article image has readable defaults and offers three widths and four font sizes", async () => {
+test("both article layouts offer every font size from 12px to 22px without changing the defaults", async () => {
 	assert.ok(existsSync(file("src/utils/article-share-layout.ts")));
-	const { ARTICLE_WIDTHS, ARTICLE_FONT_SIZES, DEFAULT_ARTICLE_SHARE } =
-		await import("../src/utils/article-share-layout");
+	const {
+		ARTICLE_WIDTHS,
+		ARTICLE_FONT_SIZES,
+		PHONE_FONT_SIZES,
+		DEFAULT_ARTICLE_SHARE,
+		PHONE_ARTICLE_SHARE,
+	} = await import("../src/utils/article-share-layout");
 	assert.deepEqual(ARTICLE_WIDTHS, [480, 600, 760]);
-	assert.deepEqual(ARTICLE_FONT_SIZES, [16, 18, 20, 22]);
+	const sizes = Array.from({ length: 11 }, (_, i) => 12 + i);
+	assert.deepEqual(ARTICLE_FONT_SIZES, sizes);
+	assert.deepEqual(PHONE_FONT_SIZES, sizes);
 	assert.deepEqual(DEFAULT_ARTICLE_SHARE, { width: 600, fontSize: 18 });
+	assert.equal(PHONE_ARTICLE_SHARE.fontSize, 17);
 });
 
 test("phone presets keep the same 9:19.5 page at three native PNG resolutions", async () => {
-	const {
-		ARTICLE_RESOLUTIONS,
-		PHONE_ARTICLE_SHARE,
-		PHONE_FONT_SIZES,
-		articlePixels,
-		planArticleSlices,
-	} = await import("../src/utils/article-share-layout");
-	assert.equal(PHONE_ARTICLE_SHARE.fontSize, 17);
-	assert.ok(PHONE_FONT_SIZES.includes(PHONE_ARTICLE_SHARE.fontSize));
+	const { ARTICLE_RESOLUTIONS, articlePixels, planArticleSlices } =
+		await import("../src/utils/article-share-layout");
 	assert.deepEqual(
 		ARTICLE_RESOLUTIONS.map((level) => articlePixels(true, 760, level)),
 		[

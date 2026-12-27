@@ -79,10 +79,21 @@ test("every public bullet appears in its original order within each day in both 
 	assert.match(day.original.en, /#december-12-2026$/);
 });
 
-test("phone pages connect to the original full article image feature", () => {
+test("article image sizing, phone pages and the original export share one topic", () => {
+	const sizes = nodes.find((entry) => entry.id === "2026-12-28-1");
 	const phone = nodes.find((entry) => entry.id === "2026-12-26-1");
 	const original = nodes.find((entry) => entry.id === "2026-10-20-1");
-	assert.ok(phone && original);
+	assert.ok(sizes && phone && original);
+	assert.equal(sizes.kind, "polish");
+	assert.equal(sizes.title.zh, "长图字号，每次调 1px");
+	assert.equal(sizes.title.en, "Article text in 1px steps");
+	assert.match(sizes.original.zh, /#20261228$/);
+	assert.match(sizes.original.en, /#december-28-2026$/);
+	assert.deepEqual(sizes.topics, ["长图分享"]);
+	for (const html of [sizes.body.zh, sizes.body.en]) {
+		assert.match(html, /href="\/posts\/gpt-year-in-review\/"/);
+		assert.match(html, /12px.*22px/);
+	}
 	assert.equal(phone.kind, "feature");
 	assert.equal(phone.title.zh, "文章长图，一屏一张");
 	assert.equal(phone.title.en, "One screen at a time");
@@ -90,7 +101,14 @@ test("phone pages connect to the original full article image feature", () => {
 	assert.match(phone.original.en, /#december-26-2026$/);
 	assert.deepEqual(sharedTopics(phone, original), ["长图分享"]);
 	for (const view of ["graph", "detail"] as const) {
-		assert.deepEqual(relatedUpdates(phone, nodes, undefined, view), [original]);
+		assert.deepEqual(relatedUpdates(sizes, nodes, undefined, view), [
+			phone,
+			original,
+		]);
+		assert.deepEqual(relatedUpdates(phone, nodes, undefined, view), [
+			sizes,
+			original,
+		]);
 	}
 });
 
