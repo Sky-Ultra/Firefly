@@ -1,5 +1,7 @@
 export const ARTICLE_WIDTHS = [480, 600, 760] as const;
-export const ARTICLE_FONT_SIZES = [16, 18, 20, 22] as const;
+export const ARTICLE_FONT_SIZES = [
+	12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+] as const;
 export const DEFAULT_ARTICLE_SHARE = { width: 600, fontSize: 18 } as const;
 export const PHONE_ARTICLE_SHARE = {
 	width: 360,
@@ -8,7 +10,7 @@ export const PHONE_ARTICLE_SHARE = {
 	bottom: 50,
 	fontSize: 17,
 } as const;
-export const PHONE_FONT_SIZES = [15, 16, 17, 18, 20, 22] as const;
+export { ARTICLE_FONT_SIZES as PHONE_FONT_SIZES };
 export const ARTICLE_RESOLUTIONS = ["low", "high", "ultra"] as const;
 export type ArticleResolution = (typeof ARTICLE_RESOLUTIONS)[number];
 export type ArticleSlice = { top: number; height: number };

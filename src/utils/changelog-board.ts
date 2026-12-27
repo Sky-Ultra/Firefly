@@ -350,12 +350,14 @@ function describe(
 	// Matching the text as well as the release window keeps later posts about
 	// the same features from accidentally inheriting a historical headline.
 	const heading =
-		date === "2026-12-26" && text.includes("手机竖屏")
-			? ["手机竖屏", "文章长图，一屏一张", "One screen at a time"]
-			: date === "2026-12-20" && text.includes("我的-小说")
-				? ["我的-小说", "书架上有 106 本书了", "106 books on the shelf"]
-				: date <= "2026-12-13" &&
-					headings.find(([phrase]) => text.includes(phrase));
+		date === "2026-12-28" && text.includes("全文长图")
+			? ["全文长图", "长图字号，每次调 1px", "Article text in 1px steps"]
+			: date === "2026-12-26" && text.includes("手机竖屏")
+				? ["手机竖屏", "文章长图，一屏一张", "One screen at a time"]
+				: date === "2026-12-20" && text.includes("我的-小说")
+					? ["我的-小说", "书架上有 106 本书了", "106 books on the shelf"]
+					: date <= "2026-12-13" &&
+						headings.find(([phrase]) => text.includes(phrase));
 	const title = post
 		? {
 				zh: plain(post[2]),
