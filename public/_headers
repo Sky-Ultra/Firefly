@@ -131,3 +131,10 @@
   X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Cache-Control: no-cache, must-revalidate
+
+/Paperlight/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-cache, must-revalidate
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

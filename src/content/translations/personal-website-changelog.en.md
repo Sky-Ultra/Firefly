@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:131fdec9bd2dd3a6bb3f44f9b5471502265734d5730846b0e2cb0bdd235349b5
+sourceHash: sha256:a78dcb01a65437e5dcadd5e5cc7346e47fdd99a4a5b5b8a0189a0ca22e9fc73e
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -331,3 +331,7 @@ This article provides a brief record of updates to my personal website, beginnin
 ## December 28, 2026
 
 - Two days ago we said the text was too small. Today we’ve added even smaller sizes to “Full article image”... Both Phone and Long image now go from 12px to 22px in 1px steps. Want fewer pages to swipe through? Try exporting [“GPT’s Year in Review”](/posts/gpt-year-in-review/) at 14px.
+
+## December 30, 2026
+
+- A couple of days ago we suggested trying different font sizes on [“GPT’s Year in Review”](/posts/gpt-year-in-review/). Today you can try them on your own writing... Open the [Toolkit](/tools/#personal-tools) and meet [Paperlight](/Paperlight/). Drop in a Word or Markdown file and pick a cover to make a poster, one long image or a set of phone-sized pages. Highlights from Word come through in the site’s signature pink, though you can keep that fluorescent yellow if you like. Choose whether to show the word count and reading time in the header. And that web address at the end? Put yours there, or leave it off entirely.

@@ -52,6 +52,22 @@ export const personalTools: ToolItem[] = [
 		spotlight: true,
 	},
 	{
+		name: "拾页 · 文档分享图",
+		description: {
+			zh: "把 Word、Markdown 和纯文本排成分享海报、全文长图或手机竖屏图。封面和落款都由你定。",
+			en: "Turn Word, Markdown and text files into posters, long images or phone pages. Choose your own cover and byline.",
+		},
+		category: { zh: "本人项目", en: "My project" },
+		icon: "material-symbols:description-outline-rounded",
+		image: "/Paperlight/mark.svg",
+		href: import.meta.env?.DEV ? "/Paperlight/index.html" : "/Paperlight/",
+		accent: "#cb3b70",
+		tags: [
+			{ zh: "文档转图", en: "Document to image" },
+			{ zh: "本地处理", en: "On-device" },
+		],
+	},
+	{
 		name: "知校 · 中国高校图鉴",
 		description: {
 			zh: "按校名、城市或学科查找高校，看看历年排名，最多可同时对比四所院校。",

@@ -10,6 +10,10 @@
 @import './tags.css';
 @import './categories.css';
 
+/* 拾页单独编译并加载自己的控件样式。 */
+@source not "../../tools/paperlight";
+@source not "../../public/Paperlight";
+
 @plugin '@tailwindcss/typography';
 
 /* 暗色模式选择器配置 */

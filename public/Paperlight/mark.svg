@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+	<title>拾页</title>
+	<defs>
+		<linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="48" y2="64">
+			<stop stop-color="#FFACB7"/><stop offset=".58" stop-color="#EB5785"/><stop offset="1" stop-color="#B62E68"/>
+		</linearGradient>
+		<linearGradient id="page" x2=".3" y2="1">
+			<stop stop-color="#fff"/><stop offset="1" stop-color="#FFE6F0"/>
+		</linearGradient>
+	</defs>
+	<rect x="1" y="1" width="62" height="62" rx="18" fill="url(#sky)" stroke="#fff" stroke-opacity=".7"/>
+	<path d="M10 23Q9 20 13 19L33 13Q36 12 37 16L46 44L22 52Q18 53 17 50Z" fill="#FFF" opacity=".48"/>
+	<path d="M22 14Q22.5 10 27 11L51 16Q55 17 54 21L48 49Q47 53 43 52L19 47Q15 46 16 42Z" fill="url(#page)"/>
+	<path d="M25 35C29 32 32 35 36 31L42 26Q44 24 46 26L44 42Q43 44 41 44L24 40Z" fill="#ED628A"/>
+	<circle cx="31" cy="24" r="3.5" fill="#FF9D57"/>
+</svg>

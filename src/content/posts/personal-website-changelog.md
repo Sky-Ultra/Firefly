@@ -2,7 +2,7 @@
 title: 个人网站更新日志
 titleEn: Personal Website Changelog
 published: 2026-09-12T18:00:00+10:00
-updated: 2026-12-28
+updated: 2026-12-30
 description: 记录个人网站的功能更新与优化
 descriptionEn: A record of feature updates and improvements to my personal website.
 image: random
@@ -342,3 +342,7 @@ draft: false
 ## 2026.12.28
 
 - 前两天还在说字小，今天我们又给「全文长图」加了几个更小的字号... 手机竖屏和自由长图都能从 12px 调到 22px，每档相差 1px。想少翻几张的话，试试把[《GPT年度回顾》](/posts/gpt-year-in-review/)的导出字号调到 14px？
+
+## 2026.12.30
+
+- 前两天还在请各位拿[《GPT年度回顾》](/posts/gpt-year-in-review/)试字号，今天可以拿自己写的文章试了... 我们在[神器库](/tools/#personal-tools)上架了[拾页 · 文档分享图](/Paperlight/)。把 Word 或 Markdown 文件拖进去，挑一张封面，就能生成分享海报、全文长图或一屏一张的手机竖屏图。Word 里划的重点也会跟过来，默认用主站的粉色，想保留原来的荧光黄也行。文章有多少字、读完要几分钟，可以在「页首」里选。至于落款处的网址，换成自己的，或者干脆不写，都随你。

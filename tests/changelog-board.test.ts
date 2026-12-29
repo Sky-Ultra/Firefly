@@ -80,10 +80,21 @@ test("every public bullet appears in its original order within each day in both 
 });
 
 test("article image sizing, phone pages and the original export share one topic", () => {
+	const studio = nodes.find((entry) => entry.id === "2026-12-30-1");
 	const sizes = nodes.find((entry) => entry.id === "2026-12-28-1");
 	const phone = nodes.find((entry) => entry.id === "2026-12-26-1");
 	const original = nodes.find((entry) => entry.id === "2026-10-20-1");
-	assert.ok(sizes && phone && original);
+	assert.ok(studio && sizes && phone && original);
+	assert.deepEqual(studio.topics, ["长图分享", "神器库"]);
+	assert.equal(studio.kind, "feature");
+	assert.match(studio.title.zh, /拾页/);
+	assert.match(studio.title.en, /Paperlight/);
+	assert.match(studio.original.zh, /#20261230$/);
+	assert.match(studio.original.en, /#december-30-2026$/);
+	for (const html of [studio.body.zh, studio.body.en]) {
+		assert.match(html, /href="\/Paperlight\/"/);
+		assert.match(html, /href="\/tools\/#personal-tools"/);
+	}
 	assert.equal(sizes.kind, "polish");
 	assert.equal(sizes.title.zh, "长图字号，每次调 1px");
 	assert.equal(sizes.title.en, "Article text in 1px steps");
@@ -101,12 +112,17 @@ test("article image sizing, phone pages and the original export share one topic"
 	assert.match(phone.original.en, /#december-26-2026$/);
 	assert.deepEqual(sharedTopics(phone, original), ["长图分享"]);
 	for (const view of ["graph", "detail"] as const) {
+		const related = relatedUpdates(studio, nodes, undefined, view);
+		assert.ok(related.includes(sizes) && related.includes(phone));
+		assert.ok(related.some((node) => node.id === "2026-12-13-1"));
 		assert.deepEqual(relatedUpdates(sizes, nodes, undefined, view), [
+			studio,
 			phone,
 			original,
 		]);
 		assert.deepEqual(relatedUpdates(phone, nodes, undefined, view), [
 			sizes,
+			studio,
 			original,
 		]);
 	}
