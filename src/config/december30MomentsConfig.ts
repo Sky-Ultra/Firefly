@@ -1,0 +1,425 @@
+import type { MomentItem } from "@/types/personalPagesConfig";
+import { caption, emoji, video } from "./bilibiliMoments";
+
+// Public posts after 1286533711003648005 through 1287304623244181509, Asia/Shanghai.
+export const december30Moments: MomentItem[] = [
+	{
+		date: "2026-12-30T00:39:24+08:00",
+		...caption(
+			{ text: "这期神了", textEn: "This episode was genius." },
+			{ emoji: emoji.我想想 },
+			{ emoji: emoji.我想想 },
+		),
+		...video(
+			"BV1sQ1fzrEnt",
+			"这些奇怪的token，AI为啥连原样输出都不会？",
+			"Why can’t AI even repeat these weird tokens verbatim?",
+		),
+	},
+	{
+		date: "2026-12-30T00:15:29+08:00",
+		...caption(
+			{
+				text: "但是很显然我是支持AI的…",
+				textEn: "But I’m obviously on AI’s side…",
+			},
+			{ emoji: emoji.拔刀 },
+			{ emoji: emoji.拔刀 },
+		),
+		...video(
+			"BV1tG2WzLEPu",
+			"AI降临、全员红果、赛博朋克——优绩主义后的答案，会藏在2026吗？【社会显微镜04】",
+			"AI arrives, everyone’s on Hongguo, and life goes cyberpunk. Does 2026 hold the answer to what comes after meritocracy? [Society Under the Microscope 04]",
+		),
+	},
+	{
+		date: "2026-12-29T21:31:55+08:00",
+		...caption(
+			{
+				text: "现在的LLM堪比降临者，法小王瑟瑟发抖.jpg\n这下真的去玩原神得了...智力类已经完蛋了...",
+				textEn:
+					"LLMs these days are practically Descenders. Faxiaowang_shaking_in_fear.jpg\nMight as well go play Genshin now... It’s over for us in the brains department...",
+			},
+			{ emoji: emoji["说什么呢！"] },
+			{ emoji: emoji["说什么呢！"] },
+			{ emoji: emoji["说什么呢！"] },
+		),
+		...video(
+			"BV1uz2MzrEQv",
+			"AI击穿大黎曼猜想等难题，总当量超十个黎曼猜想",
+			"AI cracks the Grand Riemann Hypothesis and other problems worth more than ten Riemann Hypotheses combined",
+		),
+	},
+	{
+		date: "2026-12-29T20:39:06+08:00",
+		...caption(
+			{ emoji: emoji.哭了 },
+			{ emoji: emoji.哭了 },
+			{ emoji: emoji.哭了 },
+		),
+		...video(
+			"BV1XzSMzHEMK",
+			"当我有个不扫兴的家庭：",
+			"When your family knows how to go along with the fun…",
+		),
+	},
+	{
+		date: "2026-12-29T19:42:06+08:00",
+		...caption(
+			{ text: "无垢的黎明...", textEn: "A spotless dawn..." },
+			{ emoji: emoji.给你心心 },
+			{ emoji: emoji.给你心心 },
+		),
+		...video(
+			"BV1QE1ZzLEP7",
+			"《原神》安娜丝塔夏 动画MV -「雪落」",
+			"Genshin Impact | Anastasia’s animated music video “Snowfall”",
+		),
+	},
+	{
+		date: "2026-12-29T19:19:20+08:00",
+		...caption(
+			{ text: "炸绷了", textEn: "I’m absolutely dying." },
+			{ emoji: emoji.来咯 },
+			{ emoji: emoji.来咯 },
+			{ emoji: emoji.来咯 },
+		),
+		...video(
+			"BV1q62NzVEPg",
+			"本喵的历任前男友，全都拿过诺贝尔奖",
+			"Every single one of this kitty’s exes won a Nobel Prize",
+		),
+	},
+	{
+		date: "2026-12-29T17:18:02+08:00",
+		...caption(
+			{
+				text: "我真吓哭了…哦np还有这种玩法的…",
+				textEn: "That actually scared me to tears… Damn, you can do that too?!",
+			},
+			{ emoji: emoji.起床 },
+			{ emoji: emoji.起床 },
+		),
+		...video(
+			"BV1sP27z4EWD",
+			"使用Skydive完成原神活动3d找不同",
+			"Using Skydive to spot the differences in Genshin’s 3D event",
+		),
+	},
+	{
+		date: "2026-12-29T15:18:47+08:00",
+		...caption(
+			{
+				text: "很难想象这™是官方…",
+				textEn: "I can’t believe this came from the freaking official account…",
+			},
+			{ emoji: emoji.害羞 },
+			{ emoji: emoji.害羞 },
+			{ emoji: emoji.害羞 },
+			{ emoji: emoji.害羞 },
+		),
+		id: "bilibili-dynamic-1287160153434488850",
+		images: [
+			{
+				src: "/assets/images/moments/bilibili-1287160153434488850-1.webp",
+				alt: "微信在 X 上发的「今年最后一次 6-7」，夕阳下的小马举着「2026」和「7」。",
+				altEn:
+					"A screenshot of WeChat’s “Last 6-7 of the year” post on X. A pony holds up “2026” and “7” against a sunset.",
+				fit: "contain",
+				width: 1280,
+				height: 1743,
+			},
+		],
+	},
+	{
+		date: "2026-12-29T13:44:27+08:00",
+		...caption(
+			{ text: "我理解五大罪人了……", textEn: "I get the Five Sinners now…" },
+			{ emoji: emoji.起床 },
+			{ emoji: emoji.起床 },
+			{ emoji: emoji.起床 },
+		),
+		...video(
+			"BV1S3SYzmEAi",
+			"居然是这种方式对抗天理吗？",
+			"So this is how you fight the Heavenly Principles?",
+		),
+	},
+	{
+		date: "2026-12-29T13:33:39+08:00",
+		...caption(
+			{
+				text: "两眼一黑…地狱绘图",
+				textEn: "I nearly blacked out… That diagram’s straight out of hell.",
+			},
+			{ emoji: emoji.好累 },
+			{ emoji: emoji.好累 },
+		),
+		...video(
+			"BV1vSU9zEECL",
+			"2026圣诞特辑 力学圣诞树",
+			"A Christmas tree made of physics problems | Christmas Special 2026",
+		),
+	},
+	{
+		date: "2026-12-29T11:56:02+08:00",
+		...caption(
+			{ emoji: emoji.宕机 },
+			{ emoji: emoji.宕机 },
+			{ emoji: emoji.擦泪 },
+			{ emoji: emoji.擦泪 },
+		),
+		...video(
+			"BV1Hh2EzoEXM",
+			"灭霸，你无法回去，也没人会再叫你扎啤",
+			"Thanos, you can’t go back. No one’s going to call you Draft Beer again.",
+		),
+	},
+	{
+		date: "2026-12-29T11:51:47+08:00",
+		...caption(
+			{ text: "美神…？？！", textEn: "The goddess of beauty…?!" },
+			{ emoji: emoji.我有个想法 },
+			{ emoji: emoji.我有个想法 },
+			{ emoji: emoji.卖萌 },
+			{ emoji: emoji.卖萌 },
+		),
+		...video(
+			"BV16e2Nz7EDm",
+			"《██████：████》——哀莫西什",
+			"“██████：████” by Amosish",
+		),
+	},
+	{
+		date: "2026-12-29T11:46:34+08:00",
+		...caption(
+			{
+				text: "本视频由灰眸大模型生成。队伍中已编入安娜斯塔夏，本次生成不消耗克什尼克能量",
+				textEn:
+					"Generated by the Gray Eyes large model. With Anastasia in the party, this generation costs no Kshnik energy.",
+			},
+			{ emoji: emoji.我有个想法 },
+			{ emoji: emoji.我有个想法 },
+		),
+		...video("BV1GR1ZzDEe4", "至冬往事", "Tales of Snezhnaya"),
+	},
+	{
+		date: "2026-12-29T00:22:27+08:00",
+		...caption(
+			{ text: "这才是正确的呀……", textEn: "Now that’s how it should be…" },
+			{ emoji: emoji.委屈 },
+			{ emoji: emoji.委屈 },
+			{ emoji: emoji.擦泪 },
+			{ emoji: emoji.擦泪 },
+		),
+		...video(
+			"BV1EKkXzME6W",
+			"“原来十几年前的动画，就说过纯爱是无敌的！”",
+			"“A cartoon told us over a decade ago that true love is invincible!”",
+		),
+	},
+	{
+		date: "2026-12-28T23:39:15+08:00",
+		...caption(
+			{
+				text: "我靠，这玩意还能这么用啊，我真绷不住了…",
+				textEn: "Holy crap, you can use it like that?! I’m losing it…",
+			},
+			{ emoji: emoji.拔刀 },
+			{ emoji: emoji.拔刀 },
+			{ emoji: emoji.拔刀 },
+			{
+				text: "遇到你之前我简直是在乱用Skydive",
+				textEn: "Until I saw this, I’d been using Skydive all wrong.",
+			},
+			{ emoji: emoji.宕机 },
+			{ emoji: emoji.宕机 },
+			{ emoji: emoji.宕机 },
+		),
+		...video(
+			"BV1C227zoEom",
+			"skydive为失忆大学生讲解期末考点",
+			"Skydive walks a college student with amnesia through what’s on the final",
+		),
+	},
+	{
+		date: "2026-12-28T20:17:16+08:00",
+		...caption(
+			{ text: "还真是", textEn: "So true." },
+			{ emoji: emoji.点赞 },
+			{ emoji: emoji.点赞 },
+			{ text: "xswl", textEn: "LMAO" },
+		),
+		...video(
+			"BV1wLk4zTEU7",
+			"万万没想到，原来结婚的好处有这么多！",
+			"Who knew getting married came with this many perks?",
+		),
+	},
+	{
+		date: "2026-12-28T18:31:45+08:00",
+		...caption(
+			{ text: "我不行了这太抽象了…", textEn: "I can’t, this is too absurd…" },
+			{ emoji: emoji.害羞 },
+			{ emoji: emoji.害羞 },
+			{ text: "战榔说是", textEn: "So we’re calling it Wolf Chewer now?" },
+			{ emoji: emoji.加载中 },
+			{ emoji: emoji.加载中 },
+		),
+		...video(
+			"BV1Ho1oz8EVR",
+			"槟榔区域禁售！大果TV末日将至，没吃的赶紧戒！【神奇组织22】",
+			"Regional bans on betel nuts! Is this the end for Daguo TV? Quit before you even try them! [Strange Organizations 22]",
+		),
+	},
+	{
+		date: "2026-12-28T17:48:31+08:00",
+		...caption(
+			{ text: "平台正确…", textEn: "Right platform for this one…" },
+			{ emoji: emoji.说话 },
+			{ emoji: emoji.说话 },
+		),
+		...video(
+			"BV12skUzBEq9",
+			"热搜上令人气愤的“10元番茄酱”事件：有毒家庭，虐惨了多少孩子",
+			"The infuriating “10-yuan ketchup” story that went viral. How many kids have toxic families put through this?",
+		),
+	},
+	{
+		date: "2026-12-28T17:41:32+08:00",
+		...caption(
+			{ text: "这个好好看…", textEn: "This is so pretty…" },
+			{ emoji: emoji.来咯 },
+			{ emoji: emoji.来咯 },
+			{ emoji: emoji.来咯 },
+		),
+		...video(
+			"BV1T4SEz3E37",
+			"谁在渴望自己永垂不朽？【绝区零/挽昼/蕾米】",
+			"Who wants to live forever? [Zenless Zone Zero / Wanzhou / Remi]",
+		),
+	},
+	{
+		date: "2026-12-28T15:52:31+08:00",
+		...caption(
+			{ text: "强强…", textEn: "Seriously impressive…" },
+			{ emoji: emoji.转圈 },
+			{ emoji: emoji.转圈 },
+		),
+		...video(
+			"BV19vSJz9ERh",
+			"【开源】QwenDive开源，助力真正的“电脑”成为现实",
+			"QwenDive goes open source, bringing us closer to a real “computer brain”",
+		),
+	},
+	{
+		date: "2026-12-28T15:05:14+08:00",
+		...caption(
+			{
+				text: "能绷住的下辈子有了",
+				textEn:
+					"If you can keep a straight face, you’ve earned yourself another life.",
+			},
+			{ emoji: emoji.就这么看你 },
+			{ emoji: emoji.就这么看你 },
+		),
+		...video(
+			"BV1yi23zgEDn",
+			"一天2300单 单王难绷",
+			"2,300 deliveries in a day. Even the top courier can’t keep a straight face.",
+		),
+	},
+	{
+		date: "2026-12-28T14:50:04+08:00",
+		...caption(
+			{
+				text: "能绷住真的能确诊为玉玉症了",
+				textEn:
+					"If you can keep a straight face through this, you might actually be depressed.",
+			},
+			{ emoji: emoji.到底要干嘛 },
+			{ emoji: emoji.到底要干嘛 },
+		),
+		...video(
+			"BV13Q2jzvEcL",
+			"《跑向Major的冠军》",
+			"“The Champion Running Toward the Major”",
+		),
+	},
+	{
+		date: "2026-12-28T14:48:28+08:00",
+		...caption(
+			{
+				text: "华为这招太狠了，我拼尽全力也没法绷住…",
+				textEn:
+					"That was brutal, Huawei. I tried my hardest and still cracked up…",
+			},
+			{ emoji: emoji.大手 },
+			{ emoji: emoji.大手 },
+			{ emoji: emoji.大手 },
+		),
+		...video(
+			"BV1HzSTzYEfg",
+			"雷军直播忘关送礼功能！结果一世英名毁于礼物特效！",
+			"Lei Jun forgot to turn off livestream gifts, and the gift animations wrecked his reputation in seconds",
+		),
+	},
+	{
+		date: "2026-12-28T14:37:09+08:00",
+		...caption(
+			{ text: "诶嘿", textEn: "Ehe~" },
+			{ emoji: emoji.拔刀 },
+			{ emoji: emoji.拔刀 },
+		),
+		id: "bilibili-dynamic-1286778339446489097",
+		media: {
+			type: "link",
+			url: "https://b23.tv/2dXGCMs",
+			label: "获得会员购好物",
+			labelEn: "My Bilibili Shop find",
+		},
+	},
+	{
+		date: "2026-12-28T14:19:29+08:00",
+		...caption(
+			{ text: "感觉好像被骂了…", textEn: "I feel like I just got called out…" },
+			{ emoji: emoji.周年捏捏 },
+			{ emoji: emoji.周年捏捏 },
+		),
+		...video("BV1ANy5zGEQf", "菲八纯享版", "Just the Feiba highlights"),
+	},
+	{
+		date: "2026-12-28T14:15:46+08:00",
+		...caption(
+			{
+				text: "炸崩了，早上才看到GPT版本，下午gemini就开始赛博隔空对线了",
+				textEn:
+					"I’m dying. I only saw GPT’s version this morning, and by the afternoon Gemini was already firing back online.",
+			},
+			{ emoji: emoji.害羞 },
+			{ emoji: emoji.害羞 },
+		),
+		...video(
+			"BV1jz2jzCE88",
+			"陛下，臣要反参GPT一本！",
+			"Your Majesty, I wish to bring charges against GPT in return!",
+		),
+	},
+	{
+		date: "2026-12-28T14:10:37+08:00",
+		...caption(
+			{
+				text: "绝对要穿越的世界观",
+				textEn: "Now that’s a world I’d absolutely want to get transported to.",
+			},
+			{ emoji: emoji.转圈 },
+			{ emoji: emoji.转圈 },
+			{ emoji: emoji.转圈 },
+		),
+		...video(
+			"BV1kZUpzkE8A",
+			"根本没有这样的记忆喵喵。",
+			"I have no memory of that, meow meow.",
+		),
+	},
+];

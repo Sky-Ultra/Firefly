@@ -286,6 +286,21 @@ export const emoji = {
 		alt: "[鸣潮·致予新世界动态表情包_打call！]",
 		altEn: "Cheering",
 	},
+	起床: {
+		src: "/assets/emojis/moments/bili-6a069ecbfb526613ac11305aee88d0981459ae55.png",
+		alt: "[鸣潮·共鸣与群星_起床]",
+		altEn: "Getting up",
+	},
+	点赞: {
+		src: "/assets/emojis/moments/bili-bfaff20e366342117be1d0448788287adb7b753d.png",
+		alt: "[鸣潮·共鸣与群星_点赞]",
+		altEn: "Thumbs up",
+	},
+	就这么看你: {
+		src: "/assets/emojis/moments/bili-809932c08c109648bfe115d862e86689df69247a.webp",
+		alt: "[鸣潮2周年同人绘画动态表情包_就这么看你]",
+		altEn: "Just watching you",
+	},
 } as const;
 
 // Derive the activity-feed captions from the same text that surrounds the stickers.
