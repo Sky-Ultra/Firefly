@@ -550,6 +550,8 @@ export const december20Moments: MomentItem[] = [
 		images: [
 			{
 				src: "/assets/images/moments/bilibili-1282851399266205697-1.webp",
+				width: 1280,
+				height: 2717,
 				alt: "打码红包挑战与原发帖人的后续回应",
 				altEn:
 					"A pixelated red envelope challenge and the original poster’s follow-up",
@@ -557,6 +559,8 @@ export const december20Moments: MomentItem[] = [
 			},
 			{
 				src: "/assets/images/moments/bilibili-1282851399266205697-2.webp",
+				width: 1280,
+				height: 2615,
 				alt: "另一位用户分享挑战结果的截图",
 				altEn: "Another user’s screenshot of the challenge result",
 				fit: "contain",
@@ -852,6 +856,8 @@ export const december20Moments: MomentItem[] = [
 		images: [
 			{
 				src: "/assets/images/moments/bilibili-1282090743425400836-1.webp",
+				width: 1280,
+				height: 1196,
 				alt: "树叶森鸠关于生产力和评价体系的贴文与教室照片",
 				altEn:
 					"A post about productivity and assessment above a classroom photo",
@@ -894,6 +900,8 @@ export const december20Moments: MomentItem[] = [
 		images: [
 			{
 				src: "/assets/images/moments/bilibili-1282050512463593472-1.webp",
+				width: 2560,
+				height: 1600,
 				alt: "《原神》游戏内的纠缠之缘库存",
 				altEn: "Intertwined Fates in the Genshin Impact inventory",
 				fit: "contain",
@@ -915,6 +923,8 @@ export const december20Moments: MomentItem[] = [
 		images: [
 			{
 				src: "/assets/images/moments/bilibili-1282037812202307590-1.webp",
+				width: 891,
+				height: 951,
 				alt: "《原神》背包中的 950 枚纠缠之缘",
 				altEn: "950 Intertwined Fates in the Genshin Impact inventory",
 				fit: "contain",

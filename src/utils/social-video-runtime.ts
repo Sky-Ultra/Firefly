@@ -176,7 +176,7 @@ export function registerSocialVideoElement(view: VideoWindow = window): void {
 			this.stage?.removeAttribute("data-ready");
 			this.load();
 		}
-		private failed() {
+		unload() {
 			this.collapse(false);
 			this.clearTimer();
 			this.frame?.remove();
@@ -188,7 +188,11 @@ export function registerSocialVideoElement(view: VideoWindow = window): void {
 			}
 			if (this.expandButton) this.expandButton.disabled = true;
 			if (this.retryButton) this.retryButton.hidden = true;
+			if (this.status) this.status.hidden = true;
 			this.setAttribute("aria-busy", "false");
+		}
+		private failed() {
+			this.unload();
 			this.message(
 				"暂时没加载出来，可以重试或前往 B 站。",
 				"Unable to load the player. Retry or watch on Bilibili.",

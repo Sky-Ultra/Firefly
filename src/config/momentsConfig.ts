@@ -328,6 +328,8 @@ export const momentsConfig: PersonalPagesConfig["moments"] = {
 			images: [
 				{
 					src: "/assets/images/moments/lifelong-love-dec08.png",
+					width: 1280,
+					height: 896,
 					alt: "一则关于从中学相伴到成年的感情的公开帖文",
 					altEn:
 						"A public post about staying together from school into adulthood",
@@ -726,6 +728,8 @@ export const momentsConfig: PersonalPagesConfig["moments"] = {
 			images: [
 				{
 					src: "/assets/images/moments/wet-floor-cat-dec07-1.png",
+					width: 1280,
+					height: 1194,
 					alt: "奶牛猫在小心地滑告示旁滑倒的帖文截图",
 					altEn:
 						"A post showing a black-and-white cat slipping next to a wet floor sign",
@@ -733,6 +737,8 @@ export const momentsConfig: PersonalPagesConfig["moments"] = {
 				},
 				{
 					src: "/assets/images/moments/wet-floor-cat-dec07-2.jpg",
+					width: 1178,
+					height: 1578,
 					alt: "奶牛猫在小心地滑告示旁滑倒",
 					altEn: "A black-and-white cat slipping next to a wet floor sign",
 					fit: "contain",
@@ -767,6 +773,8 @@ export const momentsConfig: PersonalPagesConfig["moments"] = {
 			images: [
 				{
 					src: "/assets/images/moments/gemini-bluray-dec07.png",
+					width: 1280,
+					height: 1482,
 					alt: "一则关于 Gemini 把坏苹果刻在蓝光光盘表面的帖文",
 					altEn:
 						"A post about Gemini putting Bad Apple on the surface of a Blu-ray disc",
@@ -788,6 +796,8 @@ export const momentsConfig: PersonalPagesConfig["moments"] = {
 			images: [
 				{
 					src: "/assets/images/moments/research-long-read-dec07.png",
+					width: 858,
+					height: 4095,
 					alt: "讨论科研选题、学术品味和研究能力的长图",
 					altEn:
 						"A long image discussing research questions, academic taste, and research skills",
@@ -2303,6 +2313,8 @@ export const momentsConfig: PersonalPagesConfig["moments"] = {
 			images: [
 				{
 					src: "/assets/images/moments/comfort-dec05.png",
+					width: 1280,
+					height: 1343,
 					alt: "关于真心喜欢一个人时会害怕什么的讨论截图",
 					altEn:
 						"Screenshot of a discussion about what someone fears when they truly love you",
@@ -2972,6 +2984,8 @@ export const momentsConfig: PersonalPagesConfig["moments"] = {
 			images: [
 				{
 					src: "/assets/images/moments/learning-from-need-dec03-1.png",
+					width: 1280,
+					height: 2351,
 					alt: "大学生活与学习计算机的讨论截图",
 					altEn:
 						"Screenshot of a discussion about university life and learning computing",
@@ -2979,6 +2993,8 @@ export const momentsConfig: PersonalPagesConfig["moments"] = {
 				},
 				{
 					src: "/assets/images/moments/learning-from-need-dec03-2.png",
+					width: 1280,
+					height: 2496,
 					alt: "关于找到自己真正想做的事的文字截图",
 					altEn: "Screenshot of advice on finding what you really want to do",
 					fit: "contain",

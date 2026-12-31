@@ -1,46 +1,100 @@
 ---
 import { Icon } from "astro-icon/components";
 import LocalizedText from "@/components/common/LocalizedText.astro";
-import PersonalPageHeader from "@/components/pages/personal/PersonalPageHeader.astro";
+import SidebarDecoration from "@/components/common/SidebarDecoration.astro";
 import SocialFeedCard from "@/components/pages/personal/SocialFeedCard.astro";
-import { profileConfig } from "@/config";
-import { momentsConfig } from "@/config/momentsConfig";
+import { momentsConfig as config } from "@/config/momentsConfig";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import "@/styles/moments.css";
 
-const config = momentsConfig;
 const items = [...config.items].sort(
-	(a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+	(a, b) => Date.parse(b.date) - Date.parse(a.date),
 );
+const filters = [
+	{
+		key: "all",
+		zh: "全部",
+		en: "All",
+		icon: "material-symbols:grid-view-rounded",
+	},
+	{
+		key: "text",
+		zh: "文字",
+		en: "Text",
+		icon: "material-symbols:notes-rounded",
+	},
+	{
+		key: "video",
+		zh: "视频",
+		en: "Video",
+		icon: "material-symbols:play-circle-outline-rounded",
+	},
+] as const;
 ---
 
 <MainGridLayout title={config.title} description={config.description}>
-	<section class="card-base relative mb-4 overflow-hidden p-5 sm:p-7 lg:p-9">
-		<div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-r from-(--primary)/15 via-(--primary)/5 to-transparent"></div>
-		<div class="relative">
-			<PersonalPageHeader
-				title={config.title}
-				description={config.description}
-				titleEn={config.titleEn}
-				descriptionEn={config.descriptionEn}
-				icon="material-symbols:diversity-1-rounded"
-			/>
-			<div class="flex items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400">
-				<Icon is:inline name="material-symbols:account-circle" class="text-lg text-(--primary)" />
-				<span><LocalizedText zh={`${profileConfig.name} 的近况`} en={`${profileConfig.name}'s updates`} /></span>
-				<span class="text-neutral-300 dark:text-neutral-600">·</span>
-				<span>{items.length} <LocalizedText zh="条动态" en="updates" /></span>
+	<moments-feed class="moments-feed">
+		<header class="moment-intro card-base sidebar-decorated-card">
+			<SidebarDecoration motif="chat" />
+			<div class="moment-heading">
+				<Icon is:inline name="material-symbols:diversity-1-rounded" aria-hidden="true" />
+				<div>
+					<h1><LocalizedText zh={config.title} en={config.titleEn ?? config.title} /></h1>
+					<p><LocalizedText zh={config.description} en={config.descriptionEn ?? config.description} /></p>
+				</div>
 			</div>
-		</div>
-	</section>
+			{items.length > 0 && (
+				<label class="moment-search" hidden>
+					<Icon is:inline name="material-symbols:search-rounded" aria-hidden="true" />
+					<span class="sr-only"><LocalizedText zh="搜索动态或视频标题" en="Search posts or video titles" /></span>
+					<input type="search" maxlength="120" autocomplete="off" enterkeyhint="search"
+						placeholder="搜索动态或视频标题" data-i18n-zh="搜索动态或视频标题"
+						data-i18n-en="Search posts or video titles" data-i18n-attr="placeholder" />
+				</label>
+			)}
+		</header>
 
-	<div class="space-y-4">
-		{items.length > 0 ? (
-			items.map((item) => <SocialFeedCard item={item} variant="moment" />)
-		) : (
-			<div class="card-base p-12 text-center text-neutral-400">
-				<Icon is:inline name="material-symbols:forum-outline-rounded" class="mb-3 text-5xl" />
-				<p><LocalizedText zh="暂时还没有动态" en="No updates yet" /></p>
+		{items.length > 0 && (
+			<div class="moment-filters card-base" role="group" hidden
+				aria-label="按类型筛选" data-i18n-zh="按类型筛选" data-i18n-en="Filter by type" data-i18n-attr="aria-label">
+				{filters.map(({ key, zh, en, icon }) => (
+					<button type="button" data-type={key} aria-pressed={key === "all"} aria-controls="moment-list">
+						<Icon is:inline name={icon} aria-hidden="true" />
+						<LocalizedText zh={zh} en={en} />
+						<span class="moment-count"></span>
+					</button>
+				))}
 			</div>
 		)}
-	</div>
+		<div class="sr-only" role="status" aria-atomic="true" data-moment-status></div>
+		<div id="moment-list">
+			{items.map((item) => <SocialFeedCard item={item} variant="moment" />)}
+		</div>
+		<div class="moment-empty card-base" hidden={items.length > 0}>
+			<Icon is:inline name="material-symbols:search-off-rounded" aria-hidden="true" />
+			{items.length ? (
+				<>
+					<p><LocalizedText zh="没有匹配的动态" en="No matching posts" /></p>
+					<button type="button" data-reset><LocalizedText zh="清除筛选" en="Clear filters" /></button>
+				</>
+			) : <p><LocalizedText zh="暂时还没有动态" en="No updates yet" /></p>}
+		</div>
+	</moments-feed>
+	<script>
+		import { mountMomentsFeed } from "@/utils/moments-feed";
+
+		class MomentsFeed extends HTMLElement {
+			private dispose?: () => void;
+			connectedCallback() {
+				this.dispose ??= mountMomentsFeed(this);
+			}
+			disconnectedCallback() {
+				this.dispose?.();
+				this.dispose = undefined;
+			}
+		}
+
+		if (!customElements.get("moments-feed"))
+			customElements.define("moments-feed", MomentsFeed);
+	</script>
 </MainGridLayout>
