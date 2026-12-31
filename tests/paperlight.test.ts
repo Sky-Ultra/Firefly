@@ -21,6 +21,61 @@ import {
 	paginate,
 	resolveLink,
 } from "../tools/paperlight/layout.js";
+import {
+	phoneMargins,
+	printVariables,
+	quickStyle,
+	sizeFields,
+	sizeLimits,
+} from "../tools/paperlight/typesetting.js";
+
+test("Phone, long and poster typography can be tuned independently", () => {
+	const doc = {
+		...defaults,
+		...quickStyle("phone", "large"),
+		...quickStyle("long", "compact"),
+	};
+	assert.deepEqual(sizeLimits.phoneFont, [10, 40]);
+	assert.deepEqual(sizeLimits.font, [10, 40]);
+	assert.equal(doc[sizeFields("phone").body], 24);
+	assert.equal(doc[sizeFields("long").body], 14);
+	assert.equal(doc[sizeFields("poster").body], defaults.posterFont);
+	for (const mode of ["phone", "long", "poster"]) {
+		const fields = sizeFields(mode);
+		const css = printVariables({
+			...doc,
+			mode,
+			tracking: 4,
+			indent: 2,
+			phoneSummary: 29,
+		});
+		assert.equal(css["--title-size"], `${doc[fields.title]}px`);
+		assert.equal(css["--gutter"], `${doc[fields.inset]}px`);
+		assert.equal(css["--tracking"], "0.04em");
+		assert.equal(css["--indent"], "2em");
+		if (mode === "phone") assert.equal(css["--summary-size"], "29px");
+	}
+});
+
+test("Numbered margins protect either edge without changing the 9:19.5 canvas", () => {
+	const doc = { ...defaults, phoneTop: 12, phoneBottom: 16 };
+	assert.deepEqual(phoneMargins(doc), { top: 12, bottom: 38 });
+	assert.deepEqual(phoneMargins({ ...doc, pageEdge: "top" }), {
+		top: 38,
+		bottom: 16,
+	});
+	assert.deepEqual(phoneMargins({ ...doc, pageNumbers: false }), {
+		top: 12,
+		bottom: 16,
+	});
+	const margins = { top: 80, bottom: 80 };
+	const slices = paginate(1600, [], "phone", 360, 5, true, margins);
+	assert.deepEqual(slices, [
+		{ top: 0, height: 620 },
+		{ top: 620, height: 620 },
+		{ top: 1240, height: 360 },
+	]);
+});
 
 test("The default highlight follows the pink site theme without reading site preferences", () => {
 	assert.equal(defaults.accent, "oklch(0.70 0.14 360)");
@@ -217,6 +272,24 @@ test("Phone images and large PNGs use bounded, contiguous slices without cutting
 		large.reduce((count, part) => count + part.height, 0),
 		10000,
 	);
+});
+
+test("Unbroken pages skip DOM scans and adjacent table rows split at the shared edge", () => {
+	let reads = 0;
+	const rows = () => {
+		reads++;
+		return Array.from({ length: 12 }, (_, i) => ({
+			top: i * 105,
+			bottom: (i + 1) * 105,
+		}));
+	};
+	assert.equal(paginate(1260, rows, "long", 600, 2, false).length, 1);
+	assert.equal(reads, 0);
+	assert.deepEqual(paginate(1260, rows, "phone", 360, 3, false), [
+		{ top: 0, height: 630 },
+		{ top: 630, height: 630 },
+	]);
+	assert.equal(reads, 1);
 });
 
 test("The standalone release loads its own bundle and has its own header scope", () => {

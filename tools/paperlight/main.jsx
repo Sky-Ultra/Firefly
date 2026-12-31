@@ -15,7 +15,7 @@ import {
 	GlassDialogTitle,
 } from "@glass/glass-dialog";
 import { GlassToaster, toast } from "@glass/glass-toast";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { readDocument } from "./documents.js";
 import { centered, Editor } from "./Editor.jsx";
@@ -29,6 +29,8 @@ import {
 	metadata,
 } from "./layout.js";
 import { Print, useWriting } from "./Print.jsx";
+import { SizeControl } from "./SizeControl.jsx";
+import { sizeFields } from "./typesetting.js";
 import "./styles.css";
 
 setGlassTempo("quick");
@@ -85,7 +87,6 @@ const initial = {
 	...defaults,
 	...headerDefaults,
 	...centered,
-	lines: 6,
 	qr: true,
 	articleQR: false,
 	byline: true,
@@ -93,7 +94,109 @@ const initial = {
 	cover: "",
 	customCover: "",
 };
-const emptyLayout = { slices: [{ top: 0, height: 1 }], fit: 1, total: 1 };
+const emptyLayout = {
+	slices: [{ top: 0, height: 1 }],
+	fit: 1,
+	fill: 1,
+	total: 1,
+};
+
+function Divider() {
+	const [value, setValue] = useState(37);
+	function resize(el, percent) {
+		const next = Math.max(26, Math.min(56, Math.round(percent)));
+		setValue(next);
+		el.parentElement.style.setProperty("--split", `${next}%`);
+	}
+	function move(e) {
+		const el = e.currentTarget;
+		if (!el.hasPointerCapture(e.pointerId)) return;
+		const box = el.parentElement.getBoundingClientRect();
+		resize(el, (100 * (e.clientX - box.left - el.offsetWidth / 2)) / box.width);
+	}
+	return (
+		<hr
+			tabIndex={0}
+			aria-label="调整编辑区宽度"
+			aria-orientation="vertical"
+			aria-valuemin={26}
+			aria-valuemax={56}
+			aria-valuenow={value}
+			className="divider"
+			title="拖动调整宽度，双击恢复"
+			onPointerDown={(e) => {
+				if (e.button === 0) e.currentTarget.setPointerCapture(e.pointerId);
+			}}
+			onPointerMove={move}
+			onDoubleClick={(e) => resize(e.currentTarget, 37)}
+			onKeyDown={(e) => {
+				const next = {
+					ArrowLeft: value - 2,
+					ArrowRight: value + 2,
+					Home: 26,
+					End: 56,
+					Enter: 37,
+				}[e.key];
+				if (next !== undefined) {
+					e.preventDefault();
+					resize(e.currentTarget, next);
+				}
+			}}
+		/>
+	);
+}
+
+function usePageSwipes(stage, enabled, count, setIndex) {
+	useEffect(() => {
+		if (!enabled) return;
+		const area = stage.current;
+		let start = null;
+		function begin(event) {
+			start =
+				event.touches.length === 1 && area.scrollWidth <= area.clientWidth + 1
+					? event.touches[0]
+					: null;
+		}
+		function horizontalDistance(point) {
+			if (!start || !point) return 0;
+			const dx = point.clientX - start.clientX;
+			return Math.abs(dx) > Math.abs(point.clientY - start.clientY) * 1.8
+				? dx
+				: 0;
+		}
+		function cancel() {
+			start = null;
+		}
+		function move(event) {
+			if (event.touches.length !== 1) {
+				cancel();
+				return;
+			}
+			// A native horizontal fling can consume the next tap on the zoom bar.
+			// Claim only single-finger page turns. Leave scrolling and pinching native.
+			if (event.cancelable && horizontalDistance(event.touches[0]))
+				event.preventDefault();
+		}
+		function end(event) {
+			const dx = horizontalDistance(event.changedTouches[0]);
+			cancel();
+			if (Math.abs(dx) > 55)
+				setIndex((current) =>
+					Math.min(count - 1, Math.max(0, current - Math.sign(dx))),
+				);
+		}
+		area.addEventListener("touchstart", begin, { passive: true });
+		area.addEventListener("touchmove", move, { passive: false });
+		area.addEventListener("touchend", end, { passive: true });
+		area.addEventListener("touchcancel", cancel, { passive: true });
+		return () => {
+			area.removeEventListener("touchstart", begin);
+			area.removeEventListener("touchmove", move);
+			area.removeEventListener("touchend", end);
+			area.removeEventListener("touchcancel", cancel);
+		};
+	}, [stage, enabled, count, setIndex]);
+}
 
 function App() {
 	const [doc, setDoc] = useState(initial);
@@ -104,6 +207,8 @@ function App() {
 	const [drag, setDrag] = useState(false);
 	const [pane, setPane] = useState("content");
 	const [showPreview, setShowPreview] = useState(false);
+	const [wide, setWide] = useState(false);
+	const lastPage = useRef(0);
 	const [layout, setLayout] = useState(emptyLayout);
 	const [index, setIndex] = useState(0);
 	const [zoom, setZoom] = useState(0);
@@ -127,7 +232,17 @@ function App() {
 		!!(doc.title.trim() || doc.body.trim() || doc.summary.trim()) &&
 		!badUrl &&
 		(text || ready === true);
-	const magnification = zoom || layout.fit;
+	const magnification = zoom === "width" ? layout.fill : zoom || layout.fit;
+	const zoomAction = zoom ? "适应画布" : "适应宽度";
+	usePageSwipes(
+		stage,
+		multiple && magnification <= layout.fill,
+		count,
+		setIndex,
+	);
+	useEffect(() => {
+		setIndex((current) => Math.min(current, count - 1));
+	}, [count]);
 	const isExample = doc.title === example.title && doc.body === example.body;
 
 	useEffect(() => {
@@ -169,9 +284,33 @@ function App() {
 	}, [dirty]);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: Only reset the scroll for a different mode or page, never while typing.
-	useEffect(() => {
-		stage.current?.scrollTo(0, 0);
+	useLayoutEffect(() => {
+		const area = stage.current;
+		area.scrollTo(0, 0);
+		const delta = page - lastPage.current;
+		lastPage.current = page;
+		if (!delta || matchMedia("(prefers-reduced-motion: reduce)").matches)
+			return;
+		const animation = area.firstElementChild.animate(
+			[
+				{ opacity: 0.48, translate: `${delta > 0 ? "14px" : "-14px"} 0` },
+				{ opacity: 1, translate: "0 0" },
+			],
+			{ duration: 225, easing: "cubic-bezier(.22,.8,.25,1)" },
+		);
+		return () => animation.cancel();
 	}, [doc.mode, page]);
+	useEffect(() => {
+		if (!wide) return;
+		const restorePanes = (e) => {
+			if (e.key === "Escape") {
+				setWide(false);
+				setZoom(0);
+			}
+		};
+		window.addEventListener("keydown", restorePanes);
+		return () => window.removeEventListener("keydown", restorePanes);
+	}, [wide]);
 
 	function patch(values) {
 		if (job.current) return;
@@ -225,6 +364,7 @@ function App() {
 		}));
 		setDirty(false);
 		setPending(null);
+		setWide(false);
 		setIndex(0);
 		setZoom(0);
 		setPane("content");
@@ -383,7 +523,7 @@ function App() {
 					</GlassActionButton>
 				</div>
 			</header>
-			<div className="work">
+			<div className={wide ? "work wide" : "work"}>
 				<section className="left" aria-label="文档编辑器" inert={busy}>
 					<Editor
 						stats={writing.stats}
@@ -400,15 +540,29 @@ function App() {
 						}}
 					/>
 				</section>
+				<Divider />
 				<section className="workspace" aria-label="作品预览">
-					<GlassTabs
-						aria-label="作品版式"
-						size="lg"
-						className="segments modes"
-						options={modes}
-						value={doc.mode}
-						onValueChange={(mode) => patch({ mode })}
-					/>
+					<div className="stage-tools">
+						<GlassTabs
+							aria-label="作品版式"
+							size="lg"
+							className="segments modes"
+							options={modes}
+							value={doc.mode}
+							onValueChange={(mode) => patch({ mode })}
+						/>
+						<GlassButton
+							className="icon-button expand"
+							title={wide ? "恢复双栏 (Esc)" : "展开预览"}
+							aria-label={wide ? "恢复双栏" : "展开预览"}
+							onClick={() => {
+								setWide(!wide);
+								setZoom(!wide && !text ? "width" : 0);
+							}}
+						>
+							<Icon name={wide ? "layout" : "full"} />
+						</GlassButton>
+					</div>
 					<section
 						className="stage"
 						ref={stage}
@@ -447,6 +601,7 @@ function App() {
 								size="sm"
 								onClick={() => {
 									setPane(badUrl ? "info" : "cover");
+									setWide(false);
 									setShowPreview(false);
 								}}
 							>
@@ -458,7 +613,15 @@ function App() {
 							</GlassButton>
 						) : (
 							<>
-								<div className="scale-bar">
+								<SizeControl
+									key={doc.mode}
+									quick
+									label={doc.mode === "poster" ? "摘要字号" : "正文字号"}
+									field={sizeFields(doc.mode).body}
+									doc={doc}
+									patch={patch}
+								/>
+								<div className="scale-bar" title="预览缩放，不影响导出字号">
 									<GlassButtonGroup aria-label="预览缩放">
 										<Item
 											title="缩小"
@@ -471,24 +634,26 @@ function App() {
 											<Icon name="minus" />
 										</Item>
 										<Item
-											aria-label="适应画布"
-											title="适应画布"
-											onClick={() => setZoom(0)}
+											aria-label={zoomAction}
+											title={zoomAction}
+											onClick={() => setZoom(zoom ? 0 : "width")}
 										>
 											{`${Math.round(magnification * 100)}%`}
 										</Item>
 										<Item
 											title="放大"
 											aria-label="放大"
-											disabled={magnification >= 2}
-											onClick={() => setZoom(Math.min(2, magnification + 0.15))}
+											disabled={magnification >= 2.5}
+											onClick={() =>
+												setZoom(Math.min(2.5, magnification + 0.15))
+											}
 										>
 											<Icon name="plus" />
 										</Item>
 									</GlassButtonGroup>
 								</div>
 								<span className="pixels">
-									<Icon name="full" size={14} />
+									<Icon name="photo" size={14} />
 									{width * scale} × {height * scale} px
 								</span>
 								{multiple ? (
@@ -501,7 +666,7 @@ function App() {
 											>
 												<Icon name="back" />
 											</Item>
-											<span className="index">
+											<span className="index" aria-live="polite">
 												{page + 1} / {count}
 											</span>
 											<Item

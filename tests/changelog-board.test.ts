@@ -80,11 +80,22 @@ test("every public bullet appears in its original order within each day in both 
 });
 
 test("article image sizing, phone pages and the original export share one topic", () => {
+	const typography = nodes.find((entry) => entry.id === "2026-12-31-1");
 	const studio = nodes.find((entry) => entry.id === "2026-12-30-1");
 	const sizes = nodes.find((entry) => entry.id === "2026-12-28-1");
 	const phone = nodes.find((entry) => entry.id === "2026-12-26-1");
 	const original = nodes.find((entry) => entry.id === "2026-10-20-1");
-	assert.ok(studio && sizes && phone && original);
+	assert.ok(typography && studio && sizes && phone && original);
+	assert.deepEqual(typography.topics, ["长图分享", "神器库"]);
+	assert.match(typography.original.zh, /#20261231$/);
+	assert.match(typography.original.en, /#december-31-2026$/);
+	assert.match(typography.title.zh, /一屏能放多少字/);
+	assert.match(typography.title.en, /Paperlight/);
+	for (const html of [typography.body.zh, typography.body.en]) {
+		assert.match(html, /href="\/Paperlight\/"/);
+		assert.match(html, /href="\/tools\/#personal-tools"/);
+		assert.match(html, /10.*40px/);
+	}
 	assert.deepEqual(studio.topics, ["长图分享", "神器库"]);
 	assert.equal(studio.kind, "feature");
 	assert.match(studio.title.zh, /拾页/);
@@ -113,16 +124,23 @@ test("article image sizing, phone pages and the original export share one topic"
 	assert.deepEqual(sharedTopics(phone, original), ["长图分享"]);
 	for (const view of ["graph", "detail"] as const) {
 		const related = relatedUpdates(studio, nodes, undefined, view);
+		const newer = relatedUpdates(typography, nodes, undefined, view);
+		assert.ok(
+			newer.includes(studio) && newer.includes(phone) && newer.includes(sizes),
+		);
+		assert.ok(related.includes(typography));
 		assert.ok(related.includes(sizes) && related.includes(phone));
 		assert.ok(related.some((node) => node.id === "2026-12-13-1"));
 		assert.deepEqual(relatedUpdates(sizes, nodes, undefined, view), [
 			studio,
 			phone,
+			typography,
 			original,
 		]);
 		assert.deepEqual(relatedUpdates(phone, nodes, undefined, view), [
 			sizes,
 			studio,
+			typography,
 			original,
 		]);
 	}
