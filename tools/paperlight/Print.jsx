@@ -254,9 +254,9 @@ function Lead({ doc, writing, poster = false, children }) {
 	const cover = <Cover doc={doc} poster={poster} />;
 	const summary = poster
 		? (doc.summary.trim() || writing.body) && (
-				<p className="poster-abstract" style={{ WebkitLineClamp: doc.lines }}>
-					{writing.short}
-				</p>
+				<div className="poster-abstract">
+					<p style={{ WebkitLineClamp: doc.lines }}>{writing.short}</p>
+				</div>
 			)
 		: doc.summary && <div className="print-summary">{writing.short}</div>;
 	return (

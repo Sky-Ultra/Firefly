@@ -396,6 +396,9 @@
 	border-left: 4px solid color-mix(in srgb, var(--ink) 34%, white);
 	white-space: pre-line;
 	line-height: calc(1.79 * var(--leading));
+}
+/* Keep the panel padding outside the clamp so it cannot expose another line. */
+.poster-abstract > p {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
 	overflow: hidden;
@@ -452,7 +455,10 @@
 .poster-copy .print-cover {
 	width: 100%;
 	border-radius: 12px;
-	margin: 0 auto 1.1em;
+	margin: 0 auto clamp(14px, 1.1em, 24px);
+}
+.poster-abstract + :is(.print-meta, .print-cover) {
+	margin-top: 18px;
 }
 .stamp-right .stamp {
 	left: auto;

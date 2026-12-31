@@ -146,6 +146,58 @@ function Divider() {
 	);
 }
 
+function usePageSwipes(stage, enabled, count, setIndex) {
+	useEffect(() => {
+		if (!enabled) return;
+		const area = stage.current;
+		let start = null;
+		function begin(event) {
+			start =
+				event.touches.length === 1 && area.scrollWidth <= area.clientWidth + 1
+					? event.touches[0]
+					: null;
+		}
+		function horizontalDistance(point) {
+			if (!start || !point) return 0;
+			const dx = point.clientX - start.clientX;
+			return Math.abs(dx) > Math.abs(point.clientY - start.clientY) * 1.8
+				? dx
+				: 0;
+		}
+		function cancel() {
+			start = null;
+		}
+		function move(event) {
+			if (event.touches.length !== 1) {
+				cancel();
+				return;
+			}
+			// A native horizontal fling can consume the next tap on the zoom bar.
+			// Claim only single-finger page turns. Leave scrolling and pinching native.
+			if (event.cancelable && horizontalDistance(event.touches[0]))
+				event.preventDefault();
+		}
+		function end(event) {
+			const dx = horizontalDistance(event.changedTouches[0]);
+			cancel();
+			if (Math.abs(dx) > 55)
+				setIndex((current) =>
+					Math.min(count - 1, Math.max(0, current - Math.sign(dx))),
+				);
+		}
+		area.addEventListener("touchstart", begin, { passive: true });
+		area.addEventListener("touchmove", move, { passive: false });
+		area.addEventListener("touchend", end, { passive: true });
+		area.addEventListener("touchcancel", cancel, { passive: true });
+		return () => {
+			area.removeEventListener("touchstart", begin);
+			area.removeEventListener("touchmove", move);
+			area.removeEventListener("touchend", end);
+			area.removeEventListener("touchcancel", cancel);
+		};
+	}, [stage, enabled, count, setIndex]);
+}
+
 function App() {
 	const [doc, setDoc] = useState(initial);
 	const [pool, setPool] = useState({ covers: [], avatar: "" });
@@ -182,7 +234,12 @@ function App() {
 		(text || ready === true);
 	const magnification = zoom === "width" ? layout.fill : zoom || layout.fit;
 	const zoomAction = zoom ? "适应画布" : "适应宽度";
-	const swipe = useRef(null);
+	usePageSwipes(
+		stage,
+		multiple && magnification <= layout.fill,
+		count,
+		setIndex,
+	);
 	useEffect(() => {
 		setIndex((current) => Math.min(current, count - 1));
 	}, [count]);
@@ -512,31 +569,6 @@ function App() {
 						// biome-ignore lint/a11y/noNoninteractiveTabindex: This scroll area accepts keyboard scrolling and arrow-key pagination.
 						tabIndex={0}
 						aria-label="预览画布"
-						onTouchStart={(e) => {
-							swipe.current =
-								multiple &&
-								e.touches.length === 1 &&
-								e.currentTarget.scrollWidth <= e.currentTarget.clientWidth + 1
-									? e.touches[0]
-									: null;
-						}}
-						onTouchMove={(e) => {
-							if (e.touches.length > 1) swipe.current = null;
-						}}
-						onTouchEnd={(e) => {
-							const start = swipe.current;
-							swipe.current = null;
-							if (!start) return;
-							const end = e.changedTouches[0];
-							const dx = end.clientX - start.clientX;
-							if (
-								Math.abs(dx) > 55 &&
-								Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.8
-							)
-								setIndex(
-									Math.min(count - 1, Math.max(0, page - Math.sign(dx))),
-								);
-						}}
 						onKeyDown={(e) => {
 							if (e.key === "ArrowRight")
 								setIndex(Math.min(page + 1, count - 1));
