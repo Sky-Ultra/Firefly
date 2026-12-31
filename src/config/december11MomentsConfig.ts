@@ -135,6 +135,8 @@ export const december11Moments: MomentItem[] = [
 		images: [
 			{
 				src: "/assets/images/moments/bilibili-dynamic-1280392895600263173.webp",
+				width: 1280,
+				height: 1856,
 				alt: "关于想一直谈幼稚恋爱的贴文截图",
 				altEn:
 					"Screenshot of a post about staying playful and affectionate in love",
@@ -525,6 +527,8 @@ export const december11Moments: MomentItem[] = [
 		images: [
 			{
 				src: "/assets/images/moments/lifelong-love-dec08.png",
+				width: 1280,
+				height: 896,
 				alt: "关于从学生时代相伴一生的贴文截图",
 				altEn: "Screenshot of a post about staying together from school onward",
 				fit: "contain",
@@ -861,6 +865,8 @@ export const december11Moments: MomentItem[] = [
 		images: [
 			{
 				src: "/assets/images/moments/bilibili-dynamic-1279691527413563399.webp",
+				width: 1280,
+				height: 1591,
 				alt: "关于「每天看红果，博士难毕业」的贴文截图",
 				altEn:
 					"Screenshot of a pun about watching Hongguo and struggling to finish a PhD",

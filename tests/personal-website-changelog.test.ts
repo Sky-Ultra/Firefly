@@ -133,7 +133,7 @@ test("appends every September 30 onward Word entry in its original date and orde
 	const sections = new Map(
 		Array.from(
 			bodyOf(changelog).matchAll(
-				/^## (2026\.\d+\.\d+)\n\n([\s\S]*?)(?=\n## |(?![\s\S]))/gm,
+				/^## (\d{4}\.\d+\.\d+)\n\n([\s\S]*?)(?=\n## |(?![\s\S]))/gm,
 			),
 			(match) => [match[1], match[2]],
 		),

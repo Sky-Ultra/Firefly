@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:1e66dc17f41e6278889312ab12f2be64d359aaecabb1b020fda0adf1025ef582
+sourceHash: sha256:285f5fec2e00f7eb74fc4e772e7cf0bd3f58715b53d8bb05976d3acb38a26b6c
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -340,3 +340,7 @@ This article provides a brief record of updates to my personal website, beginnin
 
 - How many words fit on one screen? Open [Paperlight](/Paperlight/) in the [Toolkit](/tools/#personal-tools), choose Phone, change the 17 under the preview to 40 and see how many pages you get... We’ve widened the range for body text to 10–40px, with separate settings for phone pages and long images. The title and summary have their own sizes too. You can move the cover, header, page numbers and QR code around. We’ve given both panes more room, and you can drag the little bar between them to make space where you need it.
 - Published [“2026 in My Own Words — On The Journey”](/posts/on-the-journey-2026/).
+
+## January 1, 2027
+
+- Just want to read what I’ve written in [Moments](/moments/)? Tap [Text](/moments/?type=text) at the top. Posts with a photo count too. You can also browse just the [videos](/moments/?type=video) I’ve shared. If you only remember a few words from a post or a video title, try the search box at the top.

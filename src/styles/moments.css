@@ -1,0 +1,205 @@
+/* Keep the column clipped without creating a scroll container for the sticky bar. */
+[data-main-content-column]:has(.moments-feed) { overflow: clip; }
+
+.moments-feed {
+	--moment-ink: oklch(0.27 0.025 var(--hue));
+	--moment-muted: oklch(0.47 0.025 var(--hue));
+	--moment-accent: oklch(0.47 0.15 var(--hue));
+	--moment-surface: oklch(0.99 0.004 var(--hue));
+	display: block;
+	min-width: 0;
+	scroll-margin-top: 5.25rem;
+	container: moments / inline-size;
+}
+
+html.dark .moments-feed {
+	--moment-ink: oklch(0.96 0.012 var(--hue));
+	--moment-muted: oklch(0.8 0.024 var(--hue));
+	--moment-accent: oklch(0.85 0.11 var(--hue));
+	--moment-surface: oklch(0.25 0.018 var(--hue));
+}
+
+.moments-feed {
+	& [hidden] { display: none !important; }
+	& .moment-intro, & .social-feed-card { padding: clamp(1rem, 3.5cqi, 1.5rem); }
+	& .moment-intro, & .moment-heading, & .moment-search, & .moment-permalink, & .moment-filters button {
+		display: flex;
+		align-items: center;
+	}
+
+	& .moment-intro { justify-content: space-between; gap: .9rem; }
+	& .moment-intro .sidebar-card-decoration::before { right: 32%; bottom: -.9rem; }
+	& .moment-heading { gap: .85rem; }
+	& .moment-heading > svg {
+		width: 3.1rem;
+		height: 3.1rem;
+		padding: .6rem;
+		border-radius: 1rem;
+		flex-shrink: 0;
+		background: var(--btn-regular-bg);
+		color: var(--moment-accent);
+	}
+	& h1 { margin: 0; color: var(--moment-ink); font-size: 1.55rem; font-weight: 750; line-height: 1.25; }
+	& .moment-heading p { margin: .25rem 0 0; color: var(--moment-muted); font-size: .86rem; }
+	& .moment-search {
+		gap: .45rem;
+		flex: 0 0 15.75rem;
+		min-height: 2.8rem;
+		padding: 0 .8rem;
+		color: var(--moment-muted);
+		border: 1px solid var(--line-divider);
+		border-radius: .85rem;
+		background: color-mix(in oklch, var(--moment-surface) 95%, var(--primary));
+		cursor: text;
+	}
+	& .moment-search svg, & .moment-filters svg { width: 1.2rem; height: 1.2rem; flex: none; }
+	& .moment-search input {
+		flex: 1;
+		min-width: 0;
+		width: 100%;
+		padding: .5rem 0;
+		background: transparent;
+		color: var(--moment-ink);
+		font-size: 1rem;
+		outline: none;
+	}
+	& .moment-search input::placeholder { font-size: .87rem; color: var(--moment-muted); opacity: 1; }
+
+	& .moment-filters {
+		position: sticky;
+		top: 5rem;
+		z-index: 5;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: .3rem;
+		margin-top: .65rem;
+		padding: .35rem;
+		background: var(--moment-surface);
+		border: 1px solid var(--line-divider);
+		box-shadow: 0 .25rem .9rem #00000008;
+	}
+	& .moment-filters button {
+		justify-content: center;
+		gap: clamp(.25rem, 1.4cqi, .6rem);
+		min-height: 2.75rem;
+		font-weight: 600;
+		font-size: .94rem;
+		color: var(--moment-muted);
+	}
+	& .moment-count {
+		border-radius: 1rem;
+		min-width: 1.6rem;
+		padding: .08rem .45rem;
+		font-size: .76rem;
+		font-variant-numeric: tabular-nums;
+		background: color-mix(in oklch, currentColor 8%, transparent);
+	}
+	& .moment-filters button[aria-pressed=true], & .moment-empty button {
+		color: var(--moment-accent);
+		background: var(--btn-regular-bg);
+	}
+	& .moment-filters [aria-pressed=true] .moment-count { background: var(--moment-surface); }
+	& .moment-filters button, & .moment-permalink, & .moment-empty button, & moment-comments summary {
+		border-radius: .72rem;
+		cursor: pointer;
+		transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+	}
+	& .moment-search:focus-within, & :is(.moment-filters button, .moment-permalink, .moment-empty button):focus-visible {
+		outline: 2px solid var(--moment-accent);
+		outline-offset: 1px;
+	}
+	& :is(.moment-filters button, .moment-permalink, .moment-empty button, moment-comments summary):active {
+		transform: scale(.97);
+	}
+
+	& #moment-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; margin-top: .9rem; }
+	& .social-feed-card { scroll-margin-top: 10rem; translate: none; transition: border-color 160ms ease, box-shadow 160ms ease; }
+	& .social-feed-card:target { border-color: var(--primary); box-shadow: 0 0 0 2px var(--btn-regular-bg); }
+	& .social-layout {
+		display: grid;
+		align-items: center;
+		grid-template-columns: 2.75rem minmax(0, 1fr);
+		gap: 0 .8rem;
+	}
+	& .social-details { display: contents; }
+	& .social-details > :not(.social-head) { grid-column: 1 / -1; min-width: 0; }
+	& .social-head { align-items: center; }
+	& .social-head time { display: block; margin-top: .1rem; font-size: .8rem; color: var(--moment-muted); }
+	& .moment-permalink { color: var(--moment-muted); font-size: .8rem; padding: .55rem; gap: .3rem; }
+	& .moment-permalink svg { width: 1rem; height: 1rem; }
+	& .social-copy { font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
+	& .social-meta { color: var(--moment-muted); }
+	& .social-layout .moment-video { width: 100%; max-width: none; margin-top: .8rem; }
+	& #moment-list .moment-video-window { color: var(--moment-ink); }
+	& #moment-list .moment-video-heading h3 {
+		color: var(--moment-ink);
+		font-size: .97rem;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
+	}
+	& #moment-list :is(.moment-video-brand, .moment-video-actions a, .moment-video-actions button, .moment-link) {
+		color: var(--moment-accent);
+	}
+	& #moment-list .moment-video-actions :is(a, button) { font-size: .85rem; }
+	& #moment-list .moment-video-play { width: 3rem; height: 3rem; opacity: .9; }
+	& .moment-video-window:has(.moment-video-cover:not([hidden])) [data-video-expand]:disabled { display: none; }
+	& #moment-list moment-comments { margin-top: .65rem; margin-bottom: -.35rem; padding: 0; border: 0; }
+	& #moment-list moment-comments summary { padding: .55rem .75rem; color: var(--moment-accent); font-size: .85rem; }
+	& .moment-empty { padding: 2rem 1rem; text-align: center; color: var(--moment-muted); }
+	& .moment-empty svg { display: block; margin: 0 auto .65rem; width: 2rem; height: 2rem; }
+	& .moment-empty button { margin-top: 1rem; padding: .65rem 1.2rem; }
+}
+
+/* Compact previews only. A loaded player or expanded dialog keeps its full width. */
+@container moments (min-width: 32rem) {
+	.moments-feed .moment-video-window[data-expanded="false"]:has(.moment-video-cover:not([hidden])) {
+		display: grid;
+		grid-template-columns: 40% minmax(0, 1fr);
+		grid-template-rows: auto auto;
+		align-items: center;
+		padding: .6rem;
+		column-gap: .85rem;
+		background: color-mix(in oklch, var(--moment-surface) 76%, transparent);
+
+		& .moment-video-stage { grid-area: 1 / 1 / 3 / 2; width: 100%; border-radius: .6rem; overflow: hidden; }
+		& .moment-video-heading { align-self: end; padding: .25rem .25rem 0 0; }
+		& .moment-video-brand { display: none; }
+		& .moment-video-actions { align-self: start; position: static; background: transparent; padding: .35rem 0 0; margin-left: -.5rem; }
+	}
+}
+
+@container moments (max-width: 36rem) {
+	.moments-feed {
+		& .moment-intro { flex-direction: column; align-items: stretch; }
+		& .moment-intro .sidebar-card-decoration::before { right: -.5rem; bottom: 2rem; }
+		& .moment-search { flex-basis: auto; }
+		& .moment-filters { gap: .12rem; }
+		& .moment-filters button { font-size: .95rem; min-height: max(2.75rem, 44px); }
+		& .moment-count { padding-inline: .35rem; }
+		& .social-copy .moment-inline-emoji { width: 2.8em; height: 2.8em; }
+		& .moment-search, & .moment-permalink, & moment-comments summary, & .moment-video-actions :is(a, button) { min-height: 44px; }
+		& .moment-search input { font-size: max(1rem, 16px); }
+		& .moment-video-actions a { display: inline-flex; align-items: center; gap: .25rem; }
+		& .moment-video .moment-video-actions { padding-block: .15rem; }
+	}
+}
+
+@container moments (max-width: 23rem) {
+	.moments-feed .moment-filters svg { display: none; }
+	.moments-feed .moment-permalink span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.moments-feed .moment-permalink { justify-content: center; width: 2.75rem; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.moments-feed :is(.moment-filters button[aria-pressed=false], .moment-permalink, moment-comments summary, .moment-empty button):hover {
+		color: var(--moment-accent);
+		background: color-mix(in oklch, var(--primary) 16%, transparent);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.moments-feed :is(.social-feed-card, .moment-permalink, .moment-filters button, .moment-empty button, moment-comments summary) {
+		transition: none;
+		transform: none;
+	}
+}

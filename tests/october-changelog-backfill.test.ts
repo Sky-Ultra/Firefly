@@ -11,7 +11,7 @@ const english = read("translations/personal-website-changelog.en.md");
 const sections = new Map(
 	Array.from(
 		changelog.matchAll(
-			/^## (2026\.\d+\.\d+)\n\n([\s\S]*?)(?=\n## |(?![\s\S]))/gm,
+			/^## (\d{4}\.\d+\.\d+)\n\n([\s\S]*?)(?=\n## |(?![\s\S]))/gm,
 		),
 		(match) => [match[1], match[2]],
 	),

@@ -79,6 +79,21 @@ test("every public bullet appears in its original order within each day in both 
 	assert.match(day.original.en, /#december-12-2026$/);
 });
 
+test("the Moments filters link to both feeds and earlier video support", () => {
+	const filters = nodes.find((node) => node.id === "2027-01-01-1");
+	const video = nodes.find((node) => node.id === "2026-10-27-1");
+	assert.ok(filters && video);
+	assert.deepEqual(filters.topics, ["朋友圈"]);
+	assert.match(filters.title.en, /Moments/);
+	assert.match(filters.original.zh, /#202711$/);
+	assert.match(filters.original.en, /#january-1-2027$/);
+	for (const html of [filters.body.zh, filters.body.en]) {
+		for (const type of ["text", "video"])
+			assert.ok(html.includes(`href="/moments/?type=${type}"`));
+	}
+	assert.ok(relatedUpdates(filters, nodes).includes(video));
+});
+
 test("article image sizing, phone pages and the original export share one topic", () => {
 	const typography = nodes.find((entry) => entry.id === "2026-12-31-1");
 	const studio = nodes.find((entry) => entry.id === "2026-12-30-1");

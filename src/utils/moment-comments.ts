@@ -29,6 +29,8 @@ export function registerMomentComments(): void {
 				if (!details?.open || this.frame) return;
 				const src = this.dataset.frameUrl;
 				if (!src) return;
+				// Only open threads need a theme observer and frame messages.
+				if (!this.observer) this.watchFrame(signal);
 				this.frame = document.createElement("iframe");
 				this.frame.dataset.momentCommentFrame = "";
 				this.frame.title = "动态评论 / Comments";
@@ -67,6 +69,8 @@ export function registerMomentComments(): void {
 				},
 				{ signal },
 			);
+		}
+		private watchFrame(signal: AbortSignal) {
 			window.addEventListener(
 				"message",
 				(event) => {
@@ -130,6 +134,8 @@ export function registerMomentComments(): void {
 			this.scope?.abort();
 			this.scope = undefined;
 			this.observer?.disconnect();
+			this.observer = undefined;
+			this.frame?.remove();
 			this.frame = undefined;
 		}
 	}

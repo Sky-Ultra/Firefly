@@ -2,7 +2,7 @@
 title: 个人网站更新日志
 titleEn: Personal Website Changelog
 published: 2026-09-12T18:00:00+10:00
-updated: 2026-12-31
+updated: 2027-01-01
 description: 记录个人网站的功能更新与优化
 descriptionEn: A record of feature updates and improvements to my personal website.
 image: random
@@ -351,3 +351,7 @@ draft: false
 
 - 一屏到底能放多少字？打开[神器库](/tools/#personal-tools)里的[拾页](/Paperlight/)，选「手机竖屏」，试试把预览下方的 17 改成 40，再看看一共分了几页... 我们把手机竖屏和自由长图的正文字号都放宽到了 10px 至 40px，两边可以分开调。标题和摘要也有了各自的字号，封面、页首、页码和二维码都能挪位置。左右两栏也放大了，拖一拖中间那根小竖条，还能给自己多腾点地方。
 - 发布[《2026年度自述：On The Journey(不虚此行)》](/posts/on-the-journey-2026/)。
+
+## 2027.1.1
+
+- 在[朋友圈](/moments/)里只想看看我写了些什么？点一下顶部的[「文字」](/moments/?type=text)就好，顺手配了张图的也算。想看我转过的[视频](/moments/?type=video)，现在也可以单独翻了。要是只记得正文或视频标题里的几个字，试试在上面搜一下。
