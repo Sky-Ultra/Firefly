@@ -1,4 +1,5 @@
 import readingTime from "reading-time/lib/reading-time.js";
+import { printDefaults } from "./typesetting.js";
 
 export const HOME = "https://xiaoxiaoboluo.cn/";
 // Pin the light article-share hue locally. No site preferences or CSS are read.
@@ -17,6 +18,7 @@ export const formats = {
 	text: { label: "纯文字" },
 };
 export const defaults = {
+	...printDefaults,
 	width: 600,
 	font: 18,
 	phoneFont: 17,
@@ -145,31 +147,70 @@ export function bandsOf(sheet) {
 	const box = sheet.getBoundingClientRect();
 	const ratio = box.width / sheet.offsetWidth;
 	const bands = [];
+	const groups = new Map();
 	function add(rect) {
 		if (!rect.width || !rect.height) return;
-		bands.push({
+		const band = {
 			top: (rect.top - box.top) / ratio,
 			bottom: (rect.bottom - box.top) / ratio,
-		});
+		};
+		bands.push(band);
+		return band;
 	}
 	const walker = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT);
 	const range = document.createRange();
 	while (walker.nextNode()) {
 		if (!walker.currentNode.textContent.trim()) continue;
 		range.selectNodeContents(walker.currentNode);
-		for (const rect of range.getClientRects()) add(rect);
+		const block = walker.currentNode.parentElement.closest(
+			"p, .print-summary, li, h1, h2, h3, h4, h5, h6",
+		);
+		if (block && !groups.has(block)) groups.set(block, []);
+		const lines = groups.get(block);
+		for (const rect of range.getClientRects()) {
+			const band = add(rect);
+			if (!lines || !band) continue;
+			// Inline styles can split a single line into several overlapping runs.
+			const last = lines.at(-1);
+			if (last && band.top < last.bottom - 1)
+				last.bottom = Math.max(last.bottom, band.bottom);
+			else lines.push({ ...band });
+		}
 	}
-	for (const block of sheet.querySelectorAll("img,hr,tr,footer,.print-heading"))
-		add(block.getBoundingClientRect());
+	// Keep headings with their opening line and avoid stranding a single
+	// line of a paragraph on either side of a page break.
+	for (const [block, lines] of groups) {
+		if (!lines.length) continue;
+		if (block.matches("h1, h2, h3, h4, h5, h6")) {
+			const next = groups.get(block.nextElementSibling)?.[0];
+			bands.push({ top: lines[0].top, bottom: (next ?? lines.at(-1)).bottom });
+		} else if (lines.length >= 2) {
+			bands.push({ top: lines[0].top, bottom: lines[1].bottom });
+			bands.push({ top: lines.at(-2).top, bottom: lines.at(-1).bottom });
+		}
+	}
+	for (const block of sheet.querySelectorAll(
+		".prose-content img,hr,tr,footer,.print-heading,.print-meta,.print-cover,mark",
+	)) {
+		for (const rect of block.getClientRects()) add(rect);
+	}
 	return bands;
 }
 
-export function paginate(height, bands, mode, width, scale, mobile) {
+export function paginate(
+	height,
+	bands,
+	mode,
+	width,
+	scale,
+	mobile,
+	margins = formats.phone,
+) {
 	const total = Math.max(1, Math.ceil(height));
-	const { height: page, top: inset, bottom } = formats.phone;
+	const { height: page } = formats.phone;
 	const capacity =
 		mode === "phone"
-			? page - inset - bottom
+			? page - margins.top - margins.bottom
 			: Math.floor(
 					Math.min(
 						(mobile ? 4096 : 16000) / scale,
@@ -179,11 +220,14 @@ export function paginate(height, bands, mode, width, scale, mobile) {
 	if (total <= capacity) return [{ top: 0, height: total }];
 	const gaps = [];
 	let edge = 0;
-	for (const { top, bottom } of bands
+	const measured = typeof bands === "function" ? bands() : bands;
+	for (const { top, bottom } of measured
 		.filter((b) => b.bottom - b.top < capacity)
 		.sort((a, b) => a.top - b.top)) {
 		const gap = top - edge;
-		if (edge > 0 && gap >= 1) gaps.push({ y: Math.round(edge + gap / 2), gap });
+		// Adjacent table rows share an edge, with no visible gap.
+		if (edge > 0 && gap >= -0.01)
+			gaps.push({ y: Math.round(edge + gap / 2), gap });
 		edge = Math.max(edge, bottom);
 	}
 	const slices = [];

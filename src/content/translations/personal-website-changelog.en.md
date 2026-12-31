@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:a78dcb01a65437e5dcadd5e5cc7346e47fdd99a4a5b5b8a0189a0ca22e9fc73e
+sourceHash: sha256:d113fd4b214308ca933b945412e81cdb1942c420462fc459b2a991fec1fc3654
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -335,3 +335,7 @@ This article provides a brief record of updates to my personal website, beginnin
 ## December 30, 2026
 
 - A couple of days ago we suggested trying different font sizes on [“GPT’s Year in Review”](/posts/gpt-year-in-review/). Today you can try them on your own writing... Open the [Toolkit](/tools/#personal-tools) and meet [Paperlight](/Paperlight/). Drop in a Word or Markdown file and pick a cover to make a poster, one long image or a set of phone-sized pages. Highlights from Word come through in the site’s signature pink, though you can keep that fluorescent yellow if you like. Choose whether to show the word count and reading time in the header. And that web address at the end? Put yours there, or leave it off entirely.
+
+## December 31, 2026
+
+- How many words fit on one screen? Open [Paperlight](/Paperlight/) in the [Toolkit](/tools/#personal-tools), choose Phone, change the 17 under the preview to 40 and see how many pages you get... We’ve widened the range for body text to 10–40px, with separate settings for phone pages and long images. The title and summary have their own sizes too. You can move the cover, header, page numbers and QR code around. We’ve given both panes more room, and you can drag the little bar between them to make space where you need it.

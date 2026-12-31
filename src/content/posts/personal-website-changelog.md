@@ -2,7 +2,7 @@
 title: 个人网站更新日志
 titleEn: Personal Website Changelog
 published: 2026-09-12T18:00:00+10:00
-updated: 2026-12-30
+updated: 2026-12-31
 description: 记录个人网站的功能更新与优化
 descriptionEn: A record of feature updates and improvements to my personal website.
 image: random
@@ -346,3 +346,7 @@ draft: false
 ## 2026.12.30
 
 - 前两天还在请各位拿[《GPT年度回顾》](/posts/gpt-year-in-review/)试字号，今天可以拿自己写的文章试了... 我们在[神器库](/tools/#personal-tools)上架了[拾页 · 文档分享图](/Paperlight/)。把 Word 或 Markdown 文件拖进去，挑一张封面，就能生成分享海报、全文长图或一屏一张的手机竖屏图。Word 里划的重点也会跟过来，默认用主站的粉色，想保留原来的荧光黄也行。文章有多少字、读完要几分钟，可以在「页首」里选。至于落款处的网址，换成自己的，或者干脆不写，都随你。
+
+## 2026.12.31
+
+- 一屏到底能放多少字？打开[神器库](/tools/#personal-tools)里的[拾页](/Paperlight/)，选「手机竖屏」，试试把预览下方的 17 改成 40，再看看一共分了几页... 我们把手机竖屏和自由长图的正文字号都放宽到了 10px 至 40px，两边可以分开调。标题和摘要也有了各自的字号，封面、页首、页码和二维码都能挪位置。左右两栏也放大了，拖一拖中间那根小竖条，还能给自己多腾点地方。

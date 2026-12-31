@@ -19,6 +19,7 @@ import {
 	metadata,
 	paginate,
 } from "./layout.js";
+import { phoneMargins, printVariables, sizeFields } from "./typesetting.js";
 import "./print.css";
 
 const tags = {
@@ -181,9 +182,13 @@ export function useWriting(doc) {
 	const intro = header.map((item) => item.text).join(" · ");
 	const { footer } = metadata(doc);
 	const title = plain(heading).trim();
-	const titles =
-		doc.headerPosition === "before" ? [intro, title] : [title, intro];
-	const text = [...titles, plain(summary), body, footer]
+	const lead = [title, plain(summary)];
+	lead.splice(
+		{ first: 0, before: 0, after: 1, last: 2 }[doc.headerPosition],
+		0,
+		intro,
+	);
+	const text = [...lead, body, footer]
 		.map((t) => t.trim())
 		.filter(Boolean)
 		.join("\n\n");
@@ -233,7 +238,7 @@ function Cover({ doc, poster = false }) {
 	);
 }
 
-function Heading({ doc, writing }) {
+function Lead({ doc, writing, poster = false, children }) {
 	const info = writing.header.length > 0 && (
 		<div className="print-meta">
 			{writing.header.map(({ key, text }) => (
@@ -246,75 +251,81 @@ function Heading({ doc, writing }) {
 			))}
 		</div>
 	);
+	const cover = <Cover doc={doc} poster={poster} />;
+	const summary = poster
+		? (doc.summary.trim() || writing.body) && (
+				<p className="poster-abstract" style={{ WebkitLineClamp: doc.lines }}>
+					{writing.short}
+				</p>
+			)
+		: doc.summary && <div className="print-summary">{writing.short}</div>;
 	return (
-		<div className="print-heading">
-			{doc.headerPosition === "before" && info}
-			{doc.title && <h1>{writing.heading}</h1>}
-			{doc.headerPosition === "after" && info}
-		</div>
+		<>
+			{doc.headerPosition === "first" && info && (
+				<div className="lead-meta">{info}</div>
+			)}
+			{doc.coverPosition === "first" && cover}
+			<div className={poster ? "poster-copy" : "print-content"}>
+				<div className="print-heading">
+					{doc.headerPosition === "before" && info}
+					{doc.title && <h1>{writing.heading}</h1>}
+					{doc.headerPosition === "after" && info}
+				</div>
+				{doc.coverPosition === "title" && cover}
+				{summary}
+				{doc.headerPosition === "last" && info}
+				{doc.coverPosition === "summary" && cover}
+				{children}
+			</div>
+		</>
 	);
 }
 
 function Poster({ doc, writing, meta, qr }) {
-	const description = doc.summary.trim() || writing.body;
 	const { author, link } = meta;
 	return (
-		<>
-			<Cover doc={doc} poster />
-			<div className="poster-copy">
-				<Heading doc={doc} writing={writing} />
-				{description && (
-					<p className="poster-abstract" style={{ WebkitLineClamp: doc.lines }}>
-						{writing.short}
-					</p>
-				)}
-				{(author || doc.site || doc.note || link) && (
-					<footer>
-						<div className="credit">
-							{author && doc.avatar && (
-								<img className="portrait" src={doc.avatar} alt="" />
-							)}
-							<div>
-								{author && doc.authorLabel && <small>{doc.authorLabel}</small>}
-								<strong>{author}</strong>
-								{doc.note && <small>{doc.note}</small>}
-							</div>
-						</div>
-						{(link || doc.site) && (
-							<div className="destination">
-								{link && qr && doc.scanLabel && <small>{doc.scanLabel}</small>}
-								{doc.site && <strong>{doc.site}</strong>}
-								{link && (
-									<small className="address">
-										{link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-									</small>
-								)}
-							</div>
+		<Lead doc={doc} writing={writing} poster>
+			{(author || doc.site || doc.note || link) && (
+				<footer>
+					<div className="credit">
+						{author && doc.avatar && (
+							<img className="portrait" src={doc.avatar} alt="" />
 						)}
-						{qr && <img className="qr" src={qr} alt="网址二维码" />}
-					</footer>
-				)}
-			</div>
-		</>
+						<div>
+							{author && doc.authorLabel && <small>{doc.authorLabel}</small>}
+							<strong>{author}</strong>
+							{doc.note && <small>{doc.note}</small>}
+						</div>
+					</div>
+					{(link || doc.site) && (
+						<div className="destination">
+							{link && qr && doc.scanLabel && <small>{doc.scanLabel}</small>}
+							{doc.site && <strong>{doc.site}</strong>}
+							{link && (
+								<small className="address">
+									{link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+								</small>
+							)}
+						</div>
+					)}
+					{qr && <img className="qr" src={qr} alt="网址二维码" />}
+				</footer>
+			)}
+		</Lead>
 	);
 }
 
 function Article({ doc, writing, meta, qr }) {
 	return (
-		<>
-			<Cover doc={doc} />
-			<div className="print-content">
-				<Heading doc={doc} writing={writing} />
-				{doc.summary && <div className="print-summary">{writing.short}</div>}
-				<div className="prose-content">{writing.content}</div>
-				{meta.footer && (
-					<footer>
-						<div>{meta.footer}</div>
-						{qr && <img className="qr" alt="网址二维码" src={qr} />}
-					</footer>
-				)}
-			</div>
-		</>
+		<Lead doc={doc} writing={writing}>
+			<div className="prose-content">{writing.content}</div>
+			{meta.footer && (
+				<footer>
+					<div>{meta.footer}</div>
+					{qr && <img className="qr" alt="网址二维码" src={qr} />}
+				</footer>
+			)}
+		</Lead>
 	);
 }
 
@@ -340,13 +351,18 @@ export function Print({
 	const qr = qrUrl && code?.link === qrUrl ? code.data : "";
 	const slice = layout.slices[page] || { top: 0, height: 1 };
 	const height = phone ? formats.phone.height : slice.height;
-	const fontSize = poster ? doc.posterFont : phone ? doc.phoneFont : doc.font;
+	const fontSize = doc[sizeFields(doc.mode).body];
+	const margins = phoneMargins(doc);
 	const fit = Math.min(
 		size.width / width,
-		phone || poster ? size.height / height : 1,
-		phone ? 1.3 : 1.26,
+		phone || poster ? size.height / height : 1.55,
+		1.9,
 	);
-	const ratio = zoom || fit;
+	const fill = Math.min(size.width / width, 2.5);
+	const ratio = zoom === "width" ? fill : zoom || fit;
+	useLayoutEffect(() => {
+		setLayout((previous) => ({ ...previous, fit, fill }));
+	}, [fit, fill, setLayout]);
 	useEffect(() => {
 		const area = stage.current;
 		const observer = new ResizeObserver(([{ contentRect }]) => {
@@ -380,19 +396,22 @@ export function Print({
 	useLayoutEffect(() => {
 		const node = sheet.current;
 		let active = true;
+		let measuredHeight = 0;
 		function measure() {
 			const total = node.offsetHeight;
-			if (!total || !node.offsetWidth) return;
+			if (!total || !node.offsetWidth || total === measuredHeight) return;
+			measuredHeight = total;
 			const mobile = matchMedia("(pointer:coarse)").matches;
 			const slices = paginate(
 				total,
-				bandsOf(node),
+				() => bandsOf(node),
 				doc.mode,
 				width,
 				scale,
 				mobile,
+				phoneMargins(doc),
 			);
-			setLayout({ slices, fit, total });
+			setLayout((previous) => ({ ...previous, slices, total }));
 		}
 		measure();
 		const observer = new ResizeObserver(measure);
@@ -417,7 +436,7 @@ export function Print({
 			active = false;
 			observer.disconnect();
 		};
-	}, [doc, qrUrl, qr, code, fit, width, scale, onReady, setLayout]);
+	}, [doc, qrUrl, qr, code, width, scale, onReady, setLayout]);
 	return (
 		<div
 			className="paper-space"
@@ -430,10 +449,13 @@ export function Print({
 				<div
 					ref={frame}
 					data-highlights={doc.highlights}
-					className={`print-frame ${doc.mode}`}
+					className={`print-frame ${doc.mode} summary-${doc.summaryStyle} stamp-${doc.stampPosition} qr-${doc.qrPosition}`}
+					data-page-align={doc.pageAlign}
+					data-page-edge={doc.pageEdge}
 					style={{
 						width,
 						height,
+						...printVariables(doc),
 						"--marker": doc.marker,
 						backgroundColor: doc.paper,
 						"--ink": doc.accent,
@@ -451,7 +473,7 @@ export function Print({
 						className="print-clip"
 						style={{
 							height: slice.height,
-							marginTop: phone ? formats.phone.top : 0,
+							marginTop: phone ? margins.top : 0,
 						}}
 					>
 						<article
@@ -466,7 +488,7 @@ export function Print({
 							)}
 						</article>
 					</div>
-					{phone && layout.slices.length > 1 && (
+					{phone && doc.pageNumbers && layout.slices.length > 1 && (
 						<div className="print-number">
 							{page + 1} / {layout.slices.length}
 						</div>
