@@ -56,7 +56,10 @@ const showThemeColor = !siteConfig.themeColor.fixed;
 const isWallpaperSwitchable = backgroundWallpaper.switchable ?? true;
 const allowLayoutSwitch = siteConfig.postListLayout.allowSwitch;
 const hasDisplaySettings =
-	showThemeColor || isWallpaperSwitchable || allowLayoutSwitch;
+	showThemeColor ||
+	isWallpaperSwitchable ||
+	allowLayoutSwitch ||
+	siteConfig.post.sharePoster;
 
 // 根据 siteConfig.pages 过滤导航栏链接
 const pages = siteConfig.pages;

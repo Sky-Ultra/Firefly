@@ -4,7 +4,9 @@ import { onMount, tick } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import JellyHover from "@/components/common/JellyHover.svelte";
 import { registerJellyHover } from "@/utils/jelly-hover";
+import { mountParagraphShare, type Passage } from "@/utils/paragraph-selection";
 import FullArticleShare from "./FullArticleShare.svelte";
+import ParagraphShare from "./ParagraphShare.svelte";
 import "@/styles/jelly-hover.css";
 import { LANGUAGE_CHANGE_EVENT } from "@/i18n/runtime-language";
 import { getNextPosterCover } from "@/utils/poster-cover-utils";
@@ -25,8 +27,10 @@ export let siteTitle: string;
 export let avatar: string | null = null;
 
 let showModal = false;
+let passage: Passage | null = null;
 let shareMode: "poster" | "article" = "poster";
 let isEnglish = false;
+$: passageLabel = isEnglish ? "Share passage" : "段落分享";
 let previousFocus: HTMLElement | null = null;
 let dialog: HTMLDivElement;
 let posterImage: string | null = null;
@@ -40,6 +44,7 @@ let activeDescription = description;
 onMount(() => {
 	registerJellyHover();
 	const syncLanguage = () => {
+		if (passage) closeModal();
 		isEnglish = window.fireflyLanguage?.get() === "en";
 		activeTitle = isEnglish ? titleEn : title;
 		activeDescription = isEnglish ? descriptionEn : description;
@@ -558,7 +563,39 @@ function downloadPoster() {
 
 function closeModal() {
 	showModal = false;
-	previousFocus?.focus();
+	const restoreToText =
+		passage && previousFocus && !previousFocus.hasAttribute("tabindex");
+	if (restoreToText) previousFocus?.setAttribute("tabindex", "-1");
+	previousFocus?.focus({ preventScroll: true });
+	if (restoreToText) previousFocus?.removeAttribute("tabindex");
+	previousFocus = null;
+	passage = null;
+}
+
+function floatPassage(button: HTMLButtonElement) {
+	const post = button.closest<HTMLElement>("#post-container");
+	if (!post) return;
+	// Keep the button outside the animated article's stacking context.
+	document.body.append(button);
+	const stop = mountParagraphShare(
+		post,
+		button,
+		(selection, body) => {
+			previousFocus = body;
+			passage = selection;
+			showModal = true;
+			void tick().then(() =>
+				dialog?.querySelector("button")?.focus({ preventScroll: true }),
+			);
+		},
+		() => showModal,
+	);
+	return {
+		destroy() {
+			stop();
+			button.remove();
+		},
+	};
 }
 
 async function switchShareMode(mode: "poster" | "article") {
@@ -610,16 +647,24 @@ function portal(node: HTMLElement) {
 
 
 
+<button use:floatPassage type="button" class="passage-trigger" hidden aria-haspopup="dialog">
+  <Icon icon="material-symbols:share" size="md" />
+  {passageLabel}
+</button>
+
 <!-- Modal -->
 {#if showModal}
   <!-- svelte-ignore a11y-click-events-have-key-events -->
   <!-- svelte-ignore a11y-no-static-element-interactions -->
   <div use:portal class="fixed inset-0 z-9999 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 transition-opacity" on:click={closeModal}>
-    <div bind:this={dialog} role="dialog" aria-modal="true" aria-label={isEnglish ? "Share article" : "分享文章"} tabindex="-1" class="bg-white dark:bg-gray-800 rounded-2xl w-full max-h-[90vh] overflow-y-auto flex flex-col shadow-2xl" style:max-width={shareMode === "article" ? "760px" : "440px"} on:click={(e) => e.stopPropagation()}>
-      <div class="flex justify-end px-4 pt-3">
-        <JellyHover profile="control"><button data-jelly-surface class="btn-regular rounded-lg px-3 py-1.5 text-sm" on:click={closeModal}>{isEnglish ? "Close" : "关闭"}</button></JellyHover>
+    <div bind:this={dialog} role="dialog" aria-modal="true" aria-label={passage ? passageLabel : isEnglish ? "Share article" : "分享文章"} tabindex="-1" class="bg-white dark:bg-gray-800 rounded-2xl w-full max-h-[90vh] overflow-y-auto flex flex-col shadow-2xl" style:max-width={passage ? "460px" : shareMode === "article" ? "760px" : "440px"} on:click={(e) => e.stopPropagation()}>
+      <div class="flex items-center justify-end px-4 pt-3">
+        {#if passage}<h2 class="mr-auto font-bold text-gray-900 dark:text-white">{passageLabel}</h2>{/if}
+        <JellyHover profile="control"><button data-jelly-surface class="btn-regular rounded-lg px-3 py-1.5 text-sm" class:passage-close={!!passage} on:click={closeModal}>{isEnglish ? "Close" : "关闭"}</button></JellyHover>
       </div>
-      {#if shareMode === "article"}
+      {#if passage}
+        <ParagraphShare {passage} title={activeTitle} {author} {pubDate} {url} {siteTitle} cover={currentCoverImage || coverImage} covers={regenerateCoverImages.length ? regenerateCoverImages : coverImages} {themeColor} english={isEnglish} />
+      {:else if shareMode === "article"}
         {#key `${activeTitle}-${isEnglish}`}
           <FullArticleShare title={activeTitle} description={activeDescription} {author} {pubDate} {url} {siteTitle} cover={currentCoverImage || coverImage} covers={regenerateCoverImages.length ? regenerateCoverImages : coverImages} {themeColor} english={isEnglish} onBack={() => switchShareMode("poster")} />
         {/key}
@@ -697,3 +742,53 @@ function portal(node: HTMLElement) {
     </div>
   </div>
 {/if}
+
+<style>
+.passage-trigger[hidden] { display: none; }
+.passage-trigger {
+	position: fixed;
+	z-index: 1000;
+	display: inline-flex;
+	align-items: center;
+	gap: .45rem;
+	white-space: nowrap;
+	user-select: none;
+	touch-action: manipulation;
+	cursor: pointer;
+	padding: .6rem .95rem;
+	min-height: 44px;
+	font-size: max(.87rem, 14px);
+	font-weight: 600;
+	border-radius: .85rem;
+	color: var(--deep-text);
+	background: var(--card-bg);
+	border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+	box-shadow: 0 4px 18px #17253624, 0 1px 3px #17253612;
+}
+:global(.dark) .passage-trigger, :global(.dark) .passage-close { color: #f1f4fa; }
+.passage-trigger::after {
+	content: "";
+	position: absolute;
+	width: .56rem;
+	height: .56rem;
+	background: inherit;
+	left: 50%;
+	top: 100%;
+	border: inherit;
+	border-top: 0;
+	border-left: 0;
+	transform: translate(-50%, -50%) rotate(45deg);
+}
+.passage-trigger:global([data-side="below"])::after {
+	top: 0;
+	transform: translate(-50%, -50%) rotate(225deg);
+}
+.passage-trigger:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+	.passage-trigger:hover { background: var(--btn-regular-bg-hover); }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.passage-trigger { transition: transform .14s ease-out, background-color .14s ease; }
+	.passage-trigger:active { transform: scale(.96); }
+}
+</style>

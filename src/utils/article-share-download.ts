@@ -1,11 +1,15 @@
-/** Keep ZIP entries flat and sortable even after extracting 100+ pages. */
-export function articleFileBase(title: string, phone: boolean): string {
+export function safeArticleTitle(title: string): string {
 	const safe = Array.from(title.replace(/[<>:"/\\|?*\s]+/g, "-"))
 		.slice(0, 56)
 		.join("");
-	return `${safe || "article"}-${phone ? "phone" : "full"}`;
+	return safe || "article";
 }
 
+export function articleFileBase(title: string, phone: boolean): string {
+	return `${safeArticleTitle(title)}-${phone ? "phone" : "full"}`;
+}
+
+/** Keep ZIP entries flat and sortable even after extracting 100+ pages. */
 export function articleImageName(
 	base: string,
 	index: number,

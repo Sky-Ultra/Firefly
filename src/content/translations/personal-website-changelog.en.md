@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:613cd30f09424efa34297fdb5f12f97a8dbac845019b0ca75808355ca3c8878e
+sourceHash: sha256:ebeb91fe0b42a0d1f701d18a5670fa413c191c4b30eea7e39cf4b27bbcba6870
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -348,3 +348,5 @@ This article provides a brief record of updates to my personal website, beginnin
 ## January 2, 2027
 
 - A couple of days ago we asked you to change that 17 to 40. Then along came the next article and you had to do it all over again... Open [Paperlight](/Paperlight/) in the [Toolkit](/tools/#personal-tools) and you’ll find Templates next to Layout. You can save several layouts each for phone pages, long images and posters. Pick one as your default for imports, then just drop in the next file. Your templates stay in this browser. Oh, and every time you open Paperlight, you can try them out on [“2026 in My Own Words — On The Journey”](/posts/on-the-journey-2026/).
+
+- Sometimes it’s just one sentence you want to share. We’ve added a “Share passages” switch to the palette in the top right. Turn it on, select a line in [“2026 in My Own Words — On The Journey”](/posts/on-the-journey-2026/) and tap the share icon that pops up. The words you picked stay sharp as the surrounding text fades into the page. You can use your own photo or turn off both the cover and the surrounding text.

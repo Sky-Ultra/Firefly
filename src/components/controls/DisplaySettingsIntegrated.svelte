@@ -64,6 +64,7 @@ import {
 	readPostLayoutPreference,
 } from "@/utils/post-layout-preference";
 import FairytaleDisplayPanel from "./FairytaleDisplayPanel.svelte";
+import ParagraphShareSwitch from "./ParagraphShareSwitch.svelte";
 
 type OverlaySliderItem = {
 	key: "opacity" | "blur" | "cardOpacity";
@@ -187,6 +188,7 @@ let bannerSettingsIsDefault = $derived(
 			bannerCarouselEnabled === defaultBannerCarouselEnabled),
 );
 const hasAnyContent =
+	siteConfig.post.sharePoster ||
 	showThemeColor ||
 	isWallpaperSwitchable ||
 	allowLayoutSwitch ||
@@ -603,6 +605,7 @@ $effect(() => {
 
 {#if hasAnyContent}
 <div id="display-setting" class:has-fullscreen-layout={wallpaperMode === WALLPAPER_FULLSCREEN} class:fairytale-controls-open={wallpaperMode === WALLPAPER_FULLSCREEN && fullscreenLayout === "fairytale"} class="float-panel float-panel-closed absolute transition-all w-80 right-4 px-4 py-2">
+    {#if siteConfig.post.sharePoster}<ParagraphShareSwitch />{/if}
     {#if wallpaperMode === WALLPAPER_FULLSCREEN && fullscreenLayout === "fairytale"}
         <FairytaleDisplayPanel {hue} blur={fairytaleBlur} cardOpacity={fairytaleCardOpacity} layout={currentLayout} {wallpaperMode}
             {parallaxStrength} onParallaxStrengthChange={(value) => { parallaxStrength = value; setParallaxStrength(value); }} parallaxEnabled={fairytaleParallax} onParallaxToggle={() => { fairytaleParallax = !fairytaleParallax; setFairytaleParallax(fairytaleParallax); }}
@@ -973,7 +976,7 @@ $effect(() => {
         background var(--card-bg)
         transition opacity 0.25s cubic-bezier(0.2, 0, 0, 1), transform 0.25s cubic-bezier(0.2, 0, 0, 1)
 
-    #display-setting.has-fullscreen-layout
+    #display-setting
         max-height calc(100dvh - 6rem)
         overflow-y auto
         overscroll-behavior contain
