@@ -37,6 +37,7 @@ import {
 } from "./layout.js";
 
 import { SizeControl } from "./SizeControl.jsx";
+import { TemplateShelf } from "./TemplateShelf.jsx";
 import { quickStyle, sizeFields, sizeLimits } from "./typesetting.js";
 
 const alignments = [
@@ -68,6 +69,7 @@ const panes = [
 	{ value: "content", label: "内容" },
 	{ value: "cover", label: "封面" },
 	{ value: "layout", label: "排版" },
+	{ value: "templates", label: "模板" },
 	{ value: "header", label: "页首" },
 	{ value: "info", label: "落款" },
 ];
@@ -1163,6 +1165,8 @@ function Info({ doc, patch }) {
 
 export function Editor({
 	doc,
+	applyTemplate,
+	onTemplateSaved,
 	stats,
 	header,
 	patch,
@@ -1178,6 +1182,7 @@ export function Editor({
 		content: Content,
 		cover: Covers,
 		layout: Layout,
+		templates: TemplateShelf,
 		header: PageHeader,
 		info: Info,
 	}[pane];
@@ -1232,8 +1237,13 @@ export function Editor({
 				onValueChange={setPane}
 				size="lg"
 			/>
-			<div key={pane} className="inspector-scroll">
+			<div
+				key={pane === "templates" ? pane + doc.mode : pane}
+				className="inspector-scroll"
+			>
 				<View
+					applyTemplate={applyTemplate}
+					onTemplateSaved={onTemplateSaved}
 					doc={doc}
 					patch={patch}
 					covers={covers}
