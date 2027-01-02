@@ -95,6 +95,7 @@ test("the Moments filters link to both feeds and earlier video support", () => {
 });
 
 test("article image sizing, phone pages and the original export share one topic", () => {
+	const passage = nodes.find((entry) => entry.id === "2027-01-02-2");
 	const templates = nodes.find((entry) => entry.id === "2027-01-02-1");
 	const typography = nodes.find((entry) => entry.id === "2026-12-31-1");
 	const studio = nodes.find((entry) => entry.id === "2026-12-30-1");
@@ -103,6 +104,14 @@ test("article image sizing, phone pages and the original export share one topic"
 	const original = nodes.find((entry) => entry.id === "2026-10-20-1");
 	assert.ok(typography && studio && sizes && phone && original);
 	assert.ok(templates);
+	assert.ok(passage);
+	assert.deepEqual(passage.topics, ["长图分享"]);
+	assert.match(passage.title.zh, /段落分享/);
+	assert.equal(passage.title.en, "Share a passage");
+	assert.deepEqual(passage.original, templates.original);
+	for (const html of [passage.body.zh, passage.body.en]) {
+		assert.ok(html.includes('href="/posts/on-the-journey-2026/"'));
+	}
 	assert.deepEqual(templates.topics, ["长图分享", "神器库"]);
 	assert.match(templates.title.zh, /把排版存成模板/);
 	assert.match(templates.title.en, /template/);
@@ -156,12 +165,19 @@ test("article image sizing, phone pages and the original export share one topic"
 		const related = relatedUpdates(studio, nodes, undefined, view);
 		const newer = relatedUpdates(typography, nodes, undefined, view);
 		const latest = relatedUpdates(templates, nodes, undefined, view);
-		for (const entry of [typography, studio, sizes, phone])
+		const passages = relatedUpdates(passage, nodes, undefined, view);
+		assert.ok(passages.includes(templates) && passages.includes(original));
+		assert.equal(passages.includes(phone), view === "graph");
+		for (const entry of [typography, studio, sizes, passage])
 			assert.ok(latest.includes(entry));
+		assert.equal(latest.includes(phone), view === "graph");
 		assert.ok(related.includes(templates) && newer.includes(templates));
 		assert.ok(
-			newer.includes(studio) && newer.includes(phone) && newer.includes(sizes),
+			newer.includes(studio) &&
+				newer.includes(passage) &&
+				newer.includes(sizes),
 		);
+		assert.equal(newer.includes(phone), view === "graph");
 		assert.ok(related.includes(typography));
 		assert.ok(related.includes(sizes) && related.includes(phone));
 		if (view === "graph")
@@ -171,14 +187,16 @@ test("article image sizing, phone pages and the original export share one topic"
 			studio,
 			phone,
 			typography,
-			templates,
+			passage,
+			...(view === "graph" ? [templates] : []),
 			original,
 		]);
 		assert.deepEqual(relatedUpdates(phone, nodes, undefined, view), [
 			sizes,
 			studio,
 			typography,
-			templates,
+			passage,
+			...(view === "graph" ? [templates] : []),
 			original,
 		]);
 	}
