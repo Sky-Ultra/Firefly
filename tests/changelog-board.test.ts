@@ -95,12 +95,27 @@ test("the Moments filters link to both feeds and earlier video support", () => {
 });
 
 test("article image sizing, phone pages and the original export share one topic", () => {
+	const templates = nodes.find((entry) => entry.id === "2027-01-02-1");
 	const typography = nodes.find((entry) => entry.id === "2026-12-31-1");
 	const studio = nodes.find((entry) => entry.id === "2026-12-30-1");
 	const sizes = nodes.find((entry) => entry.id === "2026-12-28-1");
 	const phone = nodes.find((entry) => entry.id === "2026-12-26-1");
 	const original = nodes.find((entry) => entry.id === "2026-10-20-1");
 	assert.ok(typography && studio && sizes && phone && original);
+	assert.ok(templates);
+	assert.deepEqual(templates.topics, ["长图分享", "神器库"]);
+	assert.match(templates.title.zh, /把排版存成模板/);
+	assert.match(templates.title.en, /template/);
+	assert.match(templates.original.zh, /#202712$/);
+	assert.match(templates.original.en, /#january-2-2027$/);
+	for (const html of [templates.body.zh, templates.body.en]) {
+		for (const href of [
+			"/Paperlight/",
+			"/tools/#personal-tools",
+			"/posts/on-the-journey-2026/",
+		])
+			assert.ok(html.includes(`href="${href}"`));
+	}
 	assert.deepEqual(typography.topics, ["长图分享", "神器库"]);
 	assert.match(typography.original.zh, /#20261231$/);
 	assert.match(typography.original.en, /#december-31-2026$/);
@@ -140,22 +155,30 @@ test("article image sizing, phone pages and the original export share one topic"
 	for (const view of ["graph", "detail"] as const) {
 		const related = relatedUpdates(studio, nodes, undefined, view);
 		const newer = relatedUpdates(typography, nodes, undefined, view);
+		const latest = relatedUpdates(templates, nodes, undefined, view);
+		for (const entry of [typography, studio, sizes, phone])
+			assert.ok(latest.includes(entry));
+		assert.ok(related.includes(templates) && newer.includes(templates));
 		assert.ok(
 			newer.includes(studio) && newer.includes(phone) && newer.includes(sizes),
 		);
 		assert.ok(related.includes(typography));
 		assert.ok(related.includes(sizes) && related.includes(phone));
-		assert.ok(related.some((node) => node.id === "2026-12-13-1"));
+		if (view === "graph")
+			assert.ok(related.some((node) => node.id === "2026-12-13-1"));
+		else assert.ok(related.includes(original));
 		assert.deepEqual(relatedUpdates(sizes, nodes, undefined, view), [
 			studio,
 			phone,
 			typography,
+			templates,
 			original,
 		]);
 		assert.deepEqual(relatedUpdates(phone, nodes, undefined, view), [
 			sizes,
 			studio,
 			typography,
+			templates,
 			original,
 		]);
 	}

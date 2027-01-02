@@ -17,7 +17,7 @@ import {
 import { GlassToaster, toast } from "@glass/glass-toast";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { readDocument } from "./documents.js";
+import { readDocument, readMarkdown } from "./documents.js";
 import { centered, Editor } from "./Editor.jsx";
 import { Icon } from "./Icons.jsx";
 import {
@@ -25,11 +25,19 @@ import {
 	dimensions,
 	filename,
 	formats,
+	HOME,
 	headerDefaults,
 	metadata,
 } from "./layout.js";
 import { Print, useWriting } from "./Print.jsx";
 import { SizeControl } from "./SizeControl.jsx";
+import sample from "./sample.md?raw";
+import {
+	photoPatch,
+	preferredTemplate,
+	templateModes,
+	templateValues,
+} from "./templates.js";
 import { sizeFields } from "./typesetting.js";
 import "./styles.css";
 
@@ -73,14 +81,11 @@ const blank = {
 };
 const example = {
 	...blank,
-	title: "写给黄昏的一封信",
-	summary:
-		"傍晚六点，风把云吹得很慢。我在回家的路上停了一会儿，想把今天最后一点光，也寄给你。",
-	category: "生活随笔",
-	body: "天桥上有人举起手机，又放下。大概和我一样，试了好几次，还是觉得眼睛看到的==那一片橘色==更好看。\n\n## 路过一片云\n\n等红灯的时候，路边花店的阿姨把最后两桶向日葵搬了出来。车窗一扇扇经过，每一扇都装着一小块晚霞。\n\n> 如果你也正好抬头，我们就算一起看过这场日落了。\n\n绿灯亮了。我把这句话写在备忘录里，走过两个路口，到家时刚好天黑。",
-	author: "Sky",
+	...readMarkdown(sample.replaceAll("\r", ""), "2026年度自述"),
+	category: "随笔",
 	site: "Sky",
-	linkMode: "home",
+	linkMode: "custom",
+	custom: `${HOME}posts/on-the-journey-2026/`,
 };
 const initial = {
 	...example,
@@ -91,9 +96,18 @@ const initial = {
 	articleQR: false,
 	byline: true,
 	mode: "poster",
-	cover: "",
+	cover: null,
 	customCover: "",
 };
+// Resolve a gallery choice made while the cover manifest was still in flight.
+// An empty string explicitly turns the cover off, including on a slow network.
+function resolveCover(layout, covers) {
+	return {
+		cover: layout.cover ?? covers[0]?.url ?? "",
+		...photoPatch(layout.pendingPhoto, covers),
+		pendingPhoto: undefined,
+	};
+}
 const emptyLayout = {
 	slices: [{ top: 0, height: 1 }],
 	fit: 1,
@@ -215,7 +229,8 @@ function App() {
 	const [ready, setReady] = useState(false);
 	const [progress, setProgress] = useState("");
 	const job = useRef(null);
-	const linkChoice = useRef("none");
+	const linkChoice = useRef({ linkMode: "none", custom: "" });
+	const layouts = useRef(null);
 	const frame = useRef(null);
 	const stage = useRef(null);
 	const { covers } = pool;
@@ -257,9 +272,11 @@ function App() {
 				covers.sort((a, b) => rank(a.id) - rank(b.id));
 				if (!active) return;
 				setPool({ covers, avatar });
+				for (const layout of Object.values(layouts.current ?? {}))
+					Object.assign(layout, resolveCover(layout, covers));
 				setDoc((old) => ({
 					...old,
-					cover: old.cover || covers[0]?.url || "",
+					...resolveCover(old, covers),
 					avatar:
 						old.body === example.body && !old.avatar ? avatar : old.avatar,
 				}));
@@ -312,10 +329,58 @@ function App() {
 		return () => window.removeEventListener("keydown", restorePanes);
 	}, [wide]);
 
+	// Once a template is used, keep each format's edits separate for this session.
+	// The values in these working copies, including local covers, never go to storage.
+	function workingLayout(mode) {
+		return {
+			...templateValues(doc, mode),
+			cover: doc.cover,
+			pendingPhoto: doc.pendingPhoto,
+		};
+	}
+	function separateLayouts() {
+		if (!layouts.current) {
+			layouts.current = Object.fromEntries(
+				templateModes.map((mode) => [mode, workingLayout(mode)]),
+			);
+		}
+	}
+	function changeLayout(mode, template) {
+		if (template) separateLayouts();
+		const cache = layouts.current;
+		if (cache && doc.mode !== "text") cache[doc.mode] = workingLayout(doc.mode);
+		const values = { ...cache?.[mode], mode };
+		if (template) {
+			Object.assign(
+				values,
+				template.values,
+				photoPatch(template.photo, covers),
+			);
+			if (!covers.length && template.photo !== null)
+				values.pendingPhoto = template.photo;
+		}
+		return values;
+	}
+	function applyTemplate(template) {
+		if (job.current) return;
+		const change = changeLayout(template.mode, template);
+		setDoc((old) => ({ ...old, ...change }));
+		setIndex(0);
+		setZoom(0);
+		toast.success(`已套用「${template.name}」`);
+	}
 	function patch(values) {
 		if (job.current) return;
-		if ("linkMode" in values) linkChoice.current = values.linkMode;
-		setDoc((old) => ({ ...old, ...values }));
+		if ("linkMode" in values) linkChoice.current.linkMode = values.linkMode;
+		if ("custom" in values)
+			linkChoice.current = { linkMode: "custom", custom: values.custom };
+		const next =
+			"mode" in values ? { ...changeLayout(values.mode), ...values } : values;
+		setDoc((old) => ({
+			...old,
+			...next,
+			...("cover" in values ? { pendingPhoto: undefined } : {}),
+		}));
 		if ("mode" in values) {
 			setIndex(0);
 			setZoom(0);
@@ -352,15 +417,20 @@ function App() {
 	}
 	function replace(next) {
 		const { kind, data } = next;
+		const preferred = kind === "import" ? preferredTemplate() : null;
+		const mode =
+			preferred?.mode ??
+			(kind === "import" && doc.mode === "poster" && !layouts.current
+				? "long"
+				: doc.mode);
+		const changes = changeLayout(mode, preferred);
 		setDoc((old) => ({
 			...old,
 			...blank,
 			...data,
+			...linkChoice.current,
 			...(kind === "sample" ? { ...example, avatar: pool.avatar } : {}),
-			linkMode: kind === "sample" ? "home" : linkChoice.current,
-			custom: old.custom,
-			byline: true,
-			mode: kind === "import" && old.mode === "poster" ? "long" : old.mode,
+			...changes,
 		}));
 		setDirty(false);
 		setPending(null);
@@ -370,7 +440,9 @@ function App() {
 		setPane("content");
 		setShowPreview(false);
 		if (kind === "import") {
-			toast.success(`已导入 ${data.file}`);
+			toast.success(
+				preferred ? `已导入并套用「${preferred.name}」` : `已导入 ${data.file}`,
+			);
 			if (data.skipped)
 				toast(`有 ${data.skipped} 张插图无法导入，请检查正文。`);
 		}
@@ -528,6 +600,8 @@ function App() {
 					<Editor
 						stats={writing.stats}
 						header={writing.header}
+						applyTemplate={applyTemplate}
+						onTemplateSaved={separateLayouts}
 						{...{
 							doc,
 							patch,

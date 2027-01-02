@@ -22,12 +22,211 @@ import {
 	resolveLink,
 } from "../tools/paperlight/layout.js";
 import {
+	matchesTemplate,
+	photoPatch,
+	preferredTemplate,
+	readTemplates,
+	TEMPLATE_KEY,
+	templateModes,
+	templatePhoto,
+	templateValues,
+	updateTemplates,
+} from "../tools/paperlight/templates.js";
+import {
 	phoneMargins,
 	printVariables,
 	quickStyle,
 	sizeFields,
 	sizeLimits,
 } from "../tools/paperlight/typesetting.js";
+
+function templateStore(raw: string | null = null) {
+	let value = raw;
+	return {
+		getItem(key: string) {
+			assert.equal(key, TEMPLATE_KEY);
+			return value;
+		},
+		setItem(key: string, next: string) {
+			assert.equal(key, TEMPLATE_KEY);
+			value = next;
+		},
+	};
+}
+
+const draft = {
+	...defaults,
+	...headerDefaults,
+	mode: "phone",
+	byline: true,
+	qr: true,
+	articleQR: false,
+	phoneFont: 29,
+	font: 32,
+	posterFont: 20,
+	pageEdge: "top",
+	showParagraphs: true,
+	crop: 140,
+	x: 32,
+	y: 67,
+	highlights: "custom",
+	marker: "#ffee99",
+	cover: "blob:private",
+	customCover: "blob:private",
+	avatar: "data:image/png,private",
+	custom: "https://private.example",
+	title: "private title",
+	body: "private body",
+	author: "private author",
+	headerNote: "private note",
+	assets: new Map(),
+};
+
+test("Each image format supports multiple layouts, without persisting document data", () => {
+	const store = templateStore();
+	for (const mode of templateModes) {
+		for (const name of ["小夜灯", "阅读"]) {
+			const doc = { ...draft, mode };
+			updateTemplates(
+				{
+					type: "create",
+					doc,
+					name,
+					photo: templatePhoto(doc, []),
+					prefer: mode === "phone" && name === "阅读",
+				},
+				store,
+			);
+		}
+	}
+	const { items } = readTemplates(store);
+	assert.equal(items.length, 6);
+	assert.doesNotMatch(
+		JSON.stringify(items),
+		/private|https:|data:image|blob:|assets|customCover/,
+	);
+	for (const item of items) {
+		const { mode, values } = item;
+		assert.equal(item.photo, null);
+		assert.equal(values.marker, "#ffee99");
+		assert.equal(values.showParagraphs, true);
+		assert.equal(values.pageEdge, mode === "phone" ? "top" : undefined);
+		assert.equal(values.phoneFont, mode === "phone" ? 29 : undefined);
+		assert.equal(values.font, mode === "long" ? 32 : undefined);
+		assert.equal(values.posterFont, mode === "poster" ? 20 : undefined);
+		assert.ok(matchesTemplate(item, { ...draft, mode, body: "另一篇" }, []));
+	}
+	assert.equal(preferredTemplate(store).mode, "phone");
+	assert.equal(preferredTemplate(store).name, "阅读");
+	assert.throws(() => templateValues({ ...draft, mode: "text" }));
+	assert.throws(
+		() =>
+			updateTemplates(
+				{ type: "create", doc: draft, name: " 阅读 ", photo: null },
+				store,
+			),
+		/同名/,
+	);
+});
+
+test("Template changes are explicit, keep their ID and never overwrite other formats", () => {
+	const store = templateStore();
+	const create = { type: "create", doc: draft, name: "晚间", photo: "" };
+	const { id } = updateTemplates(create, store).items[0];
+	updateTemplates(
+		{ ...create, doc: { ...draft, mode: "poster" }, prefer: true },
+		store,
+	);
+	assert.equal(preferredTemplate(store).mode, "poster");
+	updateTemplates({ type: "prefer", id }, store);
+	updateTemplates({ type: "rename", id, name: "夜读" }, store);
+	const doc = { ...draft, phoneFont: 40 };
+	assert.equal(preferredTemplate(store).values.phoneFont, 29);
+	assert.throws(
+		() =>
+			updateTemplates(
+				{ type: "replace", id, doc: { ...doc, mode: "long" }, photo: null },
+				store,
+			),
+		/版式不同/,
+	);
+	updateTemplates({ type: "replace", id, doc, photo: "风景.jpg" }, store);
+	assert.equal(preferredTemplate(store).name, "夜读");
+	assert.equal(preferredTemplate(store).values.phoneFont, 40);
+	const covers = [{ id: "风景.jpg", url: "/new-filename.jpg" }];
+	assert.deepEqual(photoPatch(preferredTemplate(store).photo, covers), {
+		cover: covers[0].url,
+	});
+	assert.equal(templatePhoto({ cover: covers[0].url }, covers), "风景.jpg");
+	assert.deepEqual(photoPatch("风景.jpg", []), {});
+	assert.deepEqual(photoPatch("", covers), { cover: "" });
+	assert.deepEqual(photoPatch(null, covers), {});
+	updateTemplates({ type: "delete", id }, store);
+	assert.equal(preferredTemplate(store), undefined);
+	assert.equal(readTemplates(store).items.length, 1);
+	assert.throws(() => updateTemplates({ type: "prefer", id }, store), /移除/);
+});
+
+test("Invalid or inaccessible template storage never replaces saved data or blocks import", () => {
+	const save = { type: "create", doc: draft, name: "阅读", photo: null };
+	const store = templateStore();
+	for (const raw of [
+		"bad JSON",
+		JSON.stringify({
+			items: [
+				{
+					id: "x",
+					name: "A",
+					mode: "phone",
+					photo: null,
+					values: { ...draft, phoneFont: 400 },
+				},
+			],
+		}),
+	]) {
+		store.setItem(TEMPLATE_KEY, raw);
+		assert.ok(readTemplates(store).error);
+		assert.equal(preferredTemplate(store), undefined);
+		assert.throws(() => updateTemplates(save, store), /读取/);
+		assert.equal(store.getItem(TEMPLATE_KEY), raw);
+	}
+	const deny = () => {
+		throw new Error("denied");
+	};
+	assert.ok(readTemplates({ getItem: deny }).error);
+	assert.throws(
+		() => updateTemplates(save, { getItem: () => null, setItem: deny }),
+		/存储/,
+	);
+	assert.throws(
+		() =>
+			updateTemplates(
+				{ ...save, photo: "https://example.com/" },
+				templateStore(),
+			),
+		/无效/,
+	);
+});
+
+test("The standalone annual essay includes the complete article and editable highlights", () => {
+	const sample = readFileSync(
+		new URL("../tools/paperlight/sample.md", import.meta.url),
+		"utf8",
+	);
+	const article = readMarkdown(sample.replaceAll("\r", ""), "sample");
+	assert.equal(article.title, "2026年度自述：On The Journey(不虚此行)");
+	assert.equal(article.author, "Sky");
+	assert.equal(article.date, "2026-12-31");
+	const tree = markdown(article.body);
+	assert.deepEqual(bodyStats(tree, 200), {
+		words: 3859,
+		minutes: 19,
+		paragraphs: 49,
+	});
+	assert.equal(JSON.stringify(tree).match(/"type":"highlight"/g)?.length, 44);
+	assert.doesNotMatch(plain(tree), /word-paragraph-gap|<span|<mark|==/);
+	assert.match(plain(tree).trim(), /谢谢\.$/);
+});
 
 test("Phone, long and poster typography can be tuned independently", () => {
 	const doc = {

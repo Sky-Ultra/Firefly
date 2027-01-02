@@ -1,4 +1,6 @@
 const paths = {
+	star: "m12 3 2.9 5.9 6.6 1-4.8 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.8-4.6 6.6-1Z",
+	more: "M5 12h.6M11.7 12h.6m6.1 0h.6",
 	clock: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6.5V12l3.5 2",
 	words: "M3 5.5h18M3 10h12M3 14.5h18M3 19h10",
 	paragraphs: "M13 20V4h-3a5 5 0 0 0 0 10h3M13 4h7m-3 0v16",
@@ -47,7 +49,9 @@ export function Icon({ name, size = 18 }) {
 			fill="none"
 			viewBox="0 0 24 24"
 			stroke="currentColor"
-			strokeWidth={name === "bold" || name === "dice" ? 2.5 : 1.85}
+			strokeWidth={
+				name === "more" ? 3 : name === "bold" || name === "dice" ? 2.5 : 1.85
+			}
 			strokeLinecap="round"
 			strokeLinejoin="round"
 		>

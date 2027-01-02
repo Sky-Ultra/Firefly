@@ -1,6 +1,6 @@
 ---
 translationOf: personal-website-changelog.md
-sourceHash: sha256:285f5fec2e00f7eb74fc4e772e7cf0bd3f58715b53d8bb05976d3acb38a26b6c
+sourceHash: sha256:613cd30f09424efa34297fdb5f12f97a8dbac845019b0ca75808355ca3c8878e
 ---
 
 This article provides a brief record of updates to my personal website, beginning on September 12, 2026.
@@ -344,3 +344,7 @@ This article provides a brief record of updates to my personal website, beginnin
 ## January 1, 2027
 
 - Just want to read what I’ve written in [Moments](/moments/)? Tap [Text](/moments/?type=text) at the top. Posts with a photo count too. You can also browse just the [videos](/moments/?type=video) I’ve shared. If you only remember a few words from a post or a video title, try the search box at the top.
+
+## January 2, 2027
+
+- A couple of days ago we asked you to change that 17 to 40. Then along came the next article and you had to do it all over again... Open [Paperlight](/Paperlight/) in the [Toolkit](/tools/#personal-tools) and you’ll find Templates next to Layout. You can save several layouts each for phone pages, long images and posters. Pick one as your default for imports, then just drop in the next file. Your templates stay in this browser. Oh, and every time you open Paperlight, you can try them out on [“2026 in My Own Words — On The Journey”](/posts/on-the-journey-2026/).
