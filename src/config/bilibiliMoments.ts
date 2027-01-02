@@ -301,6 +301,11 @@ export const emoji = {
 		alt: "[鸣潮2周年同人绘画动态表情包_就这么看你]",
 		altEn: "Just watching you",
 	},
+	摸摸头: {
+		src: "/assets/emojis/moments/bili-9533d4d827199227a205247bf7b9526ea8ae7de2.webp",
+		alt: "[鸣潮·致予新世界动态表情包_摸摸头]",
+		altEn: "Head pat",
+	},
 } as const;
 
 // Derive the activity-feed captions from the same text that surrounds the stickers.
